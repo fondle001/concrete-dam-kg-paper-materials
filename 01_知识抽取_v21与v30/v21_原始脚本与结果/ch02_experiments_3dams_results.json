@@ -1,0 +1,2878 @@
+{
+  "corpus_stats": {
+    "unique_docs_3dams": 1572,
+    "images": 750,
+    "sheets": 84,
+    "cad": 52,
+    "text_reports": 686,
+    "raw_segments": 133059,
+    "noise_filtered": 23568,
+    "valid_dedup_segments": 58791,
+    "element_stats_by_station": {
+      "光照": {
+        "struct": 10453,
+        "cond_mon": 13361,
+        "defect": 7262
+      },
+      "善泥坡": {
+        "struct": 1658,
+        "cond_mon": 1277,
+        "defect": 643
+      },
+      "普定": {
+        "struct": 1192,
+        "defect": 1011,
+        "cond_mon": 1497
+      },
+      "流域综合资料": {
+        "struct": 58,
+        "defect": 70,
+        "cond_mon": 44
+      }
+    },
+    "element_totals": {
+      "struct": 13361,
+      "cond_mon": 16179,
+      "defect": 8986
+    }
+  },
+  "pre_arbitration_iaa": {
+    "annotator_A_file": "01_作者100段独立初审冻结版_AnnotatorA_Raw.csv",
+    "annotator_B_file": "02_第二标注人30段独立盲标表_AnnotatorB_Blind30.csv",
+    "all_30_overlap": {
+      "n": 30,
+      "usable_2cls": {
+        "n": 30,
+        "po_pct": 90.0,
+        "pe_pct": 62.0,
+        "kappa": 0.7368,
+        "confusion": {
+          "False__vs__False": 6,
+          "True__vs__True": 21,
+          "False__vs__True": 3
+        }
+      },
+      "polarity_4cls": {
+        "n": 30,
+        "po_pct": 86.67,
+        "pe_pct": 37.56,
+        "kappa": 0.7865,
+        "confusion": {
+          "no_safety_claim__vs__no_safety_claim": 13,
+          "confirmed_issue__vs__negated_or_safe": 1,
+          "no_safety_claim__vs__confirmed_issue": 3,
+          "confirmed_issue__vs__confirmed_issue": 9,
+          "negated_or_safe__vs__negated_or_safe": 2,
+          "hypothetical_uncertain__vs__hypothetical_uncertain": 2
+        }
+      },
+      "treatment_3cls": {
+        "n": 30,
+        "po_pct": 96.67,
+        "pe_pct": 44.0,
+        "kappa": 0.9405,
+        "confusion": {
+          "none__vs__none": 18,
+          "implemented__vs__implemented": 6,
+          "non_implemented__vs__implemented": 1,
+          "non_implemented__vs__non_implemented": 5
+        }
+      },
+      "entity_pairwise": {
+        "count_A": 277,
+        "count_B": 254,
+        "exact_overlap": 159,
+        "exact_f1_pct": 59.89,
+        "bipartite_overlap": 180,
+        "bipartite_f1_pct": 67.8
+      },
+      "relation_pairwise": {
+        "count_A": 111,
+        "count_B": 78,
+        "exact_overlap": 38,
+        "exact_f1_pct": 40.21,
+        "bipartite_overlap": 57,
+        "bipartite_f1_pct": 60.32
+      }
+    },
+    "concrete_3dams_20_overlap": {
+      "n": 20,
+      "usable_2cls": {
+        "n": 20,
+        "po_pct": 100.0,
+        "pe_pct": 74.5,
+        "kappa": 1.0,
+        "confusion": {
+          "True__vs__True": 17,
+          "False__vs__False": 3
+        }
+      },
+      "polarity_4cls": {
+        "n": 20,
+        "po_pct": 90.0,
+        "pe_pct": 32.75,
+        "kappa": 0.8513,
+        "confusion": {
+          "confirmed_issue__vs__negated_or_safe": 1,
+          "no_safety_claim__vs__no_safety_claim": 8,
+          "confirmed_issue__vs__confirmed_issue": 6,
+          "negated_or_safe__vs__negated_or_safe": 2,
+          "no_safety_claim__vs__confirmed_issue": 1,
+          "hypothetical_uncertain__vs__hypothetical_uncertain": 2
+        }
+      },
+      "treatment_3cls": {
+        "n": 20,
+        "po_pct": 95.0,
+        "pe_pct": 42.25,
+        "kappa": 0.9134,
+        "confusion": {
+          "none__vs__none": 11,
+          "implemented__vs__implemented": 6,
+          "non_implemented__vs__implemented": 1,
+          "non_implemented__vs__non_implemented": 2
+        }
+      },
+      "entity_pairwise": {
+        "count_A": 228,
+        "count_B": 182,
+        "exact_overlap": 125,
+        "exact_f1_pct": 60.98,
+        "bipartite_overlap": 141,
+        "bipartite_f1_pct": 68.78
+      },
+      "relation_pairwise": {
+        "count_A": 88,
+        "count_B": 58,
+        "exact_overlap": 29,
+        "exact_f1_pct": 39.73,
+        "bipartite_overlap": 45,
+        "bipartite_f1_pct": 61.64
+      }
+    }
+  },
+  "extraction_59": {
+    "sample_count": 59,
+    "station_dist": {
+      "光照": 25,
+      "善泥坡": 13,
+      "普定": 17,
+      "未分类": 4
+    },
+    "blind_subset_count": 20,
+    "eval_59": {
+      "gold_meta": {
+        "benchmark_version": "ch02-human-verified-gold-100/v2.1-5rules",
+        "sample_count": 100,
+        "human_verified_rows": 100,
+        "total_gold_entities": 739,
+        "total_gold_relations": 301,
+        "total_gold_polarity_items": 168,
+        "polarity_item_distribution": {
+          "confirmed_issue": 72,
+          "negated_or_safe": 69,
+          "hypothetical_uncertain": 27
+        },
+        "total_gold_treatment_items": 48,
+        "treatment_item_distribution": {
+          "non_implemented": 33,
+          "implemented": 15
+        },
+        "human_double_blind_iaa": {
+          "overlap_annotated_count": 30,
+          "annotator_A_file": "01_作者100段金标准终审核定表_AnnotatorA.csv",
+          "annotator_B_file": "02_第二标注人30段独立盲标表_AnnotatorB_Blind30.csv",
+          "source_usable_2cls": {
+            "n": 30,
+            "po_pct": 90.0,
+            "pe_pct": 62.0,
+            "kappa": 0.7368,
+            "confusion": {
+              "False__vs__False": 6,
+              "True__vs__True": 21,
+              "False__vs__True": 3
+            }
+          },
+          "segment_polarity_4cls": {
+            "n": 30,
+            "po_pct": 86.67,
+            "pe_pct": 37.56,
+            "kappa": 0.7865,
+            "confusion": {
+              "no_safety_claim__vs__no_safety_claim": 13,
+              "confirmed_issue__vs__negated_or_safe": 1,
+              "no_safety_claim__vs__confirmed_issue": 3,
+              "confirmed_issue__vs__confirmed_issue": 9,
+              "negated_or_safe__vs__negated_or_safe": 2,
+              "hypothetical_uncertain__vs__hypothetical_uncertain": 2
+            }
+          },
+          "segment_treatment_3cls": {
+            "n": 30,
+            "po_pct": 96.67,
+            "pe_pct": 44.0,
+            "kappa": 0.9405,
+            "confusion": {
+              "none__vs__none": 18,
+              "implemented__vs__implemented": 6,
+              "non_implemented__vs__implemented": 1,
+              "non_implemented__vs__non_implemented": 5
+            }
+          },
+          "entity_pairwise_f1": {
+            "count_A": 284,
+            "count_B": 254,
+            "exact_overlap": 166,
+            "exact_f1_pct": 61.71,
+            "boundary_tolerant_f1_pct": 72.95,
+            "canonical_bipartite_overlap": 187,
+            "canonical_bipartite_f1_pct": 69.52
+          },
+          "relation_pairwise_f1": {
+            "count_A": 105,
+            "count_B": 78,
+            "exact_overlap": 39,
+            "exact_f1_pct": 42.62,
+            "boundary_tolerant_f1_pct": 59.64,
+            "canonical_bipartite_overlap": 57,
+            "canonical_bipartite_f1_pct": 62.3
+          },
+          "stratified_30_subset_iaa": {},
+          "disagreement_rows_count": 24,
+          "format_warnings": []
+        },
+        "format_warnings": [],
+        "derived_from": "ch02_extraction_gold_100_human.json",
+        "unified_entity_classes": 8,
+        "blind30_count": 30
+      },
+      "method_comparisons": [
+        {
+          "method": "词典与正则基线",
+          "entity": {
+            "TP": 114,
+            "FP": 372,
+            "FN": 363,
+            "precision": 23.46,
+            "recall": 23.9,
+            "f1": 23.68
+          },
+          "entity_exact_strict": {
+            "TP": 76,
+            "FP": 410,
+            "FN": 401,
+            "precision": 15.64,
+            "recall": 15.93,
+            "f1": 15.78
+          },
+          "relation": {
+            "TP": 24,
+            "FP": 60,
+            "FN": 179,
+            "precision": 28.57,
+            "recall": 11.82,
+            "f1": 16.72
+          },
+          "polarity": {
+            "TP": 15,
+            "FP": 27,
+            "FN": 31,
+            "precision": 35.71,
+            "recall": 32.61,
+            "f1": 34.09,
+            "three_class_acc": 31.96,
+            "unrecognized_total": 0,
+            "confirmed_total": 46,
+            "confirmed_correct": 15,
+            "confirmed_to_negated": 31,
+            "confirmed_to_hypothetical": 0,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 16,
+            "negated_false_defect_cnt": 17,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 51.52,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 0,
+            "hypothetical_false_defect_cnt": 10,
+            "hypothetical_to_negated": 8,
+            "hypothetical_unrecognized": 0,
+            "hypothetical_false_defect_rate": 55.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 15,
+              "confirmed_issue->negated_or_safe": 31,
+              "hypothetical_uncertain->confirmed_issue": 10,
+              "hypothetical_uncertain->negated_or_safe": 8,
+              "negated_or_safe->confirmed_issue": 17,
+              "negated_or_safe->negated_or_safe": 16
+            }
+          },
+          "treatment_status": {
+            "TP": 10,
+            "FP": 14,
+            "FN": 4,
+            "precision": 41.67,
+            "recall": 71.43,
+            "f1": 52.63,
+            "unrecognized_total": 0,
+            "implemented_total": 14,
+            "implemented_correct": 10,
+            "implemented_to_non_impl": 4,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 10,
+            "false_upgrade_cnt": 14,
+            "non_implemented_unrecognized": 0,
+            "false_upgrade_rate": 58.33,
+            "confusion": {
+              "implemented->implemented": 10,
+              "implemented->non_implemented": 4,
+              "non_implemented->implemented": 14,
+              "non_implemented->non_implemented": 10
+            }
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 扁平提示基线",
+          "entity": {
+            "TP": 207,
+            "FP": 204,
+            "FN": 270,
+            "precision": 50.36,
+            "recall": 43.4,
+            "f1": 46.62
+          },
+          "entity_exact_strict": {
+            "TP": 160,
+            "FP": 251,
+            "FN": 317,
+            "precision": 38.93,
+            "recall": 33.54,
+            "f1": 36.04
+          },
+          "relation": {
+            "TP": 63,
+            "FP": 224,
+            "FN": 140,
+            "precision": 21.95,
+            "recall": 31.03,
+            "f1": 25.71
+          },
+          "polarity": {
+            "TP": 44,
+            "FP": 34,
+            "FN": 2,
+            "precision": 56.41,
+            "recall": 95.65,
+            "f1": 70.97,
+            "three_class_acc": 60.82,
+            "unrecognized_total": 2,
+            "confirmed_total": 46,
+            "confirmed_correct": 44,
+            "confirmed_to_negated": 1,
+            "confirmed_to_hypothetical": 0,
+            "confirmed_unrecognized": 1,
+            "negated_total": 33,
+            "negated_correct": 9,
+            "negated_false_defect_cnt": 23,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 69.7,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 11,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 0,
+            "hypothetical_false_defect_rate": 61.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 44,
+              "confirmed_issue->negated_or_safe": 1,
+              "confirmed_issue->unrecognized": 1,
+              "hypothetical_uncertain->confirmed_issue": 11,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "negated_or_safe->confirmed_issue": 23,
+              "negated_or_safe->negated_or_safe": 9,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 13,
+            "FP": 5,
+            "FN": 1,
+            "precision": 72.22,
+            "recall": 92.86,
+            "f1": 81.25,
+            "unrecognized_total": 0,
+            "implemented_total": 14,
+            "implemented_correct": 13,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 19,
+            "false_upgrade_cnt": 5,
+            "non_implemented_unrecognized": 0,
+            "false_upgrade_rate": 20.83,
+            "confusion": {
+              "implemented->implemented": 13,
+              "implemented->non_implemented": 1,
+              "non_implemented->implemented": 5,
+              "non_implemented->non_implemented": 19
+            }
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 四层原输出",
+          "entity": {
+            "TP": 352,
+            "FP": 144,
+            "FN": 125,
+            "precision": 70.97,
+            "recall": 73.79,
+            "f1": 72.35
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 185,
+            "FN": 166,
+            "precision": 62.7,
+            "recall": 65.2,
+            "f1": 63.93
+          },
+          "relation": {
+            "TP": 147,
+            "FP": 67,
+            "FN": 56,
+            "precision": 68.69,
+            "recall": 72.41,
+            "f1": 70.5
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 81.44,
+            "unrecognized_total": 3,
+            "confirmed_total": 46,
+            "confirmed_correct": 35,
+            "confirmed_to_negated": 8,
+            "confirmed_to_hypothetical": 3,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 32,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 12,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 3,
+            "hypothetical_unrecognized": 2,
+            "hypothetical_false_defect_rate": 5.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 35,
+              "confirmed_issue->hypothetical_uncertain": 3,
+              "confirmed_issue->negated_or_safe": 8,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 12,
+              "hypothetical_uncertain->negated_or_safe": 3,
+              "hypothetical_uncertain->unrecognized": 2,
+              "negated_or_safe->negated_or_safe": 32,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "unrecognized_total": 2,
+            "implemented_total": 14,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 3,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 22,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 2,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 3,
+              "non_implemented->non_implemented": 22,
+              "non_implemented->unrecognized": 2
+            }
+          }
+        },
+        {
+          "method": "+ 规则一（定位与端点约束）",
+          "entity": {
+            "TP": 347,
+            "FP": 137,
+            "FN": 130,
+            "precision": 71.69,
+            "recall": 72.75,
+            "f1": 72.22
+          },
+          "entity_exact_strict": {
+            "TP": 305,
+            "FP": 179,
+            "FN": 172,
+            "precision": 63.02,
+            "recall": 63.94,
+            "f1": 63.48
+          },
+          "relation": {
+            "TP": 144,
+            "FP": 54,
+            "FN": 59,
+            "precision": 72.73,
+            "recall": 70.94,
+            "f1": 71.82
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 81.44,
+            "unrecognized_total": 3,
+            "confirmed_total": 46,
+            "confirmed_correct": 35,
+            "confirmed_to_negated": 8,
+            "confirmed_to_hypothetical": 3,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 32,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 12,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 3,
+            "hypothetical_unrecognized": 2,
+            "hypothetical_false_defect_rate": 5.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 35,
+              "confirmed_issue->hypothetical_uncertain": 3,
+              "confirmed_issue->negated_or_safe": 8,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 12,
+              "hypothetical_uncertain->negated_or_safe": 3,
+              "hypothetical_uncertain->unrecognized": 2,
+              "negated_or_safe->negated_or_safe": 32,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "unrecognized_total": 2,
+            "implemented_total": 14,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 3,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 22,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 2,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 3,
+              "non_implemented->non_implemented": 22,
+              "non_implemented->unrecognized": 2
+            }
+          }
+        },
+        {
+          "method": "+ 规则二（否定与推测校验）",
+          "entity": {
+            "TP": 352,
+            "FP": 144,
+            "FN": 125,
+            "precision": 70.97,
+            "recall": 73.79,
+            "f1": 72.35
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 185,
+            "FN": 166,
+            "precision": 62.7,
+            "recall": 65.2,
+            "f1": 63.93
+          },
+          "relation": {
+            "TP": 146,
+            "FP": 62,
+            "FN": 57,
+            "precision": 70.19,
+            "recall": 71.92,
+            "f1": 71.05
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 81.44,
+            "unrecognized_total": 3,
+            "confirmed_total": 46,
+            "confirmed_correct": 35,
+            "confirmed_to_negated": 8,
+            "confirmed_to_hypothetical": 3,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 31,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 1,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 13,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 2,
+            "hypothetical_unrecognized": 2,
+            "hypothetical_false_defect_rate": 5.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 35,
+              "confirmed_issue->hypothetical_uncertain": 3,
+              "confirmed_issue->negated_or_safe": 8,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 13,
+              "hypothetical_uncertain->negated_or_safe": 2,
+              "hypothetical_uncertain->unrecognized": 2,
+              "negated_or_safe->hypothetical_uncertain": 1,
+              "negated_or_safe->negated_or_safe": 31,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "unrecognized_total": 2,
+            "implemented_total": 14,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 3,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 22,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 2,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 3,
+              "non_implemented->non_implemented": 22,
+              "non_implemented->unrecognized": 2
+            }
+          }
+        },
+        {
+          "method": "+ 规则三（处置实施核验）",
+          "entity": {
+            "TP": 352,
+            "FP": 144,
+            "FN": 125,
+            "precision": 70.97,
+            "recall": 73.79,
+            "f1": 72.35
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 185,
+            "FN": 166,
+            "precision": 62.7,
+            "recall": 65.2,
+            "f1": 63.93
+          },
+          "relation": {
+            "TP": 147,
+            "FP": 66,
+            "FN": 56,
+            "precision": 69.01,
+            "recall": 72.41,
+            "f1": 70.67
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 81.44,
+            "unrecognized_total": 3,
+            "confirmed_total": 46,
+            "confirmed_correct": 35,
+            "confirmed_to_negated": 8,
+            "confirmed_to_hypothetical": 3,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 32,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 12,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 3,
+            "hypothetical_unrecognized": 2,
+            "hypothetical_false_defect_rate": 5.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 35,
+              "confirmed_issue->hypothetical_uncertain": 3,
+              "confirmed_issue->negated_or_safe": 8,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 12,
+              "hypothetical_uncertain->negated_or_safe": 3,
+              "hypothetical_uncertain->unrecognized": 2,
+              "negated_or_safe->negated_or_safe": 32,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "unrecognized_total": 2,
+            "implemented_total": 14,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 3,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 22,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 2,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 3,
+              "non_implemented->non_implemented": 22,
+              "non_implemented->unrecognized": 2
+            }
+          }
+        },
+        {
+          "method": "完整方法（严格原下标）",
+          "entity": {
+            "TP": 347,
+            "FP": 137,
+            "FN": 130,
+            "precision": 71.69,
+            "recall": 72.75,
+            "f1": 72.22
+          },
+          "entity_exact_strict": {
+            "TP": 305,
+            "FP": 179,
+            "FN": 172,
+            "precision": 63.02,
+            "recall": 63.94,
+            "f1": 63.48
+          },
+          "relation": {
+            "TP": 143,
+            "FP": 48,
+            "FN": 60,
+            "precision": 74.87,
+            "recall": 70.44,
+            "f1": 72.59
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 81.44,
+            "unrecognized_total": 3,
+            "confirmed_total": 46,
+            "confirmed_correct": 35,
+            "confirmed_to_negated": 8,
+            "confirmed_to_hypothetical": 3,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 31,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 1,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 13,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 2,
+            "hypothetical_unrecognized": 2,
+            "hypothetical_false_defect_rate": 5.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 35,
+              "confirmed_issue->hypothetical_uncertain": 3,
+              "confirmed_issue->negated_or_safe": 8,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 13,
+              "hypothetical_uncertain->negated_or_safe": 2,
+              "hypothetical_uncertain->unrecognized": 2,
+              "negated_or_safe->hypothetical_uncertain": 1,
+              "negated_or_safe->negated_or_safe": 31,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "unrecognized_total": 2,
+            "implemented_total": 14,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 3,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 22,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 2,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 3,
+              "non_implemented->non_implemented": 22,
+              "non_implemented->unrecognized": 2
+            }
+          }
+        },
+        {
+          "method": "完整方法+空白容忍对齐恢复",
+          "entity": {
+            "TP": 352,
+            "FP": 140,
+            "FN": 125,
+            "precision": 71.54,
+            "recall": 73.79,
+            "f1": 72.65
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 181,
+            "FN": 166,
+            "precision": 63.21,
+            "recall": 65.2,
+            "f1": 64.19
+          },
+          "relation": {
+            "TP": 146,
+            "FP": 52,
+            "FN": 57,
+            "precision": 73.74,
+            "recall": 71.92,
+            "f1": 72.82
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 81.44,
+            "unrecognized_total": 3,
+            "confirmed_total": 46,
+            "confirmed_correct": 35,
+            "confirmed_to_negated": 8,
+            "confirmed_to_hypothetical": 3,
+            "confirmed_unrecognized": 0,
+            "negated_total": 33,
+            "negated_correct": 31,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 1,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_correct": 13,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 2,
+            "hypothetical_unrecognized": 2,
+            "hypothetical_false_defect_rate": 5.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 35,
+              "confirmed_issue->hypothetical_uncertain": 3,
+              "confirmed_issue->negated_or_safe": 8,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 13,
+              "hypothetical_uncertain->negated_or_safe": 2,
+              "hypothetical_uncertain->unrecognized": 2,
+              "negated_or_safe->hypothetical_uncertain": 1,
+              "negated_or_safe->negated_or_safe": 31,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "unrecognized_total": 2,
+            "implemented_total": 14,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 3,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 24,
+            "non_implemented_correct": 22,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 2,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 3,
+              "non_implemented->non_implemented": 22,
+              "non_implemented->unrecognized": 2
+            }
+          }
+        }
+      ],
+      "quarantine_summary": {
+        "sample_count": 59,
+        "clean_valid_total": 44,
+        "triggered_total": 15,
+        "quarantined_objects_total": 79,
+        "retained_claims": 270,
+        "retained_entities": 583,
+        "retained_events": 118,
+        "retained_relations": 171,
+        "table_rows": [
+          {
+            "group": "病害描述语句",
+            "count": 9,
+            "clean_valid": 6,
+            "quarantined_samples": 3,
+            "quarantined_objects": 16,
+            "error_categories": {
+              "span_or_source_alignment": 2,
+              "other_schema": 1
+            }
+          },
+          {
+            "group": "监测异常语句",
+            "count": 11,
+            "clean_valid": 10,
+            "quarantined_samples": 1,
+            "quarantined_objects": 3,
+            "error_categories": {
+              "span_or_source_alignment": 1
+            }
+          },
+          {
+            "group": "安全否定语句",
+            "count": 6,
+            "clean_valid": 5,
+            "quarantined_samples": 1,
+            "quarantined_objects": 2,
+            "error_categories": {
+              "treatment_status": 1
+            }
+          },
+          {
+            "group": "工程处置语句",
+            "count": 6,
+            "clean_valid": 1,
+            "quarantined_samples": 5,
+            "quarantined_objects": 42,
+            "error_categories": {
+              "relation_endpoint_type": 2,
+              "treatment_status": 4,
+              "span_or_source_alignment": 3
+            }
+          },
+          {
+            "group": "风险推测语句",
+            "count": 9,
+            "clean_valid": 5,
+            "quarantined_samples": 4,
+            "quarantined_objects": 16,
+            "error_categories": {
+              "span_or_source_alignment": 4,
+              "treatment_status": 3
+            }
+          },
+          {
+            "group": "因果及复合语境",
+            "count": 13,
+            "clean_valid": 12,
+            "quarantined_samples": 1,
+            "quarantined_objects": 0,
+            "error_categories": {
+              "other_schema": 1
+            }
+          },
+          {
+            "group": "常规事实与噪声",
+            "count": 5,
+            "clean_valid": 5,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          }
+        ]
+      }
+    },
+    "eval_blind20": {
+      "gold_meta": {
+        "benchmark_version": "ch02-human-verified-gold-100/v2.1-5rules",
+        "sample_count": 100,
+        "human_verified_rows": 100,
+        "total_gold_entities": 739,
+        "total_gold_relations": 301,
+        "total_gold_polarity_items": 168,
+        "polarity_item_distribution": {
+          "confirmed_issue": 72,
+          "negated_or_safe": 69,
+          "hypothetical_uncertain": 27
+        },
+        "total_gold_treatment_items": 48,
+        "treatment_item_distribution": {
+          "non_implemented": 33,
+          "implemented": 15
+        },
+        "human_double_blind_iaa": {
+          "overlap_annotated_count": 30,
+          "annotator_A_file": "01_作者100段金标准终审核定表_AnnotatorA.csv",
+          "annotator_B_file": "02_第二标注人30段独立盲标表_AnnotatorB_Blind30.csv",
+          "source_usable_2cls": {
+            "n": 30,
+            "po_pct": 90.0,
+            "pe_pct": 62.0,
+            "kappa": 0.7368,
+            "confusion": {
+              "False__vs__False": 6,
+              "True__vs__True": 21,
+              "False__vs__True": 3
+            }
+          },
+          "segment_polarity_4cls": {
+            "n": 30,
+            "po_pct": 86.67,
+            "pe_pct": 37.56,
+            "kappa": 0.7865,
+            "confusion": {
+              "no_safety_claim__vs__no_safety_claim": 13,
+              "confirmed_issue__vs__negated_or_safe": 1,
+              "no_safety_claim__vs__confirmed_issue": 3,
+              "confirmed_issue__vs__confirmed_issue": 9,
+              "negated_or_safe__vs__negated_or_safe": 2,
+              "hypothetical_uncertain__vs__hypothetical_uncertain": 2
+            }
+          },
+          "segment_treatment_3cls": {
+            "n": 30,
+            "po_pct": 96.67,
+            "pe_pct": 44.0,
+            "kappa": 0.9405,
+            "confusion": {
+              "none__vs__none": 18,
+              "implemented__vs__implemented": 6,
+              "non_implemented__vs__implemented": 1,
+              "non_implemented__vs__non_implemented": 5
+            }
+          },
+          "entity_pairwise_f1": {
+            "count_A": 284,
+            "count_B": 254,
+            "exact_overlap": 166,
+            "exact_f1_pct": 61.71,
+            "boundary_tolerant_f1_pct": 72.95,
+            "canonical_bipartite_overlap": 187,
+            "canonical_bipartite_f1_pct": 69.52
+          },
+          "relation_pairwise_f1": {
+            "count_A": 105,
+            "count_B": 78,
+            "exact_overlap": 39,
+            "exact_f1_pct": 42.62,
+            "boundary_tolerant_f1_pct": 59.64,
+            "canonical_bipartite_overlap": 57,
+            "canonical_bipartite_f1_pct": 62.3
+          },
+          "stratified_30_subset_iaa": {},
+          "disagreement_rows_count": 24,
+          "format_warnings": []
+        },
+        "format_warnings": [],
+        "derived_from": "ch02_extraction_gold_100_human.json",
+        "unified_entity_classes": 8,
+        "blind30_count": 30
+      },
+      "method_comparisons": [
+        {
+          "method": "词典与正则基线",
+          "entity": {
+            "TP": 50,
+            "FP": 161,
+            "FN": 181,
+            "precision": 23.7,
+            "recall": 21.65,
+            "f1": 22.62
+          },
+          "entity_exact_strict": {
+            "TP": 34,
+            "FP": 177,
+            "FN": 197,
+            "precision": 16.11,
+            "recall": 14.72,
+            "f1": 15.38
+          },
+          "relation": {
+            "TP": 7,
+            "FP": 26,
+            "FN": 77,
+            "precision": 21.21,
+            "recall": 8.33,
+            "f1": 11.97
+          },
+          "polarity": {
+            "TP": 7,
+            "FP": 9,
+            "FN": 6,
+            "precision": 43.75,
+            "recall": 53.85,
+            "f1": 48.28,
+            "three_class_acc": 40.62,
+            "unrecognized_total": 0,
+            "confirmed_total": 13,
+            "confirmed_correct": 7,
+            "confirmed_to_negated": 6,
+            "confirmed_to_hypothetical": 0,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 6,
+            "negated_false_defect_cnt": 4,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 40.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 0,
+            "hypothetical_false_defect_cnt": 5,
+            "hypothetical_to_negated": 4,
+            "hypothetical_unrecognized": 0,
+            "hypothetical_false_defect_rate": 55.56,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 7,
+              "confirmed_issue->negated_or_safe": 6,
+              "hypothetical_uncertain->confirmed_issue": 5,
+              "hypothetical_uncertain->negated_or_safe": 4,
+              "negated_or_safe->confirmed_issue": 4,
+              "negated_or_safe->negated_or_safe": 6
+            }
+          },
+          "treatment_status": {
+            "TP": 8,
+            "FP": 7,
+            "FN": 4,
+            "precision": 53.33,
+            "recall": 66.67,
+            "f1": 59.26,
+            "unrecognized_total": 0,
+            "implemented_total": 12,
+            "implemented_correct": 8,
+            "implemented_to_non_impl": 4,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 3,
+            "false_upgrade_cnt": 7,
+            "non_implemented_unrecognized": 0,
+            "false_upgrade_rate": 70.0,
+            "confusion": {
+              "implemented->implemented": 8,
+              "implemented->non_implemented": 4,
+              "non_implemented->implemented": 7,
+              "non_implemented->non_implemented": 3
+            }
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 扁平提示基线",
+          "entity": {
+            "TP": 88,
+            "FP": 87,
+            "FN": 143,
+            "precision": 50.29,
+            "recall": 38.1,
+            "f1": 43.35
+          },
+          "entity_exact_strict": {
+            "TP": 67,
+            "FP": 108,
+            "FN": 164,
+            "precision": 38.29,
+            "recall": 29.0,
+            "f1": 33.0
+          },
+          "relation": {
+            "TP": 23,
+            "FP": 91,
+            "FN": 61,
+            "precision": 20.18,
+            "recall": 27.38,
+            "f1": 23.23
+          },
+          "polarity": {
+            "TP": 12,
+            "FP": 11,
+            "FN": 1,
+            "precision": 52.17,
+            "recall": 92.31,
+            "f1": 66.67,
+            "three_class_acc": 59.38,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 12,
+            "confirmed_to_negated": 1,
+            "confirmed_to_hypothetical": 0,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 1,
+            "negated_false_defect_cnt": 8,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 1,
+            "negated_false_defect_rate": 80.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 3,
+            "hypothetical_to_negated": 0,
+            "hypothetical_unrecognized": 0,
+            "hypothetical_false_defect_rate": 33.33,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 12,
+              "confirmed_issue->negated_or_safe": 1,
+              "hypothetical_uncertain->confirmed_issue": 3,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "negated_or_safe->confirmed_issue": 8,
+              "negated_or_safe->negated_or_safe": 1,
+              "negated_or_safe->unrecognized": 1
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 1,
+            "FN": 1,
+            "precision": 91.67,
+            "recall": 91.67,
+            "f1": 91.67,
+            "unrecognized_total": 0,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 1,
+            "non_implemented_unrecognized": 0,
+            "false_upgrade_rate": 10.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->implemented": 1,
+              "non_implemented->non_implemented": 9
+            }
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 四层原输出",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 25,
+            "FN": 29,
+            "precision": 68.75,
+            "recall": 65.48,
+            "f1": 67.07
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 75.0,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 8,
+            "confirmed_to_negated": 3,
+            "confirmed_to_hypothetical": 2,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 1,
+            "hypothetical_false_defect_rate": 11.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 8,
+              "confirmed_issue->hypothetical_uncertain": 2,
+              "confirmed_issue->negated_or_safe": 3,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "hypothetical_uncertain->unrecognized": 1,
+              "negated_or_safe->negated_or_safe": 10
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "unrecognized_total": 1,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 1,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->non_implemented": 9,
+              "non_implemented->unrecognized": 1
+            }
+          }
+        },
+        {
+          "method": "+ 规则一（定位与端点约束）",
+          "entity": {
+            "TP": 179,
+            "FP": 75,
+            "FN": 52,
+            "precision": 70.47,
+            "recall": 77.49,
+            "f1": 73.81
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 96,
+            "FN": 73,
+            "precision": 62.2,
+            "recall": 68.4,
+            "f1": 65.15
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 25,
+            "FN": 29,
+            "precision": 68.75,
+            "recall": 65.48,
+            "f1": 67.07
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 75.0,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 8,
+            "confirmed_to_negated": 3,
+            "confirmed_to_hypothetical": 2,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 1,
+            "hypothetical_false_defect_rate": 11.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 8,
+              "confirmed_issue->hypothetical_uncertain": 2,
+              "confirmed_issue->negated_or_safe": 3,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "hypothetical_uncertain->unrecognized": 1,
+              "negated_or_safe->negated_or_safe": 10
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "unrecognized_total": 1,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 1,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->non_implemented": 9,
+              "non_implemented->unrecognized": 1
+            }
+          }
+        },
+        {
+          "method": "+ 规则二（否定与推测校验）",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 23,
+            "FN": 29,
+            "precision": 70.51,
+            "recall": 65.48,
+            "f1": 67.9
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 71.88,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 8,
+            "confirmed_to_negated": 3,
+            "confirmed_to_hypothetical": 2,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 9,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 1,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 1,
+            "hypothetical_false_defect_rate": 11.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 8,
+              "confirmed_issue->hypothetical_uncertain": 2,
+              "confirmed_issue->negated_or_safe": 3,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "hypothetical_uncertain->unrecognized": 1,
+              "negated_or_safe->hypothetical_uncertain": 1,
+              "negated_or_safe->negated_or_safe": 9
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "unrecognized_total": 1,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 1,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->non_implemented": 9,
+              "non_implemented->unrecognized": 1
+            }
+          }
+        },
+        {
+          "method": "+ 规则三（处置实施核验）",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 24,
+            "FN": 29,
+            "precision": 69.62,
+            "recall": 65.48,
+            "f1": 67.48
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 75.0,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 8,
+            "confirmed_to_negated": 3,
+            "confirmed_to_hypothetical": 2,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 0,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 1,
+            "hypothetical_false_defect_rate": 11.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 8,
+              "confirmed_issue->hypothetical_uncertain": 2,
+              "confirmed_issue->negated_or_safe": 3,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "hypothetical_uncertain->unrecognized": 1,
+              "negated_or_safe->negated_or_safe": 10
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "unrecognized_total": 1,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 1,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->non_implemented": 9,
+              "non_implemented->unrecognized": 1
+            }
+          }
+        },
+        {
+          "method": "完整方法（严格原下标）",
+          "entity": {
+            "TP": 179,
+            "FP": 75,
+            "FN": 52,
+            "precision": 70.47,
+            "recall": 77.49,
+            "f1": 73.81
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 96,
+            "FN": 73,
+            "precision": 62.2,
+            "recall": 68.4,
+            "f1": 65.15
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 22,
+            "FN": 29,
+            "precision": 71.43,
+            "recall": 65.48,
+            "f1": 68.32
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 71.88,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 8,
+            "confirmed_to_negated": 3,
+            "confirmed_to_hypothetical": 2,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 9,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 1,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 1,
+            "hypothetical_false_defect_rate": 11.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 8,
+              "confirmed_issue->hypothetical_uncertain": 2,
+              "confirmed_issue->negated_or_safe": 3,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "hypothetical_uncertain->unrecognized": 1,
+              "negated_or_safe->hypothetical_uncertain": 1,
+              "negated_or_safe->negated_or_safe": 9
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "unrecognized_total": 1,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 1,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->non_implemented": 9,
+              "non_implemented->unrecognized": 1
+            }
+          }
+        },
+        {
+          "method": "完整方法+空白容忍对齐恢复",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 57,
+            "FP": 22,
+            "FN": 27,
+            "precision": 72.15,
+            "recall": 67.86,
+            "f1": 69.94
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 71.88,
+            "unrecognized_total": 1,
+            "confirmed_total": 13,
+            "confirmed_correct": 8,
+            "confirmed_to_negated": 3,
+            "confirmed_to_hypothetical": 2,
+            "confirmed_unrecognized": 0,
+            "negated_total": 10,
+            "negated_correct": 9,
+            "negated_false_defect_cnt": 0,
+            "negated_to_hypothetical": 1,
+            "negated_unrecognized": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_correct": 6,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_to_negated": 1,
+            "hypothetical_unrecognized": 1,
+            "hypothetical_false_defect_rate": 11.11,
+            "confusion": {
+              "confirmed_issue->confirmed_issue": 8,
+              "confirmed_issue->hypothetical_uncertain": 2,
+              "confirmed_issue->negated_or_safe": 3,
+              "hypothetical_uncertain->confirmed_issue": 1,
+              "hypothetical_uncertain->hypothetical_uncertain": 6,
+              "hypothetical_uncertain->negated_or_safe": 1,
+              "hypothetical_uncertain->unrecognized": 1,
+              "negated_or_safe->hypothetical_uncertain": 1,
+              "negated_or_safe->negated_or_safe": 9
+            }
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "unrecognized_total": 1,
+            "implemented_total": 12,
+            "implemented_correct": 11,
+            "implemented_to_non_impl": 1,
+            "implemented_unrecognized": 0,
+            "non_implemented_total": 10,
+            "non_implemented_correct": 9,
+            "false_upgrade_cnt": 0,
+            "non_implemented_unrecognized": 1,
+            "false_upgrade_rate": 0.0,
+            "confusion": {
+              "implemented->implemented": 11,
+              "implemented->non_implemented": 1,
+              "non_implemented->non_implemented": 9,
+              "non_implemented->unrecognized": 1
+            }
+          }
+        }
+      ],
+      "quarantine_summary": {
+        "sample_count": 20,
+        "clean_valid_total": 12,
+        "triggered_total": 8,
+        "quarantined_objects_total": 23,
+        "retained_claims": 107,
+        "retained_entities": 298,
+        "retained_events": 53,
+        "retained_relations": 69,
+        "table_rows": [
+          {
+            "group": "病害描述语句",
+            "count": 3,
+            "clean_valid": 3,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          },
+          {
+            "group": "监测异常语句",
+            "count": 3,
+            "clean_valid": 3,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          },
+          {
+            "group": "安全否定语句",
+            "count": 2,
+            "clean_valid": 0,
+            "quarantined_samples": 2,
+            "quarantined_objects": 3,
+            "error_categories": {
+              "span_or_source_alignment": 1,
+              "treatment_status": 1
+            }
+          },
+          {
+            "group": "工程处置语句",
+            "count": 3,
+            "clean_valid": 0,
+            "quarantined_samples": 3,
+            "quarantined_objects": 6,
+            "error_categories": {
+              "treatment_status": 2,
+              "span_or_source_alignment": 1
+            }
+          },
+          {
+            "group": "风险推测语句",
+            "count": 4,
+            "clean_valid": 2,
+            "quarantined_samples": 2,
+            "quarantined_objects": 13,
+            "error_categories": {
+              "relation_evidence_ownership": 1,
+              "span_or_source_alignment": 1
+            }
+          },
+          {
+            "group": "因果及复合语境",
+            "count": 3,
+            "clean_valid": 3,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          },
+          {
+            "group": "常规事实与噪声",
+            "count": 2,
+            "clean_valid": 1,
+            "quarantined_samples": 1,
+            "quarantined_objects": 1,
+            "error_categories": {
+              "span_or_source_alignment": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "alignment_3dams": {
+    "benchmark_version": "ch02-alignment-238-frozen-v2.0-audited",
+    "whitening_bg_corpus_size": 991,
+    "total_pairs": 238,
+    "val_pairs": 99,
+    "test_pairs": 139,
+    "test_pos": 54,
+    "test_neg": 85,
+    "test_cross_pairs": 62,
+    "stratum_test_dist": {
+      "G_real_neg": 45,
+      "G_real_pos": 10,
+      "N_dir": 9,
+      "N_struct": 9,
+      "P_hard": 10,
+      "N_cross": 7,
+      "N_num": 15,
+      "P_elev": 15,
+      "P_num": 11,
+      "P_syn": 8
+    },
+    "selected_params": {
+      "alpha": 0.55,
+      "tau": 0.28,
+      "val_best_f1": 89.41,
+      "val_tau_plateau_at_best_alpha": [
+        0.28
+      ]
+    },
+    "methods": [
+      {
+        "method": "字符 TF-IDF 基线",
+        "tau": 0.2,
+        "alpha": null,
+        "val_f1": 61.29,
+        "TP": 51,
+        "FP": 70,
+        "FN": 3,
+        "TN": 15,
+        "precision": 42.15,
+        "recall": 94.44,
+        "f1": 58.29,
+        "accuracy": 47.48,
+        "cross_f1": 28.57
+      },
+      {
+        "method": "白化 RoBERTa 基线",
+        "tau": 0.12,
+        "alpha": null,
+        "val_f1": 58.91,
+        "TP": 53,
+        "FP": 69,
+        "FN": 1,
+        "TN": 16,
+        "precision": 43.44,
+        "recall": 98.15,
+        "f1": 60.23,
+        "accuracy": 49.64,
+        "cross_f1": 30.51
+      },
+      {
+        "method": "无编号约束的双通道方法",
+        "alpha": 0.55,
+        "tau": 0.4,
+        "val_f1": 64.71,
+        "TP": 48,
+        "FP": 49,
+        "FN": 6,
+        "TN": 36,
+        "precision": 49.48,
+        "recall": 88.89,
+        "f1": 63.58,
+        "accuracy": 60.43,
+        "cross_f1": 34.78
+      },
+      {
+        "method": "名称规范化且无编号空间冲突",
+        "alpha": null,
+        "tau": null,
+        "val_f1": 51.85,
+        "TP": 20,
+        "FP": 0,
+        "FN": 34,
+        "TN": 85,
+        "precision": 100.0,
+        "recall": 37.04,
+        "f1": 54.05,
+        "accuracy": 75.54,
+        "cross_f1": 0.0
+      },
+      {
+        "method": "未规范双通道 + 编号约束",
+        "alpha": 1.0,
+        "tau": 0.2,
+        "val_f1": 86.36,
+        "TP": 51,
+        "FP": 12,
+        "FN": 3,
+        "TN": 73,
+        "precision": 80.95,
+        "recall": 94.44,
+        "f1": 87.18,
+        "accuracy": 89.21,
+        "cross_f1": 66.67
+      },
+      {
+        "method": "仅含字面相似度方法",
+        "tau": 0.2,
+        "alpha": null,
+        "val_f1": 87.64,
+        "TP": 51,
+        "FP": 11,
+        "FN": 3,
+        "TN": 74,
+        "precision": 82.26,
+        "recall": 94.44,
+        "f1": 87.93,
+        "accuracy": 89.93,
+        "cross_f1": 66.67
+      },
+      {
+        "method": "仅含语义相似度方法",
+        "tau": 0.38,
+        "alpha": null,
+        "val_f1": 86.49,
+        "TP": 49,
+        "FP": 4,
+        "FN": 5,
+        "TN": 81,
+        "precision": 92.45,
+        "recall": 90.74,
+        "f1": 91.59,
+        "accuracy": 93.53,
+        "cross_f1": 73.68
+      },
+      {
+        "method": "本文完整方法",
+        "alpha": 0.55,
+        "tau": 0.28,
+        "val_f1": 89.41,
+        "TP": 51,
+        "FP": 8,
+        "FN": 3,
+        "TN": 77,
+        "precision": 86.44,
+        "recall": 94.44,
+        "f1": 90.27,
+        "accuracy": 92.09,
+        "cross_f1": 72.0
+      }
+    ],
+    "negative_interception_breakdown": {
+      "test_neg_total": 85,
+      "blocked_by_delta_zero": 64,
+      "blocked_by_delta_zero_pct": 75.29,
+      "delta_zero_reasons": {
+        "station_conflict": 22,
+        "sensor_code_conflict": 11,
+        "other_num_conflict": 7,
+        "section_num_conflict": 12,
+        "direction_conflict": 7,
+        "elev_conflict": 5
+      },
+      "excluded_by_threshold_tau": 13,
+      "excluded_by_threshold_tau_pct": 15.29,
+      "total_intercepted": 77,
+      "total_interception_rate_pct": 90.59,
+      "nodelta_baselines_interception_pct": {
+        "字符 TF-IDF 基线": 17.65,
+        "白化 RoBERTa 基线": 18.82,
+        "无编号约束的双通道方法": 42.35
+      },
+      "false_positives": [
+        {
+          "pair_id": "AL-104",
+          "stratum": "G_real_neg",
+          "pair": "普定:坝体结构裂缝 vs 普定:坝体结构渗水",
+          "lex_norm": 0.5415,
+          "sem_norm": 0.3844,
+          "sim": 0.4708
+        },
+        {
+          "pair_id": "AL-107",
+          "stratum": "G_real_neg",
+          "pair": "普定:近坝岸坡与边坡变形 vs 普定:近坝岸坡与边坡滑坡",
+          "lex_norm": 0.7039,
+          "sem_norm": 0.3461,
+          "sim": 0.5429
+        },
+        {
+          "pair_id": "AL-109",
+          "stratum": "G_real_neg",
+          "pair": "普定:近坝岸坡与边坡渗水 vs 普定:近坝岸坡与边坡滑坡",
+          "lex_norm": 0.735,
+          "sem_norm": 0.425,
+          "sim": 0.5955
+        },
+        {
+          "pair_id": "AL-138",
+          "stratum": "G_real_neg",
+          "pair": "普定:坝体结构裂缝 vs 普定:坝体结构变形",
+          "lex_norm": 0.4864,
+          "sem_norm": 0.3124,
+          "sim": 0.4081
+        },
+        {
+          "pair_id": "AL-163",
+          "stratum": "N_dir",
+          "pair": "光照:坝顶水平位移监测点 vs 光照:坝顶垂直沉降监测点",
+          "lex_norm": 0.2159,
+          "sem_norm": 0.4672,
+          "sim": 0.329
+        },
+        {
+          "pair_id": "AL-190",
+          "stratum": "N_struct",
+          "pair": "光照:泄洪表孔预应力闸墩 vs 光照:泄洪底孔右导墙",
+          "lex_norm": 0.2334,
+          "sem_norm": 0.4625,
+          "sim": 0.3365
+        },
+        {
+          "pair_id": "AL-110",
+          "stratum": "G_real_neg",
+          "pair": "善泥坡:坝体结构缺陷异常 vs 善泥坡:坝基与建基面缺陷异常",
+          "lex_norm": 0.3723,
+          "sem_norm": 0.257,
+          "sim": 0.3204
+        },
+        {
+          "pair_id": "AL-143",
+          "stratum": "G_real_neg",
+          "pair": "普定:坝体结构裂缝 vs 普定:坝体结构缺陷异常",
+          "lex_norm": 0.5137,
+          "sem_norm": 0.2969,
+          "sim": 0.4161
+        }
+      ],
+      "false_negatives": [
+        {
+          "pair_id": "AL-145",
+          "stratum": "G_real_pos",
+          "pair": "善泥坡:大坝基础 vs 善泥坡:拱坝建基面",
+          "delta": 1,
+          "reason": "pass",
+          "lex_norm": 0.118,
+          "sem_norm": 0.0808,
+          "sim": 0.1013
+        },
+        {
+          "pair_id": "AL-213",
+          "stratum": "P_hard",
+          "pair": "光照:大坝上游防渗面板表面温度缝 vs 光照:上游面混凝土温缩龟裂",
+          "delta": 1,
+          "reason": "pass",
+          "lex_norm": 0.1547,
+          "sem_norm": 0.202,
+          "sim": 0.176
+        },
+        {
+          "pair_id": "AL-217",
+          "stratum": "P_hard",
+          "pair": "光照:碾压混凝土层面结合薄弱带 vs 光照:坝体RCC施工层面软弱面",
+          "delta": 1,
+          "reason": "pass",
+          "lex_norm": 0.1484,
+          "sem_norm": 0.215,
+          "sim": 0.1784
+        }
+      ],
+      "pos_fn_delta_zero": 0
+    },
+    "case_examples": {
+      "case_block_alias": {
+        "t1": "12号坝段",
+        "t2": "12#坝段",
+        "nt1": "12#坝段",
+        "nt2": "12#坝段",
+        "norm_equal": true,
+        "delta": 1,
+        "constraint_reason": "pass",
+        "lex_norm": 1.0,
+        "sem_norm": 1.0,
+        "weighted_before_delta_at_best_alpha": 1.0,
+        "weighted_before_delta_at_030": 1.0,
+        "final_sim": 1.0
+      },
+      "case_block_curtain": {
+        "t1": "12号坝段防渗帷幕",
+        "t2": "12#坝段防渗帷幕",
+        "nt1": "12#坝段防渗帷幕",
+        "nt2": "12#坝段防渗帷幕",
+        "norm_equal": true,
+        "delta": 1,
+        "constraint_reason": "pass",
+        "lex_norm": 1.0,
+        "sem_norm": 1.0,
+        "weighted_before_delta_at_best_alpha": 1.0,
+        "weighted_before_delta_at_030": 1.0,
+        "final_sim": 1.0
+      },
+      "case_sensor_supp": {
+        "t1": "12#坝段 UPB1-8",
+        "t2": "12#坝段 UPB1-8增",
+        "nt1": "12#坝段UPB1-8",
+        "nt2": "12#坝段UPB1-8增",
+        "norm_equal": false,
+        "delta": 0,
+        "constraint_reason": "sensor_code_conflict",
+        "lex_norm": 0.8934,
+        "sem_norm": 0.8566,
+        "weighted_before_delta_at_best_alpha": 0.8768,
+        "weighted_before_delta_at_030": 0.8677,
+        "final_sim": 0.0
+      },
+      "case_sensor_supp_bare": {
+        "t1": "UPB1-8",
+        "t2": "UPB1-8增",
+        "nt1": "UPB1-8",
+        "nt2": "UPB1-8增",
+        "norm_equal": false,
+        "delta": 0,
+        "constraint_reason": "sensor_code_conflict",
+        "lex_norm": 0.8349,
+        "sem_norm": 0.8249,
+        "weighted_before_delta_at_best_alpha": 0.8304,
+        "weighted_before_delta_at_030": 0.8279,
+        "final_sim": 0.0
+      }
+    }
+  },
+  "terminal_audit_3dams": {
+    "total_audited_3dams": 73,
+    "by_station": {
+      "光照": 60,
+      "善泥坡": 5,
+      "普定": 8
+    },
+    "by_rel": {
+      "发生病害": {
+        "完全准确": 28,
+        "粒度或边界偏差": 5
+      },
+      "检查部位": {
+        "完全准确": 13,
+        "粒度或边界偏差": 1
+      },
+      "监测对象": {
+        "完全准确": 14
+      },
+      "采取措施": {
+        "完全准确": 5,
+        "粒度或边界偏差": 2
+      },
+      "后续复查": {
+        "完全准确": 2,
+        "粒度或边界偏差": 3
+      }
+    }
+  },
+  "storage_latency": {
+    "benchmark_mode": "in_memory_kg_adjacency_index_plus_sqlite",
+    "db_file": "全量监测历史.db",
+    "db_size_mb": 1677.5,
+    "Q1_defect_1hop_full_series": {
+      "runs": 50,
+      "matched_sensors": 1,
+      "fetched_ts_rows": 4332,
+      "mean_ms": 6.84,
+      "p50_ms": 7.46,
+      "p95_ms": 9.06
+    },
+    "Q2_structure_1hop_3yr_slice": {
+      "runs": 50,
+      "matched_sensors": 0,
+      "fetched_ts_rows": 0,
+      "mean_ms": 0.47,
+      "p50_ms": 0.49,
+      "p95_ms": 0.56
+    },
+    "Q3_submode_2hop_sensor_agg": {
+      "runs": 50,
+      "matched_sensors": 0,
+      "fetched_ts_rows": 0,
+      "mean_ms": 0.54,
+      "p50_ms": 0.53,
+      "p95_ms": 0.79
+    }
+  },
+  "crossperiod_human_audited_3dams": {
+    "benchmark_version": "ch02-cp-human90-blind-audited-v2.0",
+    "total_pairs_3dams": 1739,
+    "valid_defect_pairs_3dams": 1208,
+    "multi_groups_3dams": 49,
+    "human_gold_raw_size": 90,
+    "human_gold_excluded_non_defect": 22,
+    "human_gold_valid_size": 68,
+    "human_gold_valid_pos": 24,
+    "human_gold_valid_neg": 44,
+    "tier_v2_population": {
+      "tier2_review": 233,
+      "tier3_auto_reject": 1443,
+      "tier1_auto_merge": 63
+    },
+    "population_all_1739": {
+      "total_pairs": 1739,
+      "decision_counts": {
+        "tier2_llm_merge": 161,
+        "tier3_auto_reject": 1443,
+        "tier1_auto_merge": 63,
+        "tier2_llm_reject": 43,
+        "tier2_manual_review": 29
+      },
+      "auto_merge": 224,
+      "auto_reject": 1486,
+      "manual_review": 29,
+      "manual_review_pct": 1.67,
+      "manual_reduction_pct": 98.33,
+      "all_pairs_doc_year": {
+        "total": 1739,
+        "same_document": 506,
+        "cross_document_total": 1233,
+        "cross_doc_distinct_year": 48,
+        "cross_doc_same_year": 159,
+        "cross_doc_missing_year": 1026
+      },
+      "auto_merged_doc_year": {
+        "total": 224,
+        "same_document": 78,
+        "cross_document_total": 146,
+        "cross_doc_distinct_year": 9,
+        "cross_doc_same_year": 46,
+        "cross_doc_missing_year": 91
+      }
+    },
+    "population_valid_defects_only": {
+      "total_pairs": 1208,
+      "decision_counts": {
+        "tier2_llm_merge": 161,
+        "tier3_auto_reject": 937,
+        "tier1_auto_merge": 61,
+        "tier2_llm_reject": 30,
+        "tier2_manual_review": 19
+      },
+      "auto_merge": 222,
+      "auto_reject": 967,
+      "manual_review": 19,
+      "manual_review_pct": 1.57,
+      "manual_reduction_pct": 98.43,
+      "all_pairs_doc_year": {
+        "total": 1208,
+        "same_document": 357,
+        "cross_document_total": 851,
+        "cross_doc_distinct_year": 44,
+        "cross_doc_same_year": 153,
+        "cross_doc_missing_year": 654
+      },
+      "auto_merged_doc_year": {
+        "total": 222,
+        "same_document": 77,
+        "cross_document_total": 145,
+        "cross_doc_distinct_year": 9,
+        "cross_doc_same_year": 46,
+        "cross_doc_missing_year": 90
+      }
+    },
+    "eval_on_valid68": {
+      "naive_3key": {
+        "TP": 24,
+        "FP": 44,
+        "FN": 0,
+        "TN": 0,
+        "P": 35.29,
+        "R": 100.0,
+        "F1": 52.17,
+        "Acc": 35.29
+      },
+      "tier1_rules_only": {
+        "TP": 6,
+        "FP": 1,
+        "FN": 18,
+        "TN": 43,
+        "P": 85.71,
+        "R": 25.0,
+        "F1": 38.71,
+        "Acc": 72.06
+      },
+      "tier1_plus_llm_judge": {
+        "TP": 18,
+        "FP": 3,
+        "FN": 6,
+        "TN": 41,
+        "P": 85.71,
+        "R": 75.0,
+        "F1": 80.0,
+        "Acc": 86.76
+      },
+      "decision_by_gold": {
+        "tier1_auto_merge|gold=0": 1,
+        "tier1_auto_merge|gold=1": 6,
+        "tier2_llm_merge|gold=0": 2,
+        "tier2_llm_merge|gold=1": 12,
+        "tier2_llm_reject|gold=0": 5,
+        "tier2_manual_review|gold=0": 2,
+        "tier3_auto_reject|gold=0": 34,
+        "tier3_auto_reject|gold=1": 6
+      },
+      "missed_pos_details": [
+        {
+          "pair_id": "CP3-0474",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2118,
+          "nm_jac": 0.4242,
+          "sem_ctx": 0.2711,
+          "name_a": "调压井开挖边坡多点位移计Ma-2/Mb-2及2台锚索测力计全部失效",
+          "name_b": "调压井后边坡锚索测力计与多点位移计报废停测",
+          "doc_a": "光照水电站监测系统运行性态分析诊断报告2024.6.pdf",
+          "doc_b": "贵州北盘江光照水电站安全监测月报(2024年第3期).pdf"
+        },
+        {
+          "pair_id": "CP3-0505",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2177,
+          "nm_jac": 0.025,
+          "sem_ctx": 0.4074,
+          "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+          "name_b": "落实情况：加强对下游面渗水、坝段间错动变形的",
+          "doc_a": "贵州光照水电站大坝运行性态预判报告.pdf",
+          "doc_b": "贵州光照水电站大坝运行性态预判报告.pdf"
+        },
+        {
+          "pair_id": "CP3-1656",
+          "station": "普定",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2188,
+          "nm_jac": 0.6667,
+          "sem_ctx": 0.1653,
+          "name_a": "坝体结构贯穿性裂缝",
+          "name_b": "坝体结构裂缝",
+          "doc_a": "贵州三岔河普定水电站大坝安全第五次定期检查运行总结报告（盖章版）.pdf",
+          "doc_b": "贵州三岔河普定水电站大坝安全第五次定期检查运行总结报告（盖章版）.pdf"
+        },
+        {
+          "pair_id": "CP3-0526",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2095,
+          "nm_jac": 0.0,
+          "sem_ctx": 0.2957,
+          "name_a": "结构性裂缝",
+          "name_b": "落实情况：加强对下游面渗水、坝段间错动变形的",
+          "doc_a": "贵州光照水电站大坝安全第二次定期检查报告（zch0523专家组初稿）.docx",
+          "doc_b": "贵州光照水电站大坝运行性态预判报告.pdf"
+        },
+        {
+          "pair_id": "CP3-0410",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.175,
+          "nm_jac": 0.2,
+          "sem_ctx": 0.3592,
+          "name_a": "导流洞永久堵头蓄水过程出现较大渗漏增设补强与平压堵头",
+          "name_b": "导流洞堵头下游洞室积水较深且下部混凝土面有析出物痕迹",
+          "doc_a": "附件1 关于印发贵州光照水电站大坝安全第二次定期检查审查意见的函.pdf",
+          "doc_b": "光照水电站大坝安全第二次定检现场检查报告20240527.pdf"
+        },
+        {
+          "pair_id": "CP3-0188",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.1509,
+          "nm_jac": 0.1389,
+          "sem_ctx": 0.3671,
+          "name_a": "重点关注3#坝段降温引起表面裂缝继续扩展",
+          "name_b": "因此，通过对3#坝段坝基强约束区域温控措施的",
+          "doc_a": "光照水电站大坝安全首次定期检查报告.pdf",
+          "doc_b": "光照水电站大坝第二次定检安全监测资料分析报告2024年归档版本.pdf"
+        }
+      ],
+      "false_pos_details": [
+        {
+          "pair_id": "CP3-1683",
+          "station": "普定",
+          "decision": "tier1_auto_merge",
+          "name_a": "近坝岸坡与边坡滑坡",
+          "name_b": "近坝岸坡与边坡滑坡"
+        },
+        {
+          "pair_id": "CP3-0504",
+          "station": "光照",
+          "decision": "tier2_llm_merge",
+          "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+          "name_b": "底孔闸墩预应力主锚索损失量较大、当前测值较低"
+        },
+        {
+          "pair_id": "CP3-0513",
+          "station": "光照",
+          "decision": "tier2_llm_merge",
+          "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+          "name_b": "（3）闸墩锚索预应力表孔主锚索当前现存吨位最"
+        }
+      ]
+    },
+    "engineering_landing_summary": {
+      "all_3dams_raw_records": 342,
+      "all_3dams_by_nature": {
+        "检查正常": 9,
+        "有效病害": 257,
+        "宏观汇总": 43,
+        "仿真预测": 8,
+        "金结设备": 13,
+        "他坝文献": 12
+      },
+      "all_3dams_by_scope": {
+        "枢纽主体与近坝区": 288,
+        "库区远岸隐患": 42,
+        "非本工程剔除": 12
+      },
+      "all_3dams_kg_this_dam": 330,
+      "all_3dams_hub_struct_specific_records": 185,
+      "all_3dams_unique_phy_hub_struct": 111,
+      "all_3dams_unique_phy_hub_instrument": 29,
+      "all_3dams_unique_phy_far_bank": 23,
+      "all_3dams_unique_phy_mech_equip": 13,
+      "guangzhao_hub_struct_specific_phy": 59,
+      "guangzhao_hub_struct_status_dist": {
+        "已处理且复查稳定": 9,
+        "未处理且复查稳定": 6,
+        "处置或现状不明": 14,
+        "复查仍存异常": 29,
+        "已处理待复查": 1
+      },
+      "guangzhao_hub_struct_dual_status_dist": {
+        "已实施处理|复查确认稳定": 9,
+        "未实施处理|复查确认稳定": 6,
+        "处置情况不明|尚未复查或现状不明": 14,
+        "未实施处理|复查仍存异常": 25,
+        "已实施处理|复查仍存异常": 4,
+        "已实施处理|尚未复查或现状不明": 1
+      },
+      "guangzhao_hub_struct_all_incl_macro_status_dist": {
+        "已处理且复查稳定": 10,
+        "未处理且复查稳定": 7,
+        "处置或现状不明": 15,
+        "复查仍存异常": 31,
+        "已处理待复查": 1
+      },
+      "guangzhao_hub_instrument_phy": 29,
+      "guangzhao_sensor_t4_stats": {
+        "total_rows": 386,
+        "audited_tier_dist": {
+          "直接观测": 61,
+          "相关观测": 180,
+          "部位参考": 145
+        },
+        "old_to_new_transitions": {
+          "直接观测->直接观测": 61,
+          "相关观测->相关观测": 179,
+          "部位参考->部位参考": 52,
+          "直接观测->相关观测": 1,
+          "相关观测->部位参考": 93
+        }
+      }
+    }
+  },
+  "crossperiod_human90_3dams": {
+    "benchmark_version": "ch02-cp-human90-blind-audited-v2.0",
+    "total_pairs_3dams": 1739,
+    "valid_defect_pairs_3dams": 1208,
+    "multi_groups_3dams": 49,
+    "human_gold_raw_size": 90,
+    "human_gold_excluded_non_defect": 22,
+    "human_gold_valid_size": 68,
+    "human_gold_valid_pos": 24,
+    "human_gold_valid_neg": 44,
+    "tier_v2_population": {
+      "tier2_review": 233,
+      "tier3_auto_reject": 1443,
+      "tier1_auto_merge": 63
+    },
+    "population_all_1739": {
+      "total_pairs": 1739,
+      "decision_counts": {
+        "tier2_llm_merge": 161,
+        "tier3_auto_reject": 1443,
+        "tier1_auto_merge": 63,
+        "tier2_llm_reject": 43,
+        "tier2_manual_review": 29
+      },
+      "auto_merge": 224,
+      "auto_reject": 1486,
+      "manual_review": 29,
+      "manual_review_pct": 1.67,
+      "manual_reduction_pct": 98.33,
+      "all_pairs_doc_year": {
+        "total": 1739,
+        "same_document": 506,
+        "cross_document_total": 1233,
+        "cross_doc_distinct_year": 48,
+        "cross_doc_same_year": 159,
+        "cross_doc_missing_year": 1026
+      },
+      "auto_merged_doc_year": {
+        "total": 224,
+        "same_document": 78,
+        "cross_document_total": 146,
+        "cross_doc_distinct_year": 9,
+        "cross_doc_same_year": 46,
+        "cross_doc_missing_year": 91
+      }
+    },
+    "population_valid_defects_only": {
+      "total_pairs": 1208,
+      "decision_counts": {
+        "tier2_llm_merge": 161,
+        "tier3_auto_reject": 937,
+        "tier1_auto_merge": 61,
+        "tier2_llm_reject": 30,
+        "tier2_manual_review": 19
+      },
+      "auto_merge": 222,
+      "auto_reject": 967,
+      "manual_review": 19,
+      "manual_review_pct": 1.57,
+      "manual_reduction_pct": 98.43,
+      "all_pairs_doc_year": {
+        "total": 1208,
+        "same_document": 357,
+        "cross_document_total": 851,
+        "cross_doc_distinct_year": 44,
+        "cross_doc_same_year": 153,
+        "cross_doc_missing_year": 654
+      },
+      "auto_merged_doc_year": {
+        "total": 222,
+        "same_document": 77,
+        "cross_document_total": 145,
+        "cross_doc_distinct_year": 9,
+        "cross_doc_same_year": 46,
+        "cross_doc_missing_year": 90
+      }
+    },
+    "eval_on_valid68": {
+      "naive_3key": {
+        "TP": 24,
+        "FP": 44,
+        "FN": 0,
+        "TN": 0,
+        "P": 35.29,
+        "R": 100.0,
+        "F1": 52.17,
+        "Acc": 35.29
+      },
+      "tier1_rules_only": {
+        "TP": 6,
+        "FP": 1,
+        "FN": 18,
+        "TN": 43,
+        "P": 85.71,
+        "R": 25.0,
+        "F1": 38.71,
+        "Acc": 72.06
+      },
+      "tier1_plus_llm_judge": {
+        "TP": 18,
+        "FP": 3,
+        "FN": 6,
+        "TN": 41,
+        "P": 85.71,
+        "R": 75.0,
+        "F1": 80.0,
+        "Acc": 86.76
+      },
+      "decision_by_gold": {
+        "tier1_auto_merge|gold=0": 1,
+        "tier1_auto_merge|gold=1": 6,
+        "tier2_llm_merge|gold=0": 2,
+        "tier2_llm_merge|gold=1": 12,
+        "tier2_llm_reject|gold=0": 5,
+        "tier2_manual_review|gold=0": 2,
+        "tier3_auto_reject|gold=0": 34,
+        "tier3_auto_reject|gold=1": 6
+      },
+      "missed_pos_details": [
+        {
+          "pair_id": "CP3-0474",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2118,
+          "nm_jac": 0.4242,
+          "sem_ctx": 0.2711,
+          "name_a": "调压井开挖边坡多点位移计Ma-2/Mb-2及2台锚索测力计全部失效",
+          "name_b": "调压井后边坡锚索测力计与多点位移计报废停测",
+          "doc_a": "光照水电站监测系统运行性态分析诊断报告2024.6.pdf",
+          "doc_b": "贵州北盘江光照水电站安全监测月报(2024年第3期).pdf"
+        },
+        {
+          "pair_id": "CP3-0505",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2177,
+          "nm_jac": 0.025,
+          "sem_ctx": 0.4074,
+          "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+          "name_b": "落实情况：加强对下游面渗水、坝段间错动变形的",
+          "doc_a": "贵州光照水电站大坝运行性态预判报告.pdf",
+          "doc_b": "贵州光照水电站大坝运行性态预判报告.pdf"
+        },
+        {
+          "pair_id": "CP3-1656",
+          "station": "普定",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2188,
+          "nm_jac": 0.6667,
+          "sem_ctx": 0.1653,
+          "name_a": "坝体结构贯穿性裂缝",
+          "name_b": "坝体结构裂缝",
+          "doc_a": "贵州三岔河普定水电站大坝安全第五次定期检查运行总结报告（盖章版）.pdf",
+          "doc_b": "贵州三岔河普定水电站大坝安全第五次定期检查运行总结报告（盖章版）.pdf"
+        },
+        {
+          "pair_id": "CP3-0526",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.2095,
+          "nm_jac": 0.0,
+          "sem_ctx": 0.2957,
+          "name_a": "结构性裂缝",
+          "name_b": "落实情况：加强对下游面渗水、坝段间错动变形的",
+          "doc_a": "贵州光照水电站大坝安全第二次定期检查报告（zch0523专家组初稿）.docx",
+          "doc_b": "贵州光照水电站大坝运行性态预判报告.pdf"
+        },
+        {
+          "pair_id": "CP3-0410",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.175,
+          "nm_jac": 0.2,
+          "sem_ctx": 0.3592,
+          "name_a": "导流洞永久堵头蓄水过程出现较大渗漏增设补强与平压堵头",
+          "name_b": "导流洞堵头下游洞室积水较深且下部混凝土面有析出物痕迹",
+          "doc_a": "附件1 关于印发贵州光照水电站大坝安全第二次定期检查审查意见的函.pdf",
+          "doc_b": "光照水电站大坝安全第二次定检现场检查报告20240527.pdf"
+        },
+        {
+          "pair_id": "CP3-0188",
+          "station": "光照",
+          "decision": "tier3_auto_reject",
+          "tier_v2": "tier3_auto_reject",
+          "ex_jac": 0.1509,
+          "nm_jac": 0.1389,
+          "sem_ctx": 0.3671,
+          "name_a": "重点关注3#坝段降温引起表面裂缝继续扩展",
+          "name_b": "因此，通过对3#坝段坝基强约束区域温控措施的",
+          "doc_a": "光照水电站大坝安全首次定期检查报告.pdf",
+          "doc_b": "光照水电站大坝第二次定检安全监测资料分析报告2024年归档版本.pdf"
+        }
+      ],
+      "false_pos_details": [
+        {
+          "pair_id": "CP3-1683",
+          "station": "普定",
+          "decision": "tier1_auto_merge",
+          "name_a": "近坝岸坡与边坡滑坡",
+          "name_b": "近坝岸坡与边坡滑坡"
+        },
+        {
+          "pair_id": "CP3-0504",
+          "station": "光照",
+          "decision": "tier2_llm_merge",
+          "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+          "name_b": "底孔闸墩预应力主锚索损失量较大、当前测值较低"
+        },
+        {
+          "pair_id": "CP3-0513",
+          "station": "光照",
+          "decision": "tier2_llm_merge",
+          "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+          "name_b": "（3）闸墩锚索预应力表孔主锚索当前现存吨位最"
+        }
+      ]
+    },
+    "engineering_landing_summary": {
+      "all_3dams_raw_records": 342,
+      "all_3dams_by_nature": {
+        "检查正常": 9,
+        "有效病害": 257,
+        "宏观汇总": 43,
+        "仿真预测": 8,
+        "金结设备": 13,
+        "他坝文献": 12
+      },
+      "all_3dams_by_scope": {
+        "枢纽主体与近坝区": 288,
+        "库区远岸隐患": 42,
+        "非本工程剔除": 12
+      },
+      "all_3dams_kg_this_dam": 330,
+      "all_3dams_hub_struct_specific_records": 185,
+      "all_3dams_unique_phy_hub_struct": 111,
+      "all_3dams_unique_phy_hub_instrument": 29,
+      "all_3dams_unique_phy_far_bank": 23,
+      "all_3dams_unique_phy_mech_equip": 13,
+      "guangzhao_hub_struct_specific_phy": 59,
+      "guangzhao_hub_struct_status_dist": {
+        "已处理且复查稳定": 9,
+        "未处理且复查稳定": 6,
+        "处置或现状不明": 14,
+        "复查仍存异常": 29,
+        "已处理待复查": 1
+      },
+      "guangzhao_hub_struct_dual_status_dist": {
+        "已实施处理|复查确认稳定": 9,
+        "未实施处理|复查确认稳定": 6,
+        "处置情况不明|尚未复查或现状不明": 14,
+        "未实施处理|复查仍存异常": 25,
+        "已实施处理|复查仍存异常": 4,
+        "已实施处理|尚未复查或现状不明": 1
+      },
+      "guangzhao_hub_struct_all_incl_macro_status_dist": {
+        "已处理且复查稳定": 10,
+        "未处理且复查稳定": 7,
+        "处置或现状不明": 15,
+        "复查仍存异常": 31,
+        "已处理待复查": 1
+      },
+      "guangzhao_hub_instrument_phy": 29,
+      "guangzhao_sensor_t4_stats": {
+        "total_rows": 386,
+        "audited_tier_dist": {
+          "直接观测": 61,
+          "相关观测": 180,
+          "部位参考": 145
+        },
+        "old_to_new_transitions": {
+          "直接观测->直接观测": 61,
+          "相关观测->相关观测": 179,
+          "部位参考->部位参考": 52,
+          "直接观测->相关观测": 1,
+          "相关观测->部位参考": 93
+        }
+      }
+    }
+  }
+}

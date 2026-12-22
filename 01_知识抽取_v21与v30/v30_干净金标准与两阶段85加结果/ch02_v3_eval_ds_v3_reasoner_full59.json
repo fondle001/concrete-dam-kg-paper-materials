@@ -1,0 +1,907 @@
+{
+  "executed_at": "2026-12-22 23:08:19",
+  "model": "deepseek-chat",
+  "stage2_model": "deepseek-reasoner",
+  "few_shot_k": 3,
+  "sample_count": 59,
+  "blind_count": 20,
+  "elapsed_seconds": 413.69,
+  "usage": {
+    "prompt_tokens": 521219,
+    "completion_tokens": 282685,
+    "total_tokens": 803904,
+    "prompt_cache_hit_tokens": 220288,
+    "prompt_cache_miss_tokens": 300931
+  },
+  "full_set": {
+    "词典与正则匹配": {
+      "entity": {
+        "TP": 108,
+        "FP": 378,
+        "FN": 352,
+        "precision": 22.22,
+        "recall": 23.48,
+        "f1": 22.83
+      },
+      "entity_exact": {
+        "TP": 69,
+        "FP": 417,
+        "FN": 391,
+        "precision": 14.2,
+        "recall": 15.0,
+        "f1": 14.59
+      },
+      "relation": {
+        "TP": 25,
+        "FP": 59,
+        "FN": 196,
+        "precision": 29.76,
+        "recall": 11.31,
+        "f1": 16.39
+      },
+      "polarity": {
+        "TP": 15,
+        "FP": 26,
+        "FN": 31,
+        "precision": 36.59,
+        "recall": 32.61,
+        "f1": 34.48,
+        "three_class_acc": 32.29,
+        "unrecognized": 0,
+        "negated_false_defect": "17/33",
+        "hypothetical_false_defect": "9/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 15,
+          "confirmed_issue->negated_or_safe": 31,
+          "hypothetical_uncertain->confirmed_issue": 9,
+          "hypothetical_uncertain->negated_or_safe": 8,
+          "negated_or_safe->confirmed_issue": 17,
+          "negated_or_safe->negated_or_safe": 16
+        }
+      },
+      "treatment": {
+        "TP": 10,
+        "FP": 14,
+        "FN": 4,
+        "precision": 41.67,
+        "recall": 71.43,
+        "f1": 52.63,
+        "unrecognized": 0,
+        "non_impl_false_upgrade": "14/24",
+        "confusion": {
+          "implemented->implemented": 10,
+          "implemented->non_implemented": 4,
+          "non_implemented->implemented": 14,
+          "non_implemented->non_implemented": 10
+        }
+      }
+    },
+    "单步扁平提示": {
+      "entity": {
+        "TP": 265,
+        "FP": 242,
+        "FN": 195,
+        "precision": 52.27,
+        "recall": 57.61,
+        "f1": 54.81
+      },
+      "entity_exact": {
+        "TP": 222,
+        "FP": 285,
+        "FN": 238,
+        "precision": 43.79,
+        "recall": 48.26,
+        "f1": 45.92
+      },
+      "relation": {
+        "TP": 115,
+        "FP": 265,
+        "FN": 106,
+        "precision": 30.26,
+        "recall": 52.04,
+        "f1": 38.27
+      },
+      "polarity": {
+        "TP": 37,
+        "FP": 24,
+        "FN": 9,
+        "precision": 60.66,
+        "recall": 80.43,
+        "f1": 69.16,
+        "three_class_acc": 63.54,
+        "unrecognized": 2,
+        "negated_false_defect": "18/33",
+        "hypothetical_false_defect": "6/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 37,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 6,
+          "confirmed_issue->unrecognized": 2,
+          "hypothetical_uncertain->confirmed_issue": 6,
+          "hypothetical_uncertain->hypothetical_uncertain": 9,
+          "hypothetical_uncertain->negated_or_safe": 2,
+          "negated_or_safe->confirmed_issue": 18,
+          "negated_or_safe->negated_or_safe": 15
+        }
+      },
+      "treatment": {
+        "TP": 11,
+        "FP": 5,
+        "FN": 3,
+        "precision": 68.75,
+        "recall": 78.57,
+        "f1": 73.33,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "5/24",
+        "confusion": {
+          "implemented->implemented": 11,
+          "implemented->non_implemented": 1,
+          "implemented->unrecognized": 2,
+          "non_implemented->implemented": 5,
+          "non_implemented->non_implemented": 19
+        }
+      }
+    },
+    "两阶段分层提示（未校验）": {
+      "entity": {
+        "TP": 427,
+        "FP": 156,
+        "FN": 33,
+        "precision": 73.24,
+        "recall": 92.83,
+        "f1": 81.88
+      },
+      "entity_exact": {
+        "TP": 392,
+        "FP": 191,
+        "FN": 68,
+        "precision": 67.24,
+        "recall": 85.22,
+        "f1": 75.17
+      },
+      "relation": {
+        "TP": 195,
+        "FP": 78,
+        "FN": 26,
+        "precision": 71.43,
+        "recall": 88.24,
+        "f1": 78.95
+      },
+      "polarity": {
+        "TP": 43,
+        "FP": 4,
+        "FN": 3,
+        "precision": 91.49,
+        "recall": 93.48,
+        "f1": 92.47,
+        "three_class_acc": 88.54,
+        "unrecognized": 5,
+        "negated_false_defect": "0/33",
+        "hypothetical_false_defect": "4/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 43,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "confirmed_issue->unrecognized": 1,
+          "hypothetical_uncertain->confirmed_issue": 4,
+          "hypothetical_uncertain->hypothetical_uncertain": 13,
+          "negated_or_safe->negated_or_safe": 29,
+          "negated_or_safe->unrecognized": 4
+        }
+      },
+      "treatment": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 92.86,
+        "f1": 96.3,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/24",
+        "confusion": {
+          "implemented->implemented": 13,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 23,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "+ 规则一（定位与端点约束）": {
+      "entity": {
+        "TP": 427,
+        "FP": 110,
+        "FN": 33,
+        "precision": 79.52,
+        "recall": 92.83,
+        "f1": 85.66
+      },
+      "entity_exact": {
+        "TP": 392,
+        "FP": 145,
+        "FN": 68,
+        "precision": 73.0,
+        "recall": 85.22,
+        "f1": 78.64
+      },
+      "relation": {
+        "TP": 193,
+        "FP": 46,
+        "FN": 28,
+        "precision": 80.75,
+        "recall": 87.33,
+        "f1": 83.91
+      },
+      "polarity": {
+        "TP": 43,
+        "FP": 4,
+        "FN": 3,
+        "precision": 91.49,
+        "recall": 93.48,
+        "f1": 92.47,
+        "three_class_acc": 88.54,
+        "unrecognized": 5,
+        "negated_false_defect": "0/33",
+        "hypothetical_false_defect": "4/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 43,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "confirmed_issue->unrecognized": 1,
+          "hypothetical_uncertain->confirmed_issue": 4,
+          "hypothetical_uncertain->hypothetical_uncertain": 13,
+          "negated_or_safe->negated_or_safe": 29,
+          "negated_or_safe->unrecognized": 4
+        }
+      },
+      "treatment": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 92.86,
+        "f1": 96.3,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/24",
+        "confusion": {
+          "implemented->implemented": 13,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 23,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "+ 规则二（否定与推测校验）": {
+      "entity": {
+        "TP": 427,
+        "FP": 156,
+        "FN": 33,
+        "precision": 73.24,
+        "recall": 92.83,
+        "f1": 81.88
+      },
+      "entity_exact": {
+        "TP": 392,
+        "FP": 191,
+        "FN": 68,
+        "precision": 67.24,
+        "recall": 85.22,
+        "f1": 75.17
+      },
+      "relation": {
+        "TP": 192,
+        "FP": 75,
+        "FN": 29,
+        "precision": 71.91,
+        "recall": 86.88,
+        "f1": 78.69
+      },
+      "polarity": {
+        "TP": 42,
+        "FP": 4,
+        "FN": 4,
+        "precision": 91.3,
+        "recall": 91.3,
+        "f1": 91.3,
+        "three_class_acc": 86.46,
+        "unrecognized": 4,
+        "negated_false_defect": "0/33",
+        "hypothetical_false_defect": "4/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 42,
+          "confirmed_issue->hypothetical_uncertain": 2,
+          "confirmed_issue->negated_or_safe": 2,
+          "hypothetical_uncertain->confirmed_issue": 4,
+          "hypothetical_uncertain->hypothetical_uncertain": 13,
+          "negated_or_safe->hypothetical_uncertain": 1,
+          "negated_or_safe->negated_or_safe": 28,
+          "negated_or_safe->unrecognized": 4
+        }
+      },
+      "treatment": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 92.86,
+        "f1": 96.3,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/24",
+        "confusion": {
+          "implemented->implemented": 13,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 23,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "+ 规则三（处置实施核验）": {
+      "entity": {
+        "TP": 427,
+        "FP": 156,
+        "FN": 33,
+        "precision": 73.24,
+        "recall": 92.83,
+        "f1": 81.88
+      },
+      "entity_exact": {
+        "TP": 392,
+        "FP": 191,
+        "FN": 68,
+        "precision": 67.24,
+        "recall": 85.22,
+        "f1": 75.17
+      },
+      "relation": {
+        "TP": 195,
+        "FP": 71,
+        "FN": 26,
+        "precision": 73.31,
+        "recall": 88.24,
+        "f1": 80.08
+      },
+      "polarity": {
+        "TP": 43,
+        "FP": 4,
+        "FN": 3,
+        "precision": 91.49,
+        "recall": 93.48,
+        "f1": 92.47,
+        "three_class_acc": 88.54,
+        "unrecognized": 5,
+        "negated_false_defect": "0/33",
+        "hypothetical_false_defect": "4/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 43,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "confirmed_issue->unrecognized": 1,
+          "hypothetical_uncertain->confirmed_issue": 4,
+          "hypothetical_uncertain->hypothetical_uncertain": 13,
+          "negated_or_safe->negated_or_safe": 29,
+          "negated_or_safe->unrecognized": 4
+        }
+      },
+      "treatment": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 92.86,
+        "f1": 96.3,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/24",
+        "confusion": {
+          "implemented->implemented": 13,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 23,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "本文方法（两阶段分层抽取+全规则校验）": {
+      "entity": {
+        "TP": 427,
+        "FP": 110,
+        "FN": 33,
+        "precision": 79.52,
+        "recall": 92.83,
+        "f1": 85.66
+      },
+      "entity_exact": {
+        "TP": 392,
+        "FP": 145,
+        "FN": 68,
+        "precision": 73.0,
+        "recall": 85.22,
+        "f1": 78.64
+      },
+      "relation": {
+        "TP": 190,
+        "FP": 39,
+        "FN": 31,
+        "precision": 82.97,
+        "recall": 85.97,
+        "f1": 84.44
+      },
+      "polarity": {
+        "TP": 42,
+        "FP": 4,
+        "FN": 4,
+        "precision": 91.3,
+        "recall": 91.3,
+        "f1": 91.3,
+        "three_class_acc": 86.46,
+        "unrecognized": 4,
+        "negated_false_defect": "0/33",
+        "hypothetical_false_defect": "4/17",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 42,
+          "confirmed_issue->hypothetical_uncertain": 2,
+          "confirmed_issue->negated_or_safe": 2,
+          "hypothetical_uncertain->confirmed_issue": 4,
+          "hypothetical_uncertain->hypothetical_uncertain": 13,
+          "negated_or_safe->hypothetical_uncertain": 1,
+          "negated_or_safe->negated_or_safe": 28,
+          "negated_or_safe->unrecognized": 4
+        }
+      },
+      "treatment": {
+        "TP": 13,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 92.86,
+        "f1": 96.3,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/24",
+        "confusion": {
+          "implemented->implemented": 13,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 23,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    }
+  },
+  "blind_set": {
+    "词典与正则匹配": {
+      "entity": {
+        "TP": 47,
+        "FP": 164,
+        "FN": 175,
+        "precision": 22.27,
+        "recall": 21.17,
+        "f1": 21.71
+      },
+      "entity_exact": {
+        "TP": 30,
+        "FP": 181,
+        "FN": 192,
+        "precision": 14.22,
+        "recall": 13.51,
+        "f1": 13.86
+      },
+      "relation": {
+        "TP": 7,
+        "FP": 26,
+        "FN": 83,
+        "precision": 21.21,
+        "recall": 7.78,
+        "f1": 11.38
+      },
+      "polarity": {
+        "TP": 7,
+        "FP": 9,
+        "FN": 6,
+        "precision": 43.75,
+        "recall": 53.85,
+        "f1": 48.28,
+        "three_class_acc": 40.62,
+        "unrecognized": 0,
+        "negated_false_defect": "4/10",
+        "hypothetical_false_defect": "5/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 7,
+          "confirmed_issue->negated_or_safe": 6,
+          "hypothetical_uncertain->confirmed_issue": 5,
+          "hypothetical_uncertain->negated_or_safe": 4,
+          "negated_or_safe->confirmed_issue": 4,
+          "negated_or_safe->negated_or_safe": 6
+        }
+      },
+      "treatment": {
+        "TP": 8,
+        "FP": 7,
+        "FN": 4,
+        "precision": 53.33,
+        "recall": 66.67,
+        "f1": 59.26,
+        "unrecognized": 0,
+        "non_impl_false_upgrade": "7/10",
+        "confusion": {
+          "implemented->implemented": 8,
+          "implemented->non_implemented": 4,
+          "non_implemented->implemented": 7,
+          "non_implemented->non_implemented": 3
+        }
+      }
+    },
+    "单步扁平提示": {
+      "entity": {
+        "TP": 124,
+        "FP": 94,
+        "FN": 98,
+        "precision": 56.88,
+        "recall": 55.86,
+        "f1": 56.36
+      },
+      "entity_exact": {
+        "TP": 104,
+        "FP": 114,
+        "FN": 118,
+        "precision": 47.71,
+        "recall": 46.85,
+        "f1": 47.27
+      },
+      "relation": {
+        "TP": 35,
+        "FP": 167,
+        "FN": 55,
+        "precision": 17.33,
+        "recall": 38.89,
+        "f1": 23.97
+      },
+      "polarity": {
+        "TP": 9,
+        "FP": 8,
+        "FN": 4,
+        "precision": 52.94,
+        "recall": 69.23,
+        "f1": 60.0,
+        "three_class_acc": 59.38,
+        "unrecognized": 1,
+        "negated_false_defect": "6/10",
+        "hypothetical_false_defect": "2/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 9,
+          "confirmed_issue->negated_or_safe": 3,
+          "confirmed_issue->unrecognized": 1,
+          "hypothetical_uncertain->confirmed_issue": 2,
+          "hypothetical_uncertain->hypothetical_uncertain": 6,
+          "hypothetical_uncertain->negated_or_safe": 1,
+          "negated_or_safe->confirmed_issue": 6,
+          "negated_or_safe->negated_or_safe": 4
+        }
+      },
+      "treatment": {
+        "TP": 9,
+        "FP": 1,
+        "FN": 3,
+        "precision": 90.0,
+        "recall": 75.0,
+        "f1": 81.82,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "1/10",
+        "confusion": {
+          "implemented->implemented": 9,
+          "implemented->non_implemented": 1,
+          "implemented->unrecognized": 2,
+          "non_implemented->implemented": 1,
+          "non_implemented->non_implemented": 9
+        }
+      }
+    },
+    "两阶段分层提示（未校验）": {
+      "entity": {
+        "TP": 207,
+        "FP": 74,
+        "FN": 15,
+        "precision": 73.67,
+        "recall": 93.24,
+        "f1": 82.31
+      },
+      "entity_exact": {
+        "TP": 191,
+        "FP": 90,
+        "FN": 31,
+        "precision": 67.97,
+        "recall": 86.04,
+        "f1": 75.94
+      },
+      "relation": {
+        "TP": 78,
+        "FP": 41,
+        "FN": 12,
+        "precision": 65.55,
+        "recall": 86.67,
+        "f1": 74.64
+      },
+      "polarity": {
+        "TP": 11,
+        "FP": 2,
+        "FN": 2,
+        "precision": 84.62,
+        "recall": 84.62,
+        "f1": 84.62,
+        "three_class_acc": 87.5,
+        "unrecognized": 0,
+        "negated_false_defect": "0/10",
+        "hypothetical_false_defect": "2/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 11,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "hypothetical_uncertain->confirmed_issue": 2,
+          "hypothetical_uncertain->hypothetical_uncertain": 7,
+          "negated_or_safe->negated_or_safe": 10
+        }
+      },
+      "treatment": {
+        "TP": 11,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 91.67,
+        "f1": 95.65,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/10",
+        "confusion": {
+          "implemented->implemented": 11,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 9,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "+ 规则一（定位与端点约束）": {
+      "entity": {
+        "TP": 207,
+        "FP": 37,
+        "FN": 15,
+        "precision": 84.84,
+        "recall": 93.24,
+        "f1": 88.84
+      },
+      "entity_exact": {
+        "TP": 191,
+        "FP": 53,
+        "FN": 31,
+        "precision": 78.28,
+        "recall": 86.04,
+        "f1": 81.97
+      },
+      "relation": {
+        "TP": 77,
+        "FP": 13,
+        "FN": 13,
+        "precision": 85.56,
+        "recall": 85.56,
+        "f1": 85.56
+      },
+      "polarity": {
+        "TP": 11,
+        "FP": 2,
+        "FN": 2,
+        "precision": 84.62,
+        "recall": 84.62,
+        "f1": 84.62,
+        "three_class_acc": 87.5,
+        "unrecognized": 0,
+        "negated_false_defect": "0/10",
+        "hypothetical_false_defect": "2/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 11,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "hypothetical_uncertain->confirmed_issue": 2,
+          "hypothetical_uncertain->hypothetical_uncertain": 7,
+          "negated_or_safe->negated_or_safe": 10
+        }
+      },
+      "treatment": {
+        "TP": 11,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 91.67,
+        "f1": 95.65,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/10",
+        "confusion": {
+          "implemented->implemented": 11,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 9,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "+ 规则二（否定与推测校验）": {
+      "entity": {
+        "TP": 207,
+        "FP": 74,
+        "FN": 15,
+        "precision": 73.67,
+        "recall": 93.24,
+        "f1": 82.31
+      },
+      "entity_exact": {
+        "TP": 191,
+        "FP": 90,
+        "FN": 31,
+        "precision": 67.97,
+        "recall": 86.04,
+        "f1": 75.94
+      },
+      "relation": {
+        "TP": 77,
+        "FP": 40,
+        "FN": 13,
+        "precision": 65.81,
+        "recall": 85.56,
+        "f1": 74.4
+      },
+      "polarity": {
+        "TP": 11,
+        "FP": 2,
+        "FN": 2,
+        "precision": 84.62,
+        "recall": 84.62,
+        "f1": 84.62,
+        "three_class_acc": 84.38,
+        "unrecognized": 0,
+        "negated_false_defect": "0/10",
+        "hypothetical_false_defect": "2/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 11,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "hypothetical_uncertain->confirmed_issue": 2,
+          "hypothetical_uncertain->hypothetical_uncertain": 7,
+          "negated_or_safe->hypothetical_uncertain": 1,
+          "negated_or_safe->negated_or_safe": 9
+        }
+      },
+      "treatment": {
+        "TP": 11,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 91.67,
+        "f1": 95.65,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/10",
+        "confusion": {
+          "implemented->implemented": 11,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 9,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "+ 规则三（处置实施核验）": {
+      "entity": {
+        "TP": 207,
+        "FP": 74,
+        "FN": 15,
+        "precision": 73.67,
+        "recall": 93.24,
+        "f1": 82.31
+      },
+      "entity_exact": {
+        "TP": 191,
+        "FP": 90,
+        "FN": 31,
+        "precision": 67.97,
+        "recall": 86.04,
+        "f1": 75.94
+      },
+      "relation": {
+        "TP": 78,
+        "FP": 37,
+        "FN": 12,
+        "precision": 67.83,
+        "recall": 86.67,
+        "f1": 76.1
+      },
+      "polarity": {
+        "TP": 11,
+        "FP": 2,
+        "FN": 2,
+        "precision": 84.62,
+        "recall": 84.62,
+        "f1": 84.62,
+        "three_class_acc": 87.5,
+        "unrecognized": 0,
+        "negated_false_defect": "0/10",
+        "hypothetical_false_defect": "2/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 11,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "hypothetical_uncertain->confirmed_issue": 2,
+          "hypothetical_uncertain->hypothetical_uncertain": 7,
+          "negated_or_safe->negated_or_safe": 10
+        }
+      },
+      "treatment": {
+        "TP": 11,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 91.67,
+        "f1": 95.65,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/10",
+        "confusion": {
+          "implemented->implemented": 11,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 9,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    },
+    "本文方法（两阶段分层抽取+全规则校验）": {
+      "entity": {
+        "TP": 207,
+        "FP": 37,
+        "FN": 15,
+        "precision": 84.84,
+        "recall": 93.24,
+        "f1": 88.84
+      },
+      "entity_exact": {
+        "TP": 191,
+        "FP": 53,
+        "FN": 31,
+        "precision": 78.28,
+        "recall": 86.04,
+        "f1": 81.97
+      },
+      "relation": {
+        "TP": 76,
+        "FP": 10,
+        "FN": 14,
+        "precision": 88.37,
+        "recall": 84.44,
+        "f1": 86.36
+      },
+      "polarity": {
+        "TP": 11,
+        "FP": 2,
+        "FN": 2,
+        "precision": 84.62,
+        "recall": 84.62,
+        "f1": 84.62,
+        "three_class_acc": 84.38,
+        "unrecognized": 0,
+        "negated_false_defect": "0/10",
+        "hypothetical_false_defect": "2/9",
+        "confusion": {
+          "confirmed_issue->confirmed_issue": 11,
+          "confirmed_issue->hypothetical_uncertain": 1,
+          "confirmed_issue->negated_or_safe": 1,
+          "hypothetical_uncertain->confirmed_issue": 2,
+          "hypothetical_uncertain->hypothetical_uncertain": 7,
+          "negated_or_safe->hypothetical_uncertain": 1,
+          "negated_or_safe->negated_or_safe": 9
+        }
+      },
+      "treatment": {
+        "TP": 11,
+        "FP": 0,
+        "FN": 1,
+        "precision": 100.0,
+        "recall": 91.67,
+        "f1": 95.65,
+        "unrecognized": 2,
+        "non_impl_false_upgrade": "0/10",
+        "confusion": {
+          "implemented->implemented": 11,
+          "implemented->unrecognized": 1,
+          "non_implemented->non_implemented": 9,
+          "non_implemented->unrecognized": 1
+        }
+      }
+    }
+  }
+}

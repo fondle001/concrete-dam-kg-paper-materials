@@ -1,0 +1,34 @@
+{
+  "executed_at": "2026-12-10 12:21:54",
+  "official_model_name": "DeepSeek-V4.1-Flash",
+  "api_model_id": "deepseek-flash",
+  "total_pool_segments": 585,
+  "active_515_pool_segments": 515,
+  "completed_total_segments": 585,
+  "completed_active_515_segments": 515,
+  "http_402_stopped": false,
+  "failed_segments_count": 0,
+  "failed_segments": [],
+  "elapsed_seconds": 79.75,
+  "retry_segments": 12,
+  "usage": {
+    "prompt_tokens": 4600123,
+    "completion_tokens": 1695407,
+    "total_tokens": 6295530,
+    "prompt_cache_hit_tokens": 4062976,
+    "prompt_cache_miss_tokens": 537147
+  },
+  "clean_valid_segments": 301,
+  "triggered_quarantine_segments": 284,
+  "quarantined_objects_total": 1273,
+  "retained_claims_total": 3065,
+  "retained_entities_total": 7067,
+  "retained_events_total": 1391,
+  "retained_relations_total": 2423,
+  "segment_verdict_distribution": {
+    "confirmed_issue": 295,
+    "no_safety_claim": 140,
+    "negated_or_safe": 107,
+    "hypothetical_uncertain": 43
+  }
+}

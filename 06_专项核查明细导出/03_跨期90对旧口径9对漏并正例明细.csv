@@ -1,0 +1,10 @@
+﻿pair_id,station,part,old_label_90,audited_status_68,audited_label_68,system_decision,llm_verdict,llm_confidence,ex_jac,nm_jac,name_a,name_b
+CP3-0505,光照,表底孔泄洪建筑物,1,valid_pair,1,tier3_auto_reject,,,0.2177,0.025,表、底孔预应力闸墩部分锚索永存吨位偏低,落实情况：加强对下游面渗水、坝段间错动变形的
+CP3-0526,光照,表底孔泄洪建筑物,1,valid_pair,1,tier3_auto_reject,,,0.2095,0.0,结构性裂缝,落实情况：加强对下游面渗水、坝段间错动变形的
+CP3-0574,光照,表底孔泄洪建筑物,1,valid_pair,0,tier2_manual_review,same_defect,0.62,0.2316,0.0,安全裕度,5.3%~26.16%之间，最小的为1#闸墩
+CP3-1493,普定,坝体结构,1,excluded_non_defect,,tier3_auto_reject,,,0.1509,1.0,坝体结构表面裂缝,坝体结构表面裂缝
+CP3-1656,普定,坝体结构,1,valid_pair,1,tier3_auto_reject,,,0.2188,0.6667,坝体结构贯穿性裂缝,坝体结构裂缝
+CP3-0824,善泥坡,坝体结构,1,excluded_non_defect,,tier2_llm_reject,distinct_defect,0.85,0.1839,1.0,坝体结构缺陷异常,坝体结构缺陷异常
+CP3-0410,光照,导流洞堵头段,1,valid_pair,1,tier3_auto_reject,,,0.175,0.2,导流洞永久堵头蓄水过程出现较大渗漏增设补强与平压堵头,导流洞堵头下游洞室积水较深且下部混凝土面有析出物痕迹
+CP3-0188,光照,3#坝段,1,valid_pair,1,tier3_auto_reject,,,0.1509,0.1389,重点关注3#坝段降温引起表面裂缝继续扩展,因此，通过对3#坝段坝基强约束区域温控措施的
+CP3-0474,光照,左右岸坝肩及近坝岸坡,1,valid_pair,1,tier3_auto_reject,,,0.2118,0.4242,调压井开挖边坡多点位移计Ma-2/Mb-2及2台锚索测力计全部失效,调压井后边坡锚索测力计与多点位移计报废停测

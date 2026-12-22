@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dam-safety.local/schema/llm-extraction-2.0.0.json",
+  "title": "大坝安全知识抽取响应 v2.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "run_id",
+    "segment_id",
+    "source_quality",
+    "claims",
+    "entity_mentions",
+    "event_candidates",
+    "relation_candidates",
+    "new_term_candidates",
+    "warnings"
+  ],
+  "properties": {
+    "schema_version": {"const": "dam-safety-agent-schema/2.0.0"},
+    "run_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "segment_id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "source_quality": {
+      "type": "string",
+      "enum": ["usable", "mixed", "ocr_noise", "parse_error", "no_text"]
+    },
+    "claims": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {"$ref": "#/$defs/claim"}
+    },
+    "entity_mentions": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {"$ref": "#/$defs/entityMention"}
+    },
+    "event_candidates": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {"$ref": "#/$defs/eventCandidate"}
+    },
+    "relation_candidates": {
+      "type": "array",
+      "maxItems": 80,
+      "items": {"$ref": "#/$defs/relationCandidate"}
+    },
+    "new_term_candidates": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {"$ref": "#/$defs/newTerm"}
+    },
+    "warnings": {
+      "type": "array",
+      "maxItems": 30,
+      "items": {"type": "string", "minLength": 1, "maxLength": 300}
+    }
+  },
+  "$defs": {
+    "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {"type": "integer", "minimum": 0},
+        "end": {"type": "integer", "minimum": 1}
+      }
+    },
+    "timeExpression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["raw_text", "normalized_start", "normalized_end", "precision", "semantics", "certainty"],
+      "properties": {
+        "raw_text": {"type": "string", "minLength": 1, "maxLength": 100},
+        "normalized_start": {"type": ["string", "null"], "format": "date-time"},
+        "normalized_end": {"type": ["string", "null"], "format": "date-time"},
+        "precision": {"enum": ["second", "minute", "hour", "day", "month", "year", "interval", "unknown"]},
+        "semantics": {"enum": ["occurrence", "discovery", "inspection", "observation", "treatment", "report", "validity", "unknown"]},
+        "certainty": {"enum": ["certain", "probable", "possible", "uncertain", "unknown"]}
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "local_id",
+        "text",
+        "span",
+        "claim_type",
+        "polarity",
+        "certainty",
+        "epistemic_status",
+        "time_expressions",
+        "confidence"
+      ],
+      "properties": {
+        "local_id": {"type": "string", "pattern": "^c[0-9]+$"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 1000},
+        "span": {"$ref": "#/$defs/span"},
+        "claim_type": {
+          "enum": ["defect_fact", "monitoring_anomaly", "safety_state", "treatment_record", "inspection_record", "operation_condition", "risk_hypothesis", "engineering_fact", "unknown"]
+        },
+        "polarity": {"enum": ["positive", "negative"]},
+        "certainty": {"enum": ["certain", "probable", "possible", "uncertain", "unknown"]},
+        "epistemic_status": {"enum": ["observed", "reported", "inferred", "hypothetical", "unknown"]},
+        "time_expressions": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {"$ref": "#/$defs/timeExpression"}
+        },
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "entityMention": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mention_id", "text", "span", "entity_type", "normalized_label", "canonical_id", "link_status", "confidence"],
+      "properties": {
+        "mention_id": {"type": "string", "pattern": "^m[0-9]+$"},
+        "text": {"type": "string", "minLength": 1, "maxLength": 300},
+        "span": {"$ref": "#/$defs/span"},
+        "entity_type": {
+          "enum": ["HydropowerStation", "EngineeringAsset", "StructureUnit", "MonitoringPoint", "DefectType", "MonitoringAnomalyType", "MonitoringIndicator", "OperationCondition", "TreatmentType", "Organization", "Unknown"]
+        },
+        "normalized_label": {"type": ["string", "null"], "maxLength": 300},
+        "canonical_id": {"type": ["string", "null"], "maxLength": 300},
+        "link_status": {"enum": ["linked", "candidate", "new", "ambiguous", "unresolved"]},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "eventCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["local_id", "event_type", "claim_ids", "mention_ids", "assertion_status", "attributes", "confidence"],
+      "properties": {
+        "local_id": {"type": "string", "pattern": "^e[0-9]+$"},
+        "event_type": {"enum": ["DefectEvent", "SafetyState", "InspectionEvent", "TreatmentEvent", "MonitoringAnomaly", "Hypothesis"]},
+        "claim_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^c[0-9]+$"}},
+        "mention_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^m[0-9]+$"}},
+        "assertion_status": {"const": "candidate"},
+        "attributes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["note", "action_status"],
+          "properties": {
+            "note": {"type": "string", "maxLength": 1000},
+            "action_status": {"enum": ["not_applicable", "recommended", "planned", "in_progress", "completed", "cancelled", "unknown"]}
+          }
+        },
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "relationCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["local_id", "source_ref", "relation_type", "target_ref", "evidence_claim_ids", "evidence_level", "assertion_status", "confidence"],
+      "properties": {
+        "local_id": {"type": "string", "pattern": "^r[0-9]+$"},
+        "source_ref": {"type": "string", "pattern": "^[cme][0-9]+$"},
+        "relation_type": {"enum": ["REFERS_TO_STATION", "ASSERTS_DEFECT", "ASSERTS_STATE", "ASSERTS_ANOMALY", "ASSERTS_TREATMENT", "INSTANCE_OF", "LOCATED_AT", "DETECTED_IN", "TREATS"]},
+        "target_ref": {"type": "string", "pattern": "^[cme][0-9]+$"},
+        "evidence_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^c[0-9]+$"}},
+        "evidence_level": {"const": "R1_text_direct"},
+        "assertion_status": {"const": "candidate"},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    },
+    "newTerm": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "proposed_type", "definition_from_context", "evidence_claim_ids", "confidence"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1, "maxLength": 300},
+        "proposed_type": {"type": "string", "minLength": 1, "maxLength": 100},
+        "definition_from_context": {"type": "string", "minLength": 1, "maxLength": 500},
+        "evidence_claim_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "pattern": "^c[0-9]+$"}},
+        "confidence": {"$ref": "#/$defs/confidence"}
+      }
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "executed_at": "2026-12-14 12:30:47",
+  "schema_guideline": "v2.1-5rules",
+  "official_model_name": "deepseek-flash",
+  "api_model_id": "deepseek-flash",
+  "thinking_mode": "enabled",
+  "two_pass_review": true,
+  "sample_count": 100,
+  "elapsed_seconds": 544.18,
+  "four_layer": {
+    "run_id": "ch02-100-fourlayer-20261214-122142",
+    "requested_model": "deepseek-flash",
+    "returned_models": {
+      "deepseek-flash": 100
+    },
+    "sample_count": 100,
+    "retry_samples": 17,
+    "usage": {
+      "prompt_tokens": 1698499,
+      "completion_tokens": 1316285,
+      "total_tokens": 3014784,
+      "prompt_cache_hit_tokens": 1337721,
+      "prompt_cache_miss_tokens": 360778
+    },
+    "estimated_cost_cny": 3.0201,
+    "clean_valid": 78,
+    "triggered_quarantine": 22,
+    "quarantined_objects_total": 96
+  },
+  "flat_baseline": {
+    "run_id": "ch02-100-flat-20261209-220701",
+    "requested_model": "deepseek-flash",
+    "sample_count": 100,
+    "usage": {
+      "prompt_tokens": 110524,
+      "completion_tokens": 62423,
+      "total_tokens": 172947,
+      "prompt_cache_hit_tokens": 67328,
+      "prompt_cache_miss_tokens": 43196
+    },
+    "estimated_cost_cny": 0.1694
+  }
+}

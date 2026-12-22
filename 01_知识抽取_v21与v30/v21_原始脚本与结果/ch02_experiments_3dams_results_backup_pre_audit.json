@@ -1,0 +1,1507 @@
+{
+  "corpus_stats": {
+    "unique_docs_3dams": 1572,
+    "images": 750,
+    "sheets": 84,
+    "cad": 52,
+    "text_reports": 686,
+    "raw_segments": 133059,
+    "noise_filtered": 23568,
+    "valid_dedup_segments": 58791,
+    "element_stats_by_station": {
+      "光照": {
+        "struct": 10453,
+        "cond_mon": 13361,
+        "defect": 7262
+      },
+      "善泥坡": {
+        "struct": 1658,
+        "cond_mon": 1277,
+        "defect": 643
+      },
+      "普定": {
+        "struct": 1192,
+        "defect": 1011,
+        "cond_mon": 1497
+      },
+      "流域综合资料": {
+        "struct": 58,
+        "defect": 70,
+        "cond_mon": 44
+      }
+    },
+    "element_totals": {
+      "struct": 13361,
+      "cond_mon": 16179,
+      "defect": 8986
+    }
+  },
+  "extraction_59": {
+    "sample_count": 59,
+    "station_dist": {
+      "光照": 25,
+      "善泥坡": 13,
+      "普定": 17,
+      "未分类": 4
+    },
+    "blind_subset_count": 20,
+    "eval_59": {
+      "gold_meta": {
+        "benchmark_version": "ch02-human-verified-gold-100/v2.1-5rules",
+        "sample_count": 100,
+        "human_verified_rows": 100,
+        "total_gold_entities": 739,
+        "total_gold_relations": 301,
+        "total_gold_polarity_items": 168,
+        "polarity_item_distribution": {
+          "confirmed_issue": 72,
+          "negated_or_safe": 69,
+          "hypothetical_uncertain": 27
+        },
+        "total_gold_treatment_items": 48,
+        "treatment_item_distribution": {
+          "non_implemented": 33,
+          "implemented": 15
+        },
+        "human_double_blind_iaa": {
+          "overlap_annotated_count": 30,
+          "annotator_A_file": "01_作者100段金标准终审核定表_AnnotatorA.csv",
+          "annotator_B_file": "02_第二标注人30段独立盲标表_AnnotatorB_Blind30.csv",
+          "source_usable_2cls": {
+            "n": 30,
+            "po_pct": 90.0,
+            "pe_pct": 62.0,
+            "kappa": 0.7368,
+            "confusion": {
+              "False__vs__False": 6,
+              "True__vs__True": 21,
+              "False__vs__True": 3
+            }
+          },
+          "segment_polarity_4cls": {
+            "n": 30,
+            "po_pct": 86.67,
+            "pe_pct": 37.56,
+            "kappa": 0.7865,
+            "confusion": {
+              "no_safety_claim__vs__no_safety_claim": 13,
+              "confirmed_issue__vs__negated_or_safe": 1,
+              "no_safety_claim__vs__confirmed_issue": 3,
+              "confirmed_issue__vs__confirmed_issue": 9,
+              "negated_or_safe__vs__negated_or_safe": 2,
+              "hypothetical_uncertain__vs__hypothetical_uncertain": 2
+            }
+          },
+          "segment_treatment_3cls": {
+            "n": 30,
+            "po_pct": 96.67,
+            "pe_pct": 44.0,
+            "kappa": 0.9405,
+            "confusion": {
+              "none__vs__none": 18,
+              "implemented__vs__implemented": 6,
+              "non_implemented__vs__implemented": 1,
+              "non_implemented__vs__non_implemented": 5
+            }
+          },
+          "entity_pairwise_f1": {
+            "count_A": 284,
+            "count_B": 254,
+            "exact_overlap": 166,
+            "exact_f1_pct": 61.71,
+            "boundary_tolerant_f1_pct": 72.95,
+            "canonical_bipartite_overlap": 187,
+            "canonical_bipartite_f1_pct": 69.52
+          },
+          "relation_pairwise_f1": {
+            "count_A": 105,
+            "count_B": 78,
+            "exact_overlap": 39,
+            "exact_f1_pct": 42.62,
+            "boundary_tolerant_f1_pct": 59.64,
+            "canonical_bipartite_overlap": 57,
+            "canonical_bipartite_f1_pct": 62.3
+          },
+          "stratified_30_subset_iaa": {},
+          "disagreement_rows_count": 24,
+          "format_warnings": []
+        },
+        "format_warnings": [],
+        "derived_from": "ch02_extraction_gold_100_human.json",
+        "unified_entity_classes": 8,
+        "blind30_count": 30
+      },
+      "method_comparisons": [
+        {
+          "method": "词典与正则基线",
+          "entity": {
+            "TP": 114,
+            "FP": 372,
+            "FN": 363,
+            "precision": 23.46,
+            "recall": 23.9,
+            "f1": 23.68
+          },
+          "entity_exact_strict": {
+            "TP": 76,
+            "FP": 410,
+            "FN": 401,
+            "precision": 15.64,
+            "recall": 15.93,
+            "f1": 15.78
+          },
+          "relation": {
+            "TP": 24,
+            "FP": 60,
+            "FN": 179,
+            "precision": 28.57,
+            "recall": 11.82,
+            "f1": 16.72
+          },
+          "polarity": {
+            "TP": 15,
+            "FP": 27,
+            "FN": 31,
+            "precision": 35.71,
+            "recall": 32.61,
+            "f1": 34.09,
+            "three_class_acc": 31.96,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 17,
+            "negated_false_defect_rate": 51.52,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 10,
+            "hypothetical_false_defect_rate": 55.56
+          },
+          "treatment_status": {
+            "TP": 10,
+            "FP": 14,
+            "FN": 4,
+            "precision": 41.67,
+            "recall": 71.43,
+            "f1": 52.63,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 14,
+            "false_upgrade_rate": 58.33
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 扁平提示基线",
+          "entity": {
+            "TP": 207,
+            "FP": 204,
+            "FN": 270,
+            "precision": 50.36,
+            "recall": 43.4,
+            "f1": 46.62
+          },
+          "entity_exact_strict": {
+            "TP": 160,
+            "FP": 251,
+            "FN": 317,
+            "precision": 38.93,
+            "recall": 33.54,
+            "f1": 36.04
+          },
+          "relation": {
+            "TP": 63,
+            "FP": 224,
+            "FN": 140,
+            "precision": 21.95,
+            "recall": 31.03,
+            "f1": 25.71
+          },
+          "polarity": {
+            "TP": 44,
+            "FP": 34,
+            "FN": 2,
+            "precision": 56.41,
+            "recall": 95.65,
+            "f1": 70.97,
+            "three_class_acc": 61.86,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 23,
+            "negated_false_defect_rate": 69.7,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 11,
+            "hypothetical_false_defect_rate": 61.11
+          },
+          "treatment_status": {
+            "TP": 13,
+            "FP": 5,
+            "FN": 1,
+            "precision": 72.22,
+            "recall": 92.86,
+            "f1": 81.25,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 5,
+            "false_upgrade_rate": 20.83
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 四层原输出",
+          "entity": {
+            "TP": 352,
+            "FP": 144,
+            "FN": 125,
+            "precision": 70.97,
+            "recall": 73.79,
+            "f1": 72.35
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 185,
+            "FN": 166,
+            "precision": 62.7,
+            "recall": 65.2,
+            "f1": 63.93
+          },
+          "relation": {
+            "TP": 147,
+            "FP": 67,
+            "FN": 56,
+            "precision": 68.69,
+            "recall": 72.41,
+            "f1": 70.5
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 82.47,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 5.56
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "+ 规则一（定位与端点约束）",
+          "entity": {
+            "TP": 347,
+            "FP": 137,
+            "FN": 130,
+            "precision": 71.69,
+            "recall": 72.75,
+            "f1": 72.22
+          },
+          "entity_exact_strict": {
+            "TP": 305,
+            "FP": 179,
+            "FN": 172,
+            "precision": 63.02,
+            "recall": 63.94,
+            "f1": 63.48
+          },
+          "relation": {
+            "TP": 144,
+            "FP": 54,
+            "FN": 59,
+            "precision": 72.73,
+            "recall": 70.94,
+            "f1": 71.82
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 82.47,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 5.56
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "+ 规则二（否定与推测校验）",
+          "entity": {
+            "TP": 352,
+            "FP": 144,
+            "FN": 125,
+            "precision": 70.97,
+            "recall": 73.79,
+            "f1": 72.35
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 185,
+            "FN": 166,
+            "precision": 62.7,
+            "recall": 65.2,
+            "f1": 63.93
+          },
+          "relation": {
+            "TP": 146,
+            "FP": 62,
+            "FN": 57,
+            "precision": 70.19,
+            "recall": 71.92,
+            "f1": 71.05
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 82.47,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 5.56
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "+ 规则三（处置实施核验）",
+          "entity": {
+            "TP": 352,
+            "FP": 144,
+            "FN": 125,
+            "precision": 70.97,
+            "recall": 73.79,
+            "f1": 72.35
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 185,
+            "FN": 166,
+            "precision": 62.7,
+            "recall": 65.2,
+            "f1": 63.93
+          },
+          "relation": {
+            "TP": 147,
+            "FP": 66,
+            "FN": 56,
+            "precision": 69.01,
+            "recall": 72.41,
+            "f1": 70.67
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 82.47,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 5.56
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "完整方法（严格原下标）",
+          "entity": {
+            "TP": 347,
+            "FP": 137,
+            "FN": 130,
+            "precision": 71.69,
+            "recall": 72.75,
+            "f1": 72.22
+          },
+          "entity_exact_strict": {
+            "TP": 305,
+            "FP": 179,
+            "FN": 172,
+            "precision": 63.02,
+            "recall": 63.94,
+            "f1": 63.48
+          },
+          "relation": {
+            "TP": 143,
+            "FP": 48,
+            "FN": 60,
+            "precision": 74.87,
+            "recall": 70.44,
+            "f1": 72.59
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 82.47,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 5.56
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "完整方法+空白容忍对齐恢复",
+          "entity": {
+            "TP": 352,
+            "FP": 140,
+            "FN": 125,
+            "precision": 71.54,
+            "recall": 73.79,
+            "f1": 72.65
+          },
+          "entity_exact_strict": {
+            "TP": 311,
+            "FP": 181,
+            "FN": 166,
+            "precision": 63.21,
+            "recall": 65.2,
+            "f1": 64.19
+          },
+          "relation": {
+            "TP": 146,
+            "FP": 52,
+            "FN": 57,
+            "precision": 73.74,
+            "recall": 71.92,
+            "f1": 72.82
+          },
+          "polarity": {
+            "TP": 35,
+            "FP": 1,
+            "FN": 11,
+            "precision": 97.22,
+            "recall": 76.09,
+            "f1": 85.37,
+            "three_class_acc": 82.47,
+            "negated_total": 33,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 18,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 5.56
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 3,
+            "precision": 100.0,
+            "recall": 78.57,
+            "f1": 88.0,
+            "non_implemented_total": 24,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        }
+      ],
+      "quarantine_summary": {
+        "sample_count": 59,
+        "clean_valid_total": 44,
+        "triggered_total": 15,
+        "quarantined_objects_total": 79,
+        "retained_claims": 270,
+        "retained_entities": 583,
+        "retained_events": 118,
+        "retained_relations": 171,
+        "table_rows": [
+          {
+            "group": "病害描述语句",
+            "count": 9,
+            "clean_valid": 6,
+            "quarantined_samples": 3,
+            "quarantined_objects": 16,
+            "error_categories": {
+              "span_or_source_alignment": 2,
+              "other_schema": 1
+            }
+          },
+          {
+            "group": "监测异常语句",
+            "count": 11,
+            "clean_valid": 10,
+            "quarantined_samples": 1,
+            "quarantined_objects": 3,
+            "error_categories": {
+              "span_or_source_alignment": 1
+            }
+          },
+          {
+            "group": "安全否定语句",
+            "count": 6,
+            "clean_valid": 5,
+            "quarantined_samples": 1,
+            "quarantined_objects": 2,
+            "error_categories": {
+              "treatment_status": 1
+            }
+          },
+          {
+            "group": "工程处置语句",
+            "count": 6,
+            "clean_valid": 1,
+            "quarantined_samples": 5,
+            "quarantined_objects": 42,
+            "error_categories": {
+              "relation_endpoint_type": 2,
+              "treatment_status": 4,
+              "span_or_source_alignment": 3
+            }
+          },
+          {
+            "group": "风险推测语句",
+            "count": 9,
+            "clean_valid": 5,
+            "quarantined_samples": 4,
+            "quarantined_objects": 16,
+            "error_categories": {
+              "span_or_source_alignment": 4,
+              "treatment_status": 3
+            }
+          },
+          {
+            "group": "因果及复合语境",
+            "count": 13,
+            "clean_valid": 12,
+            "quarantined_samples": 1,
+            "quarantined_objects": 0,
+            "error_categories": {
+              "other_schema": 1
+            }
+          },
+          {
+            "group": "常规事实与噪声",
+            "count": 5,
+            "clean_valid": 5,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          }
+        ]
+      }
+    },
+    "eval_blind20": {
+      "gold_meta": {
+        "benchmark_version": "ch02-human-verified-gold-100/v2.1-5rules",
+        "sample_count": 100,
+        "human_verified_rows": 100,
+        "total_gold_entities": 739,
+        "total_gold_relations": 301,
+        "total_gold_polarity_items": 168,
+        "polarity_item_distribution": {
+          "confirmed_issue": 72,
+          "negated_or_safe": 69,
+          "hypothetical_uncertain": 27
+        },
+        "total_gold_treatment_items": 48,
+        "treatment_item_distribution": {
+          "non_implemented": 33,
+          "implemented": 15
+        },
+        "human_double_blind_iaa": {
+          "overlap_annotated_count": 30,
+          "annotator_A_file": "01_作者100段金标准终审核定表_AnnotatorA.csv",
+          "annotator_B_file": "02_第二标注人30段独立盲标表_AnnotatorB_Blind30.csv",
+          "source_usable_2cls": {
+            "n": 30,
+            "po_pct": 90.0,
+            "pe_pct": 62.0,
+            "kappa": 0.7368,
+            "confusion": {
+              "False__vs__False": 6,
+              "True__vs__True": 21,
+              "False__vs__True": 3
+            }
+          },
+          "segment_polarity_4cls": {
+            "n": 30,
+            "po_pct": 86.67,
+            "pe_pct": 37.56,
+            "kappa": 0.7865,
+            "confusion": {
+              "no_safety_claim__vs__no_safety_claim": 13,
+              "confirmed_issue__vs__negated_or_safe": 1,
+              "no_safety_claim__vs__confirmed_issue": 3,
+              "confirmed_issue__vs__confirmed_issue": 9,
+              "negated_or_safe__vs__negated_or_safe": 2,
+              "hypothetical_uncertain__vs__hypothetical_uncertain": 2
+            }
+          },
+          "segment_treatment_3cls": {
+            "n": 30,
+            "po_pct": 96.67,
+            "pe_pct": 44.0,
+            "kappa": 0.9405,
+            "confusion": {
+              "none__vs__none": 18,
+              "implemented__vs__implemented": 6,
+              "non_implemented__vs__implemented": 1,
+              "non_implemented__vs__non_implemented": 5
+            }
+          },
+          "entity_pairwise_f1": {
+            "count_A": 284,
+            "count_B": 254,
+            "exact_overlap": 166,
+            "exact_f1_pct": 61.71,
+            "boundary_tolerant_f1_pct": 72.95,
+            "canonical_bipartite_overlap": 187,
+            "canonical_bipartite_f1_pct": 69.52
+          },
+          "relation_pairwise_f1": {
+            "count_A": 105,
+            "count_B": 78,
+            "exact_overlap": 39,
+            "exact_f1_pct": 42.62,
+            "boundary_tolerant_f1_pct": 59.64,
+            "canonical_bipartite_overlap": 57,
+            "canonical_bipartite_f1_pct": 62.3
+          },
+          "stratified_30_subset_iaa": {},
+          "disagreement_rows_count": 24,
+          "format_warnings": []
+        },
+        "format_warnings": [],
+        "derived_from": "ch02_extraction_gold_100_human.json",
+        "unified_entity_classes": 8,
+        "blind30_count": 30
+      },
+      "method_comparisons": [
+        {
+          "method": "词典与正则基线",
+          "entity": {
+            "TP": 50,
+            "FP": 161,
+            "FN": 181,
+            "precision": 23.7,
+            "recall": 21.65,
+            "f1": 22.62
+          },
+          "entity_exact_strict": {
+            "TP": 34,
+            "FP": 177,
+            "FN": 197,
+            "precision": 16.11,
+            "recall": 14.72,
+            "f1": 15.38
+          },
+          "relation": {
+            "TP": 7,
+            "FP": 26,
+            "FN": 77,
+            "precision": 21.21,
+            "recall": 8.33,
+            "f1": 11.97
+          },
+          "polarity": {
+            "TP": 7,
+            "FP": 9,
+            "FN": 6,
+            "precision": 43.75,
+            "recall": 53.85,
+            "f1": 48.28,
+            "three_class_acc": 40.62,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 4,
+            "negated_false_defect_rate": 40.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 5,
+            "hypothetical_false_defect_rate": 55.56
+          },
+          "treatment_status": {
+            "TP": 8,
+            "FP": 7,
+            "FN": 4,
+            "precision": 53.33,
+            "recall": 66.67,
+            "f1": 59.26,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 7,
+            "false_upgrade_rate": 70.0
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 扁平提示基线",
+          "entity": {
+            "TP": 88,
+            "FP": 87,
+            "FN": 143,
+            "precision": 50.29,
+            "recall": 38.1,
+            "f1": 43.35
+          },
+          "entity_exact_strict": {
+            "TP": 67,
+            "FP": 108,
+            "FN": 164,
+            "precision": 38.29,
+            "recall": 29.0,
+            "f1": 33.0
+          },
+          "relation": {
+            "TP": 23,
+            "FP": 91,
+            "FN": 61,
+            "precision": 20.18,
+            "recall": 27.38,
+            "f1": 23.23
+          },
+          "polarity": {
+            "TP": 12,
+            "FP": 11,
+            "FN": 1,
+            "precision": 52.17,
+            "recall": 92.31,
+            "f1": 66.67,
+            "three_class_acc": 62.5,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 8,
+            "negated_false_defect_rate": 80.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 3,
+            "hypothetical_false_defect_rate": 33.33
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 1,
+            "FN": 1,
+            "precision": 91.67,
+            "recall": 91.67,
+            "f1": 91.67,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 1,
+            "false_upgrade_rate": 10.0
+          }
+        },
+        {
+          "method": "DeepSeek-V4.1-Flash 四层原输出",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 25,
+            "FN": 29,
+            "precision": 68.75,
+            "recall": 65.48,
+            "f1": 67.07
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 75.0,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 11.11
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "+ 规则一（定位与端点约束）",
+          "entity": {
+            "TP": 179,
+            "FP": 75,
+            "FN": 52,
+            "precision": 70.47,
+            "recall": 77.49,
+            "f1": 73.81
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 96,
+            "FN": 73,
+            "precision": 62.2,
+            "recall": 68.4,
+            "f1": 65.15
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 25,
+            "FN": 29,
+            "precision": 68.75,
+            "recall": 65.48,
+            "f1": 67.07
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 75.0,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 11.11
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "+ 规则二（否定与推测校验）",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 23,
+            "FN": 29,
+            "precision": 70.51,
+            "recall": 65.48,
+            "f1": 67.9
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 71.88,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 11.11
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "+ 规则三（处置实施核验）",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 24,
+            "FN": 29,
+            "precision": 69.62,
+            "recall": 65.48,
+            "f1": 67.48
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 75.0,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 11.11
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "完整方法（严格原下标）",
+          "entity": {
+            "TP": 179,
+            "FP": 75,
+            "FN": 52,
+            "precision": 70.47,
+            "recall": 77.49,
+            "f1": 73.81
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 96,
+            "FN": 73,
+            "precision": 62.2,
+            "recall": 68.4,
+            "f1": 65.15
+          },
+          "relation": {
+            "TP": 55,
+            "FP": 22,
+            "FN": 29,
+            "precision": 71.43,
+            "recall": 65.48,
+            "f1": 68.32
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 71.88,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 11.11
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        },
+        {
+          "method": "完整方法+空白容忍对齐恢复",
+          "entity": {
+            "TP": 179,
+            "FP": 78,
+            "FN": 52,
+            "precision": 69.65,
+            "recall": 77.49,
+            "f1": 73.36
+          },
+          "entity_exact_strict": {
+            "TP": 158,
+            "FP": 99,
+            "FN": 73,
+            "precision": 61.48,
+            "recall": 68.4,
+            "f1": 64.75
+          },
+          "relation": {
+            "TP": 57,
+            "FP": 22,
+            "FN": 27,
+            "precision": 72.15,
+            "recall": 67.86,
+            "f1": 69.94
+          },
+          "polarity": {
+            "TP": 8,
+            "FP": 1,
+            "FN": 5,
+            "precision": 88.89,
+            "recall": 61.54,
+            "f1": 72.73,
+            "three_class_acc": 71.88,
+            "negated_total": 10,
+            "negated_false_defect_cnt": 0,
+            "negated_false_defect_rate": 0.0,
+            "hypothetical_total": 9,
+            "hypothetical_false_defect_cnt": 1,
+            "hypothetical_false_defect_rate": 11.11
+          },
+          "treatment_status": {
+            "TP": 11,
+            "FP": 0,
+            "FN": 1,
+            "precision": 100.0,
+            "recall": 91.67,
+            "f1": 95.65,
+            "non_implemented_total": 10,
+            "false_upgrade_cnt": 0,
+            "false_upgrade_rate": 0.0
+          }
+        }
+      ],
+      "quarantine_summary": {
+        "sample_count": 20,
+        "clean_valid_total": 12,
+        "triggered_total": 8,
+        "quarantined_objects_total": 23,
+        "retained_claims": 107,
+        "retained_entities": 298,
+        "retained_events": 53,
+        "retained_relations": 69,
+        "table_rows": [
+          {
+            "group": "病害描述语句",
+            "count": 3,
+            "clean_valid": 3,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          },
+          {
+            "group": "监测异常语句",
+            "count": 3,
+            "clean_valid": 3,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          },
+          {
+            "group": "安全否定语句",
+            "count": 2,
+            "clean_valid": 0,
+            "quarantined_samples": 2,
+            "quarantined_objects": 3,
+            "error_categories": {
+              "span_or_source_alignment": 1,
+              "treatment_status": 1
+            }
+          },
+          {
+            "group": "工程处置语句",
+            "count": 3,
+            "clean_valid": 0,
+            "quarantined_samples": 3,
+            "quarantined_objects": 6,
+            "error_categories": {
+              "treatment_status": 2,
+              "span_or_source_alignment": 1
+            }
+          },
+          {
+            "group": "风险推测语句",
+            "count": 4,
+            "clean_valid": 2,
+            "quarantined_samples": 2,
+            "quarantined_objects": 13,
+            "error_categories": {
+              "relation_evidence_ownership": 1,
+              "span_or_source_alignment": 1
+            }
+          },
+          {
+            "group": "因果及复合语境",
+            "count": 3,
+            "clean_valid": 3,
+            "quarantined_samples": 0,
+            "quarantined_objects": 0,
+            "error_categories": {}
+          },
+          {
+            "group": "常规事实与噪声",
+            "count": 2,
+            "clean_valid": 1,
+            "quarantined_samples": 1,
+            "quarantined_objects": 1,
+            "error_categories": {
+              "span_or_source_alignment": 1
+            }
+          }
+        ]
+      }
+    }
+  },
+  "alignment_3dams": {
+    "total_pairs": 238,
+    "val_pairs": 99,
+    "test_pairs": 139,
+    "test_cross_pairs": 62,
+    "stratum_test_dist": {
+      "G_real_neg": 45,
+      "G_real_pos": 10,
+      "N_cross": 7,
+      "N_dir": 9,
+      "N_num": 15,
+      "N_struct": 9,
+      "P_elev": 15,
+      "P_hard": 10,
+      "P_num": 11,
+      "P_syn": 8
+    },
+    "methods": [
+      {
+        "method": "字符 TF-IDF（未规范无约束）",
+        "tau": 0.14,
+        "alpha": null,
+        "TP": 53,
+        "FP": 72,
+        "FN": 1,
+        "TN": 13,
+        "precision": 42.4,
+        "recall": 98.15,
+        "f1": 59.22,
+        "accuracy": 47.48,
+        "cross_f1": 28.12
+      },
+      {
+        "method": "白化 RoBERTa（未规范无约束）",
+        "tau": 0.14,
+        "alpha": null,
+        "TP": 53,
+        "FP": 56,
+        "FN": 1,
+        "TN": 29,
+        "precision": 48.62,
+        "recall": 98.15,
+        "f1": 65.03,
+        "accuracy": 58.99,
+        "cross_f1": 43.48
+      },
+      {
+        "method": "规范化双通道（无编码约束）",
+        "alpha": 0.3,
+        "tau": 0.28,
+        "TP": 51,
+        "FP": 47,
+        "FN": 3,
+        "TN": 38,
+        "precision": 52.04,
+        "recall": 94.44,
+        "f1": 67.11,
+        "accuracy": 64.03,
+        "cross_f1": 41.86
+      },
+      {
+        "method": "未规范双通道 + 编码约束",
+        "alpha": 0.5,
+        "tau": 0.24,
+        "TP": 51,
+        "FP": 6,
+        "FN": 3,
+        "TN": 79,
+        "precision": 89.47,
+        "recall": 94.44,
+        "f1": 91.89,
+        "accuracy": 93.53,
+        "cross_f1": 90.0
+      },
+      {
+        "method": "规范化字符 TF-IDF + 编码约束",
+        "tau": 0.4,
+        "alpha": null,
+        "TP": 47,
+        "FP": 0,
+        "FN": 7,
+        "TN": 85,
+        "precision": 100.0,
+        "recall": 87.04,
+        "f1": 93.07,
+        "accuracy": 94.96,
+        "cross_f1": 88.89
+      },
+      {
+        "method": "规范化白化 RoBERTa + 编码约束",
+        "tau": 0.26,
+        "alpha": null,
+        "TP": 51,
+        "FP": 4,
+        "FN": 3,
+        "TN": 81,
+        "precision": 92.73,
+        "recall": 94.44,
+        "f1": 93.58,
+        "accuracy": 94.96,
+        "cross_f1": 94.74
+      },
+      {
+        "method": "本文完整方法",
+        "alpha": 0.3,
+        "tau": 0.28,
+        "TP": 51,
+        "FP": 2,
+        "FN": 3,
+        "TN": 83,
+        "precision": 96.23,
+        "recall": 94.44,
+        "f1": 95.33,
+        "accuracy": 96.4,
+        "cross_f1": 94.74
+      }
+    ]
+  },
+  "crossperiod_export_stats": {
+    "multi_groups": 49,
+    "total_pairs": 1739,
+    "by_station": {
+      "光照": 778,
+      "善泥坡": 88,
+      "普定": 873
+    },
+    "by_tier": {
+      "tier3_auto_reject": 1056,
+      "tier1_auto_merge": 637,
+      "tier2_review": 46
+    }
+  },
+  "terminal_audit_3dams": {
+    "total_audited_3dams": 73,
+    "by_station": {
+      "光照": 60,
+      "善泥坡": 5,
+      "普定": 8
+    },
+    "by_rel": {
+      "发生病害": {
+        "完全准确": 28,
+        "粒度或边界偏差": 5
+      },
+      "检查部位": {
+        "完全准确": 13,
+        "粒度或边界偏差": 1
+      },
+      "监测对象": {
+        "完全准确": 14
+      },
+      "采取措施": {
+        "完全准确": 5,
+        "粒度或边界偏差": 2
+      },
+      "后续复查": {
+        "完全准确": 2,
+        "粒度或边界偏差": 3
+      }
+    }
+  },
+  "storage_latency": {
+    "benchmark_mode": "in_memory_kg_adjacency_index_plus_sqlite",
+    "db_file": "全量监测历史.db",
+    "db_size_mb": 1677.5,
+    "Q1_defect_1hop_full_series": {
+      "runs": 50,
+      "matched_sensors": 1,
+      "fetched_ts_rows": 4332,
+      "mean_ms": 2.59,
+      "p50_ms": 2.56,
+      "p95_ms": 2.75
+    },
+    "Q2_structure_1hop_3yr_slice": {
+      "runs": 50,
+      "matched_sensors": 0,
+      "fetched_ts_rows": 0,
+      "mean_ms": 0.14,
+      "p50_ms": 0.13,
+      "p95_ms": 0.2
+    },
+    "Q3_submode_2hop_sensor_agg": {
+      "runs": 50,
+      "matched_sensors": 0,
+      "fetched_ts_rows": 0,
+      "mean_ms": 0.15,
+      "p50_ms": 0.13,
+      "p95_ms": 0.16
+    }
+  },
+  "storage_latency_3dams": {
+    "Q1_defect_1hop": {
+      "runs": 50,
+      "meta": {
+        "sensors": 3,
+        "rows": 12940
+      },
+      "mean_ms": 5.22,
+      "p50_ms": 5.18,
+      "p95_ms": 5.56
+    },
+    "Q2_gallery_3yr": {
+      "runs": 50,
+      "meta": {
+        "sensors": 12,
+        "rows": 12287
+      },
+      "mean_ms": 5.04,
+      "p50_ms": 4.98,
+      "p95_ms": 5.64
+    },
+    "Q3_2hop_blocks_agg": {
+      "runs": 50,
+      "meta": {
+        "sensors": 12,
+        "rows": 36976
+      },
+      "mean_ms": 15.36,
+      "p50_ms": 15.35,
+      "p95_ms": 16.4
+    }
+  },
+  "crossperiod_human90_3dams": {
+    "total_pairs_3dams": 1739,
+    "multi_groups_3dams": 49,
+    "human_gold_eval_size": 90,
+    "human_gold_pos": 27,
+    "human_gold_neg": 63,
+    "tier_v2_population": {
+      "tier2_review": 233,
+      "tier3_auto_reject": 1443,
+      "tier1_auto_merge": 63
+    },
+    "after_llm_population": {
+      "auto_merge": 224,
+      "auto_reject": 1486,
+      "manual_review": 29,
+      "manual_reduction_pct": 98.33
+    },
+    "eval_on_human90": {
+      "naive_3key": {
+        "TP": 27,
+        "FP": 63,
+        "FN": 0,
+        "TN": 0,
+        "P": 30.0,
+        "R": 100.0,
+        "F1": 46.15
+      },
+      "tier1_rules_only": {
+        "TP": 6,
+        "FP": 2,
+        "FN": 21,
+        "TN": 61,
+        "P": 75.0,
+        "R": 22.22,
+        "F1": 34.29
+      },
+      "tier1_plus_llm_judge": {
+        "TP": 18,
+        "FP": 4,
+        "FN": 9,
+        "TN": 59,
+        "P": 81.82,
+        "R": 66.67,
+        "F1": 73.47
+      }
+    }
+  }
+}

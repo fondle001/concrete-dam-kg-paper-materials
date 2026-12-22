@@ -1,0 +1,344 @@
+{
+  "all_3dams": {
+    "station": "三座混凝土坝合计",
+    "raw_records": 342,
+    "by_nature": {
+      "检查正常": 9,
+      "有效病害": 257,
+      "宏观汇总": 43,
+      "仿真预测": 8,
+      "金结设备": 13,
+      "他坝文献": 12
+    },
+    "by_scope": {
+      "枢纽主体与近坝区": 288,
+      "库区远岸隐患": 42,
+      "非本工程剔除": 12
+    },
+    "kg_this_dam_records": 330,
+    "real_defect_and_macro_records": 300,
+    "hub_defect_and_macro_records": 262,
+    "hub_specific_records": 228,
+    "hub_macro_records": 34,
+    "hub_struct_records": 217,
+    "hub_struct_specific_records": 185,
+    "hub_struct_macro_records": 32,
+    "hub_instrument_records": 45,
+    "hub_instrument_specific_records": 43,
+    "far_bank_records_all": 42,
+    "far_bank_specific_records": 29,
+    "pending_homologous_records": [
+      "FL-0134"
+    ],
+    "unique_phy_hub_specific_total": 140,
+    "unique_phy_hub_struct_specific": 111,
+    "unique_phy_hub_struct_macro_only": 19,
+    "unique_phy_hub_instrument": 29,
+    "unique_phy_far_bank_specific": 23,
+    "unique_phy_mech_equip": 13,
+    "struct_spec_status_dist": {
+      "已处理且复查稳定": 9,
+      "未处理且复查稳定": 6,
+      "处置或现状不明": 14,
+      "复查仍存异常": 29,
+      "他坝档案归档": 52,
+      "已处理待复查": 1
+    },
+    "struct_spec_dual_status_dist": {
+      "已实施处理|复查确认稳定": 9,
+      "未实施处理|复查确认稳定": 6,
+      "处置情况不明|尚未复查或现状不明": 14,
+      "未实施处理|复查仍存异常": 25,
+      "已实施处理|复查仍存异常": 4,
+      "待专题核查|尚未复查或现状不明": 52,
+      "已实施处理|尚未复查或现状不明": 1
+    },
+    "struct_all_incl_macro_status_dist": {
+      "已处理且复查稳定": 10,
+      "未处理且复查稳定": 7,
+      "处置或现状不明": 15,
+      "复查仍存异常": 31,
+      "他坝档案归档": 66,
+      "已处理待复查": 1
+    }
+  },
+  "by_station": {
+    "光照": {
+      "station": "光照",
+      "raw_records": 198,
+      "by_nature": {
+        "检查正常": 9,
+        "有效病害": 174,
+        "仿真预测": 1,
+        "宏观汇总": 14
+      },
+      "by_scope": {
+        "枢纽主体与近坝区": 194,
+        "库区远岸隐患": 4
+      },
+      "kg_this_dam_records": 198,
+      "real_defect_and_macro_records": 188,
+      "hub_defect_and_macro_records": 184,
+      "hub_specific_records": 170,
+      "hub_macro_records": 14,
+      "hub_struct_records": 139,
+      "hub_struct_specific_records": 127,
+      "hub_struct_macro_records": 12,
+      "hub_instrument_records": 45,
+      "hub_instrument_specific_records": 43,
+      "far_bank_records_all": 4,
+      "far_bank_specific_records": 4,
+      "pending_homologous_records": [],
+      "unique_phy_hub_specific_total": 88,
+      "unique_phy_hub_struct_specific": 59,
+      "unique_phy_hub_struct_macro_only": 5,
+      "unique_phy_hub_instrument": 29,
+      "unique_phy_far_bank_specific": 4,
+      "unique_phy_mech_equip": 0,
+      "struct_spec_status_dist": {
+        "已处理且复查稳定": 9,
+        "未处理且复查稳定": 6,
+        "处置或现状不明": 14,
+        "复查仍存异常": 29,
+        "已处理待复查": 1
+      },
+      "struct_spec_dual_status_dist": {
+        "已实施处理|复查确认稳定": 9,
+        "未实施处理|复查确认稳定": 6,
+        "处置情况不明|尚未复查或现状不明": 14,
+        "未实施处理|复查仍存异常": 25,
+        "已实施处理|复查仍存异常": 4,
+        "已实施处理|尚未复查或现状不明": 1
+      },
+      "struct_all_incl_macro_status_dist": {
+        "已处理且复查稳定": 10,
+        "未处理且复查稳定": 7,
+        "处置或现状不明": 15,
+        "复查仍存异常": 31,
+        "已处理待复查": 1
+      }
+    },
+    "普定": {
+      "station": "普定",
+      "raw_records": 108,
+      "by_nature": {
+        "宏观汇总": 27,
+        "有效病害": 56,
+        "他坝文献": 12,
+        "金结设备": 12,
+        "仿真预测": 1
+      },
+      "by_scope": {
+        "库区远岸隐患": 29,
+        "非本工程剔除": 12,
+        "枢纽主体与近坝区": 67
+      },
+      "kg_this_dam_records": 96,
+      "real_defect_and_macro_records": 83,
+      "hub_defect_and_macro_records": 54,
+      "hub_specific_records": 35,
+      "hub_macro_records": 19,
+      "hub_struct_records": 54,
+      "hub_struct_specific_records": 35,
+      "hub_struct_macro_records": 19,
+      "hub_instrument_records": 0,
+      "hub_instrument_specific_records": 0,
+      "far_bank_records_all": 29,
+      "far_bank_specific_records": 21,
+      "pending_homologous_records": [
+        "FL-0134"
+      ],
+      "unique_phy_hub_specific_total": 33,
+      "unique_phy_hub_struct_specific": 33,
+      "unique_phy_hub_struct_macro_only": 13,
+      "unique_phy_hub_instrument": 0,
+      "unique_phy_far_bank_specific": 16,
+      "unique_phy_mech_equip": 12,
+      "struct_spec_status_dist": {
+        "他坝档案归档": 33
+      },
+      "struct_spec_dual_status_dist": {
+        "待专题核查|尚未复查或现状不明": 33
+      },
+      "struct_all_incl_macro_status_dist": {
+        "他坝档案归档": 46
+      }
+    },
+    "善泥坡": {
+      "station": "善泥坡",
+      "raw_records": 36,
+      "by_nature": {
+        "宏观汇总": 2,
+        "有效病害": 27,
+        "仿真预测": 6,
+        "金结设备": 1
+      },
+      "by_scope": {
+        "库区远岸隐患": 9,
+        "枢纽主体与近坝区": 27
+      },
+      "kg_this_dam_records": 36,
+      "real_defect_and_macro_records": 29,
+      "hub_defect_and_macro_records": 24,
+      "hub_specific_records": 23,
+      "hub_macro_records": 1,
+      "hub_struct_records": 24,
+      "hub_struct_specific_records": 23,
+      "hub_struct_macro_records": 1,
+      "hub_instrument_records": 0,
+      "hub_instrument_specific_records": 0,
+      "far_bank_records_all": 9,
+      "far_bank_specific_records": 4,
+      "pending_homologous_records": [],
+      "unique_phy_hub_specific_total": 19,
+      "unique_phy_hub_struct_specific": 19,
+      "unique_phy_hub_struct_macro_only": 1,
+      "unique_phy_hub_instrument": 0,
+      "unique_phy_far_bank_specific": 3,
+      "unique_phy_mech_equip": 1,
+      "struct_spec_status_dist": {
+        "他坝档案归档": 19
+      },
+      "struct_spec_dual_status_dist": {
+        "待专题核查|尚未复查或现状不明": 19
+      },
+      "struct_all_incl_macro_status_dist": {
+        "他坝档案归档": 20
+      }
+    }
+  },
+  "guangzhao_hub_submodes": {
+    "仪器基准跳变与数据质量异常": {
+      "total_records": 45,
+      "specific_records": 43,
+      "macro_records": 2,
+      "unique_phy_all": 29,
+      "unique_phy_specific": 29
+    },
+    "坝基扬压力抬升与排水退化": {
+      "total_records": 28,
+      "specific_records": 25,
+      "macro_records": 3,
+      "unique_phy_all": 11,
+      "unique_phy_specific": 10
+    },
+    "坝体表面温度与应力集中开裂": {
+      "total_records": 27,
+      "specific_records": 26,
+      "macro_records": 1,
+      "unique_phy_all": 10,
+      "unique_phy_specific": 9
+    },
+    "预应力闸墩锚索失效与局部强度退化": {
+      "total_records": 23,
+      "specific_records": 18,
+      "macro_records": 5,
+      "unique_phy_all": 5,
+      "unique_phy_specific": 4
+    },
+    "防渗帷幕局部渗漏失效": {
+      "total_records": 14,
+      "specific_records": 11,
+      "macro_records": 3,
+      "unique_phy_all": 8,
+      "unique_phy_specific": 6
+    },
+    "坝基垫层及坝体接缝开裂渗水": {
+      "total_records": 13,
+      "specific_records": 13,
+      "macro_records": 0,
+      "unique_phy_all": 9,
+      "unique_phy_specific": 9
+    },
+    "廊道及孔口周边混凝土开裂": {
+      "total_records": 13,
+      "specific_records": 13,
+      "macro_records": 0,
+      "unique_phy_all": 9,
+      "unique_phy_specific": 9
+    },
+    "导流洞堵头及绕坝渗流异常": {
+      "total_records": 10,
+      "specific_records": 10,
+      "macro_records": 0,
+      "unique_phy_all": 6,
+      "unique_phy_specific": 6
+    },
+    "坝基深层变形与抗滑稳定退化": {
+      "total_records": 8,
+      "specific_records": 8,
+      "macro_records": 0,
+      "unique_phy_all": 8,
+      "unique_phy_specific": 8
+    },
+    "坝肩及近坝岸坡变形失稳": {
+      "total_records": 3,
+      "specific_records": 3,
+      "macro_records": 0,
+      "unique_phy_all": 3,
+      "unique_phy_specific": 3
+    }
+  },
+  "joint_subtype_dist": {
+    "齿槽垫层裂缝": 7,
+    "坝体横缝": 2,
+    "水平施工缝": 1,
+    "建基面接触缝": 3
+  },
+  "sensor_mapping_t4_stats": {
+    "total_rows": 386,
+    "audited_tier_dist": {
+      "直接观测": 61,
+      "相关观测": 180,
+      "部位参考": 145
+    },
+    "old_to_new_transitions": {
+      "直接观测->直接观测": 61,
+      "相关观测->相关观测": 179,
+      "部位参考->部位参考": 52,
+      "直接观测->相关观测": 1,
+      "相关观测->部位参考": 93
+    }
+  },
+  "alignment_238_meta": {
+    "benchmark_version": "ch02-alignment-238-frozen-v2.0-audited",
+    "source_review_table": "05_实体对齐238对静态冻结基准复核表.csv",
+    "total_pairs": 238,
+    "val_pairs": 99,
+    "test_pairs": 139,
+    "test_pos": 54,
+    "test_neg": 85,
+    "val_pos": 40,
+    "val_neg": 59,
+    "replaced_pairs_count": 3,
+    "replaced_pairs_log": [
+      {
+        "pair_id": "AL-113",
+        "old_pair": "光照:3号坝段基础混凝土浇筑于2007年下半年，自 vs 光照:2015年7月，光照发电厂组织对3号坝段上游",
+        "new_pair": "光照:16#坝段 vs 光照:17#坝段",
+        "reason": "原样本为3#坝段竖向裂缝截断长句假负例污染，替换为光照纯净图谱相邻坝段异体对（字符重叠2字，δ=0）"
+      },
+      {
+        "pair_id": "AL-128",
+        "old_pair": "光照:锚索测力计监测成果以及设计复核计算结果表明： vs 光照:闸墩锚索预应力低于设计吨位且底孔检修门槽损坏",
+        "new_pair": "光照:表底孔泄洪建筑物 vs 光照:引水发电建筑物",
+        "reason": "原样本左侧为不完整截断长句噪声，替换为光照纯净图谱不同枢纽建筑物异体对（字符重叠3字，δ=1）"
+      },
+      {
+        "pair_id": "AL-027",
+        "old_pair": "普定:3#坝段裂缝 vs 普定:坝体结构裂缝",
+        "new_pair": "普定:边坡及近坝库岸 vs 普定:右岸坝肩及拱座",
+        "reason": "原样本左侧[普定:3#坝段裂缝](FL-0094)经表01核定为他坝文献剔除，替换为普定纯净图谱工程结构异体对（字符重叠2字，δ=1）"
+      }
+    ]
+  },
+  "cp_human90_meta": {
+    "benchmark_version": "ch02-cp-human90-blind-audited-v2.0",
+    "source_review_table": "02_跨期同源90对真值重审与17对分组差异表.csv",
+    "raw_pair_count": 90,
+    "valid_pair_count": 68,
+    "valid_pos_count": 24,
+    "valid_neg_count": 44,
+    "excluded_non_defect_count": 22
+  }
+}
