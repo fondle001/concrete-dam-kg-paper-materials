@@ -1,0 +1,27 @@
+{
+  "finished_at": "2026-12-23 15:08:04",
+  "paused_by_quota_watchdog": false,
+  "stop_reason": "",
+  "total_target_segments": 384,
+  "total_completed_saved": 384,
+  "completed_this_run": 244,
+  "failed_count": 0,
+  "failed_segments": [],
+  "elapsed_seconds": 764.97,
+  "usage_this_run": {
+    "prompt_tokens": 2583733,
+    "completion_tokens": 327874,
+    "total_tokens": 2911607,
+    "prompt_cache_hit_tokens": 1017205,
+    "prompt_cache_miss_tokens": 1566528,
+    "completion_thinking_tokens": 0,
+    "api_calls": 770
+  },
+  "last_quota_snapshot": {
+    "model": "deepseek-v4.1-flash",
+    "percent": 19,
+    "reset_at": "1798092523",
+    "shared_models": []
+  },
+  "out_jsonl": "d:\\2026-5-12大论文\\论文LaTeX\\scripts\\data\\ch02_v3_384_kg_records.jsonl"
+}
