@@ -75,13 +75,18 @@ OTHER_DAM_PAT = re.compile(r"三峡|龙滩|索风营|洪家渡|东风|乌江渡|
 SIMULATION_PAT = re.compile(r"有限元|仿真|反演分析|数值模拟|计算模型|抗震复核|地震动|时程分析|动力响应|模态|设防地震|校核地震")
 RECHECK_PAT = re.compile(r"复查|复核|处理后|灌浆后|修补后|封闭后|封堵后|未见新发展|修复层完好")
 
-# 非工程本体病害句拦截（居民搬迁、纯管理规程条款、纯建议/巡查提醒、纯正常稳定/设计配筋陈述）
+# 非工程本体病害句拦截（居民搬迁、正常/完备评级结论、纯管理规程、纯建议提醒、设计配筋及图题）
 NON_ENGINEERING_DEFECT_PAT = re.compile(
     r"搬迁|原地居住|不愿意搬迁|移民安置|居民.*户|村民|已成危房|不宜居住|"
     r"运行中仍需加以关注|定期检查上游面及廊道情况|密切关注.*影响|"
     r"《[^》]{2,20}(?:规程|办法|管理)》|职责分工不合理|未明确.*工作职责|缺少.*安全措施|缺少.*运行维护|"
+    r"审定为正常坝|安全等级审定为\s*A|等级为\s*A[－\-—]|设计合理|运用正常|评为完备|评为基本完备|析出物正常|"
     r"处于稳定状态|基本处于稳定状态|于边坡稳定和抗冲刷有利|没有放空的需要|放空的概率不大|发生较大地震的概率较小|"
-    r"配置\s*Φ\d+|钢筋焊接连接|对水库无影响|"
+    r"不影响主体工程安全|对工程安全无影响|无不利影响|对水库无影响|"
+    r"配置\s*Φ\d+|钢筋焊接连接|发现异常及时处理|在弧门启闭时.*监测频次|故需继续监测|故需采取综合治理措施|"
+    r"建议尽快编制|建议对上述.{0,12}设置观测点|同时应该创造条件抓紧进行|应加强.*巡视检查|为了提高建基面力学指标.{0,6}建议|"
+    r"需采取措施及时进行修复|行了维修和维护|先后制定了.{0,30}处理方案|最终拟采用.{0,20}处理方案|"
+    r"钻孔至.{0,12}布置双排孔|^\s*图\s*\d+\.\d+[-－]\s*\d+|"
     r"^(?:拟请|建议对|建议继续|需结合|需进一步|必要时|应加强|应及时|应尽快|进一步评估|如实需|并在之后的运行过程中需|若检查和监测发现异常)|"
     r"^\d{4}年(?:进行|开展|完成).{0,18}(?:处理|防腐|清淤|维护|安装)$"
 )
@@ -174,17 +179,17 @@ def extract_blocks(txt: str) -> set[str]:
 def classify_zone_v4(txt: str) -> str:
     """修正结构分区归属：库区/移民/居民区、边坡岸坡、泄洪消能、廊道排水、防渗、坝基、引水发电机电严格分区，绝不兜底误入坝体结构。"""
     t = txt or ""
-    if any(k in t for k in ("居民", "移民", "安置点", "房屋", "民房", "危房", "村庄", "集镇", "公路", "桥梁", "农田", "学校")):
+    if any(k in t for k in ("居民", "移民", "安置点", "房屋", "民房", "危房", "村庄", "集镇", "公路", "道路", "院坝", "桥梁", "农田", "学校", "三家寨", "刘家寨", "田坝寨")):
         return "库区及周边环境"
-    if any(k in t for k in ("滑坡", "古滑体", "岸坡", "边坡", "库岸", "坝肩", "拱座", "拱端", "库区", "库段", "库盆", "库尾", "水库", "山体", "河岸", "暗河", "泥石流", "崩塌", "危岩", "坡体", "顺向坡", "左岸", "右岸")):
+    if any(k in t for k in ("滑坡", "古滑体", "岸坡", "边坡", "库岸", "坝肩", "拱座", "拱端", "库区", "库段", "库盆", "库尾", "水库", "山体", "河岸", "暗河", "泥石流", "崩塌", "危岩", "坡体", "顺向坡", "左岸", "右岸", "两岸", "岩柱", "陡壁", "滑面")):
         return "边坡及近坝库岸"
-    if any(k in t for k in ("泄洪", "溢洪", "溢流", "表孔", "底孔", "中孔", "消能", "消力池", "护坦", "闸墩", "门槽", "弧门", "闸门", "导墙", "挑流", "喇叭口")):
+    if any(k in t for k in ("泄洪", "溢洪", "溢流", "表孔", "底孔", "中孔", "消能", "消力池", "护坦", "闸墩", "门槽", "弧门", "闸门", "检修门", "门体", "启闭机", "导墙", "挑流", "喇叭口", "钢衬", "牛腿", "锚索", "钢绞线", "张拉端", "锚固端", "拦污栅")):
         return "泄洪消能系统"
-    if any(k in t for k in ("廊道", "平洞", "灌浆洞", "排水洞", "排水沟", "排水孔", "排水出口", "排水管", "排水泵", "量水堰", "排水系统", "渗控", "泵房")):
+    if any(k in t for k in ("廊道", "平洞", "灌浆洞", "排水洞", "排水沟", "排水孔", "排水出口", "排水管", "排水泵", "量水堰", "排水系统", "渗控", "泵房", "集水井")):
         return "廊道及排水系统"
     if any(k in t for k in ("帷幕", "止水", "堵头", "防渗", "绕坝", "绕渗", "灌浆系统", "导流洞")):
         return "防渗体系"
-    if any(k in t for k in ("齿槽", "垫层", "建基面", "坝基", "基岩", "断层", "坝踵", "坝趾", "基础")):
+    if any(k in t for k in ("齿槽", "垫层", "建基面", "坝基", "地基", "基岩", "断层", "坝踵", "坝趾", "基础")):
         return "坝基与建基面"
     if any(k in t for k in ("辅助机械", "公用系统", "机电", "厂房", "变电站", "升压站", "开关站", "发电", "引水", "机组", "蜗壳", "调压井", "进水口")):
         return "引水发电及机电设施"
@@ -238,26 +243,26 @@ def has_substantive_char_overlap(a: str, b: str) -> bool:
 def infer_phenomenon_v4(txt: str, defect_ents: list[str]) -> tuple[str, str]:
     """严格区分 10 类工程现象与病害大类，绝不把未识别内容默认兜底为冲刷淘蚀与表损。"""
     s = " ".join(defect_ents) + " " + (txt or "")
-    # 优先识别金结机电设备缺陷（闸门焊缝、锈蚀、水封、门槽损坏、孔口保护装置等）
-    if re.search(r"闸门|门槽|启闭机|水封|焊缝|咬边|余高不足|夹塞钢筋|锈蚀|门叶|钢衬|孔口无保护|止水橡皮|止水破坏|液压|主轮|锁定装置|防腐|检修门", s):
+    # 优先识别金结机电设备缺陷（闸门焊缝、锈蚀、水封、门槽损坏、抓梁/拦污栅故障等）
+    if re.search(r"闸门|门槽|启闭机|水封|焊缝|咬边|余高不足|夹塞钢筋|锈蚀|门叶|钢衬|孔口无保护|止水橡皮|止水破坏|液压|主轮|锁定装置|防腐|检修门|抓梁|拦污栅", s):
         return "金结与机电设备缺陷", "金结机电设备缺陷"
     if re.search(r"锚索|锚固|张拉力|预应力|夹片|滑失|钢绞线|锚头", s):
         return "预应力与锚固异常", "应力与锚固异常"
-    if re.search(r"拉应力|压应力|抗拉|抗滑稳定|安全系数|承载力|应力超标|应力集中|安全度.*偏低|不满足稳定要求", s):
+    if re.search(r"拉应力|压应力|抗拉|抗滑稳定|安全系数|承载力|应力超标|应力集中|安全度.*(?:偏低|降低)|不满足稳定要求", s):
         return "混凝土应力与稳定超标", "应力与锚固异常"
-    if re.search(r"裂缝|缺陷缝|开裂|诱导缝|贯穿缝|层面缝|横缝|结构缝|缝开度|龟裂|裂纹", s):
+    if re.search(r"裂缝|缺陷缝|开裂|诱导缝|贯穿缝|层面缝|横缝|结构缝|施工缝|纵缝|拱圈缝|水平缝|伸缩缝.*张开|缝开度|龟裂|裂纹", s):
         return "混凝土裂缝", "裂缝与接缝缺陷"
-    if re.search(r"扬压力|渗压|测压管水位|折减系数|残余强度系数|水头削减", s):
+    if re.search(r"扬压力|渗压|渗压水头|测压管水位|折减系数|残余强度系数|水头削减", s):
         return "渗压与扬压力偏高", "渗流与渗压异常"
-    if re.search(r"渗水|渗漏|漏水|涌水|析钙|钙化|绕渗|淤堵|渗流|渗流量|浸水|滴水|潮湿|透水率|出水量较大|帷幕.*未完全封闭|防渗效果较差|排水沟被堵|排水孔.*堵|接缝灌浆系统.*损坏", s):
+    if re.search(r"渗水|渗漏|漏水|涌水|析钙|钙化|绕渗|淤堵|渗流|渗流量|浸水|滴水|潮湿|透水率|出水量较大|排水量较大|短时出水|少量水溢出|喷水|浆液外渗|水流来自|帷幕.*未完全封闭|防渗效果较差|排水沟.*堵|排水孔.*堵|接缝灌浆系统.*损坏", s):
         return "渗水与析钙", "渗流与渗压异常"
-    if re.search(r"冲刷|冲蚀|淘蚀|剥蚀|气蚀|空蚀|冲毁|喷护设施破坏|表损|露筋|钢筋外露|蜂窝|麻面|孔洞|剥落|掉块|表面缺陷|磨损|面板破损|混凝土破损", s):
+    if re.search(r"冲刷|冲蚀|淘蚀|剥蚀|气蚀|空蚀|冲毁|喷护设施破坏|表损|露筋|钢筋外露|蜂窝|麻面|孔洞|剥落|掉块|表面缺陷|磨损|破损|空隙|密实度相对差|色差痕迹|杂草生长", s):
         return "冲刷淘蚀与表损", "混凝土表损与冲蚀"
-    if re.search(r"滑坡|滑移|蠕变|蠕滑|沉降|沉陷|错台|错动|变形|失稳|位移|垮塌|倾倒|塌陷|楔形块体|不稳定|拉裂|剪出|滑面", s):
+    if re.search(r"滑坡|滑移|蠕变|蠕滑|沉降|沉陷|错台|错动|变形|失稳|位移|垮塌|倾倒|塌陷|下挫|鼓出|下陷|楔形块体|不稳定|拉裂|剪出|滑面", s):
         return "变形与位错异常", "变形与稳定异常"
-    if re.search(r"D类仪器|无测值|停测|测值异常|基准跳变|突变|维持在高位|失效|仪器损坏|故障|测点.*异常|测值不稳|支.*异常|监测数据不连续|测值.*相反|实测精度较差|未在每个坝段设置监测点|观测.*缺失|无监测", s):
+    if re.search(r"D类仪器|无测值|停测|测值异常|基准跳变|突变|维持在高位|失效|仪器损坏|故障|测点.*异常|测值不稳|支.*异常|监测数据不连续|测值.*相反|实测精度较差|未在每个坝段设置监测点|仅埋设1个监测横断面|观测.*缺失|无监测", s):
         return "仪器故障与测值异常", "监测仪器与数据异常"
-    if re.search(r"暗河|岩溶|溶洞|断层|破碎带|强风化|风化|软弱夹层|岩体强度|地质灾害隐患|渗漏通道|危岩体|危石|倒悬|塌落|崩塌|塌岸|坍岸|库岸再造|水库地震|诱发地震|瓦斯|有毒气体|地质缺陷", s):
+    if re.search(r"暗河|岩溶|溶洞|断层|破碎带|强风化|风化|软弱夹层|深部夹泥层|岩体强度|地质灾害隐患|渗漏通道|危岩体|危石|倒悬|塌落|崩塌|塌岸|坍岸|坍方|淘刷|陷落|石块掉落|库岸再造|淤积|溶蚀|大裂隙|水库地震|诱发地震|瓦斯|有毒气体|地质缺陷", s):
         return "地质与库岸隐患", "地质与库岸隐患"
     return "其他运行缺陷异常", "综合病害记录"
 
@@ -938,15 +943,21 @@ def audit_single_edge_strict_v4(
         status = en.get("实施状态", "") or edge_props.get("实施状态", "")
         t_time = en.get("实施时间", "")
         summary = en.get("摘要", "")
+        if not re.search(r"建议|拟|采取|灌浆|封堵|封闭|修补|加固|支护|清理|清淤|防腐|修复|处理|更换|补强|引排|补灌|观测|监测|复核|防范|治理|剥离|护坡|锚杆|排水|维修|维护|检查|排风", summary):
+            return "工程事实错误", "非处置措施误建节点", f"措施摘要不含明确处置或建议动作：{summary[:45]}"
         non_impl = re.compile(r"建议|拟采取|应尽快|尚待处理|未落实")
         impl = re.compile(r"已|完成|进行|实施|封闭|封堵|处理后|灌浆后|加固后")
         if status == "已完成实施" and non_impl.search(summary) and not impl.search(summary):
             return "工程事实错误", "建议措施误升格", f"未实施建议误标为已完成：{summary[:40]}"
         if "建议" in status or "待实施" in status:
             return "完全准确", "无偏差", f"按规则三准确锁定为「{status}」"
-        if not t_time or (not exact_time_pat.search(t_time) and not exact_time_pat.search(summary)):
-            return "粒度或边界偏差", "施工时间仅精确至年份", f"原文确认已完成「{en.get('措施类型','')}」，原档案未列具体月份"
-        return "完全准确", "无偏差", f"施工事实与时间({t_time})明确一致"
+        if exact_time_pat.search(summary) and not exact_time_pat.search(t_time):
+            return "粒度或边界偏差", "施工月份未完整抽入属性", f"原文含具体月份而措施时间属性仅记为「{t_time or '空'}」"
+        if not t_time:
+            return "粒度或边界偏差", "施工时间依赖报告归档期", f"原文确认已完成「{en.get('措施类型','')}」，原句未单列具体年份"
+        if en.get("措施类型", "") == "工程加固与监测跟踪" and not re.search(r"加固|监测|跟踪|观测", summary):
+            return "粒度或边界偏差", "措施子类归入通用加固类", f"事实与时间({t_time})准确，措施子类按通用大类归并"
+        return "完全准确", "无偏差", f"施工事实、实施状态与时间({t_time})忠实原文"
 
     if rtype == "后续复查":
         if sn.get("电站") != en.get("电站"):
@@ -1200,8 +1211,8 @@ def build_paper_v4(args) -> None:
             if ctype in ("defect_fact", "monitoring_anomaly", "risk_hypothesis") and pol == "positive" and not is_pure_trt_claim:
                 if seen_clause_cracks and re.search(r"共出现\s*\d+\s*条.{0,6}(?:缺陷缝|裂缝)", ctxt) and len(seg_def_uids) >= 2:
                     continue
-                # 剔除非工程本体病害陈述（居民搬迁、规程管理条款、纯建议提示、纯设计配筋与正常状态句）
-                if NON_ENGINEERING_DEFECT_PAT.search(ctxt) and not re.search(r"裂缝|渗水|渗漏|滑坡|变形|扬压力|测值异常|损坏|焊缝|危岩体|冲毁|露筋|孔洞", ctxt):
+                # 剔除非工程本体病害陈述（居民搬迁、正常/完备评级结论、规程条款、纯建议提示、图题及正常状态句）
+                if NON_ENGINEERING_DEFECT_PAT.search(ctxt):
                     non_eng_filtered_cnt += 1
                     continue
 
@@ -1256,7 +1267,10 @@ def build_paper_v4(args) -> None:
                     kg_auto.add_rel("出自文档", d_uid, doc_uid, {"片段ID": orig_sid, "原始文件名": raw_doc})
                 seg_def_uids.append(d_uid)
 
-            if ctype == "treatment_record" or tstat in ("implemented", "non_implemented") or is_pure_trt_claim:
+            # 仅当陈述确实包含处置/建议动作时才建处置措施节点（排除“未处理/尚未处理”误触发！）
+            ctxt_no_untr = re.sub(r"尚未处理|未处理", "", ctxt)
+            has_trt_action = bool(re.search(r"建议|拟|采取|灌浆|封堵|封闭|修补|加固|支护|清理|清淤|防腐|修复|处理|更换|补强|引排|补灌|观测|监测|复核|防范|治理|剥离|护坡|锚杆|排风|维修|维护", ctxt_no_untr))
+            if (ctype == "treatment_record" or is_pure_trt_claim or (tstat in ("implemented", "non_implemented") and has_trt_action)) and not (ctype == "risk_hypothesis" and tstat == "implemented") and has_trt_action:
                 t_status = "已完成实施" if (tstat == "implemented" or is_pure_trt_claim) else ("建议待实施" if tstat == "non_implemented" else kg_mod.infer_treatment_status_rule3(ctxt, cert))
                 t_type = kg_mod.map_treatment_type(ctxt)
                 tk = (t_type, t_status, s_uid_st)
@@ -1297,6 +1311,8 @@ def build_paper_v4(args) -> None:
         for rc_u in seg_recheck_uids:
             rc_n = kg_auto.nodes["检查事件"][rc_u]
             rc_txt = f"{rc_n.get('标准部位','')} {rc_n.get('原文摘录','')}"
+            if "洪水位" in rc_txt and "复核" in rc_txt:
+                continue
             rc_blks = extract_blocks(rc_txt)
             rc_topics = {k for k in TOPIC_KEYS if k in rc_txt}
             rc_explicit_post = bool(re.search(r"处理后|修补后|灌浆后|封闭后|封堵后|加固后|修复后|未见新发展|修复层", rc_txt))
@@ -1742,6 +1758,8 @@ def build_paper_v4(args) -> None:
     rec_rows, rec_stats = [], Counter()
     gz_supp_trt_seq = 0
     human_mon_added_cnt = 0
+    old_phy_to_v4_phy: dict[str, str] = {}
+    supp_phy_map_uids: list[tuple[str, str]] = []
 
     for r in gz_198:
         eid = r["event_id"].strip()
@@ -1782,14 +1800,21 @@ def build_paper_v4(args) -> None:
         if best_m is not None:
             m_uid = best_m["uid"]
             node = kg_rev.nodes["病害记录"][m_uid]
+            if phy_old and node.get("物理病害编号"):
+                old_phy_to_v4_phy.setdefault(phy_old, node["物理病害编号"])
             mods = []
             if eid == "GZ-BH-001" and not node.get("高程记录"):
                 node["高程记录"] = "709.4-712 m; 701 m"
                 node["发现时间"] = "2015年4月"
                 mods.append("补齐高程与发现时间")
+            # 若该原子病害句本身已明确点名具体测点，则绝不把旧粗粒度合并记录里的其他测点（如 PRD-4 串到 PRD-3，UPB1-7/9 串到 UPB1-8）硬塞进来！
+            node_own_codes = {re.sub(r"(增|补|补埋)$", "", c) for c in (best_m.get("clause_explicit_codes") or [])} | {re.sub(r"(增|补|补埋)$", "", c) for c in cp_mod._sensors_strict(node["原文摘录"])}
             for rp in explicit_pts:
                 sc_n, _ = kg_mod.normalize_sensor_code(rp)
+                base_sc_n = re.sub(r"(增|补|补埋)$", "", sc_n)
                 if not sc_n or sc_n.startswith("K3-") or sc_n == "WEbj-2":
+                    continue
+                if node_own_codes and base_sc_n not in node_own_codes:
                     continue
                 su = sensor_lookup_rev.get(("光照", sc_n.upper()))
                 if su and (su, m_uid) not in kg_rev.rels["监测对象"]:
@@ -1860,7 +1885,7 @@ def build_paper_v4(args) -> None:
             if trt:
                 gz_supp_trt_seq += 1
                 t_uid = f"TRT::光照::SUPP_{gz_supp_trt_seq:04d}"
-                t_st = kg_mod.infer_treatment_status_rule3(exc, "certain")
+                t_st = kg_mod.infer_treatment_status_rule3(f"{label} {exc}", "certain")
                 kg_rev.add_node("处置措施", t_uid, {
                     "name": f"光照-{trt}-补{gz_supp_trt_seq:04d}", "措施类型": trt, "实施状态": t_st,
                     "实施时间": "2015年7月" if eid == "GZ-BH-001" else kg_mod.extract_first_date(exc, canon_doc),
@@ -1869,8 +1894,15 @@ def build_paper_v4(args) -> None:
                 kg_rev.add_rel("采取措施", d_uid, t_uid, {"实施状态": t_st, "来源标注": "人工补录"})
                 if du:
                     kg_rev.add_rel("出自文档", t_uid, du, {"片段ID": eid, "原始文件名": doc_raw})
+            if phy_old:
+                supp_phy_map_uids.append((d_uid, phy_old))
             rec_stats["384段外有效病害人工补录(仅入审校版)"] += 1
             rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "人工补录（仅入审校版）", d_uid, "384段未抽及页，单列标注人工补录"])
+
+    # 将审校版人工补录节点与新版自动节点同属同一物理病害的旧编号统一映射至新版编号（如 PHY_3BLK_CRACK -> V4PHY-xxxx）
+    for s_uid_d, p_old in supp_phy_map_uids:
+        if p_old in old_phy_to_v4_phy:
+            kg_rev.nodes["病害记录"][s_uid_d]["物理病害编号"] = old_phy_to_v4_phy[p_old]
 
     with (out_dir / "01_光照198条旧审校记录与v4新版抽取逐条核对表.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -1996,7 +2028,10 @@ def build_paper_v4(args) -> None:
                 docs = doc_by_node.get(e) or doc_by_node.get(s) or []
                 dnm = docs[0][0] if docs else (en.get("出处文档名") or sn.get("出处文档名") or "")
                 sgid = docs[0][1] if docs else (en.get("片段ID") or sn.get("片段ID") or "")
-                ftxt = en.get("原文摘录") or sn.get("原文摘录") or en.get("摘要") or sn.get("摘要") or ""
+                if rtype == "采取措施":
+                    ftxt = f"[病害]{sn.get('原文摘录','')[:95]} || [措施]{en.get('摘要','')[:95]}"
+                else:
+                    ftxt = en.get("原文摘录") or sn.get("原文摘录") or en.get("摘要") or sn.get("摘要") or ""
                 verdict, dev_code, note = audit_single_edge_strict_v4(rtype, pr, sn, en, ftxt)
                 if verdict == "完全准确":
                     c_acc += 1
