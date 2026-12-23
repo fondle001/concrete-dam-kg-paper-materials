@@ -1,0 +1,99 @@
+{
+  "benchmark_version": "ch02-cp-human68-verified-v2.1",
+  "valid_pair_count": 68,
+  "valid_pos_count": 23,
+  "valid_neg_count": 45,
+  "label_corrections": {
+    "CP3-1656": "回查普定五次定检报告第4.1.3节第325段确认“该条裂缝”指4#裂缝（记录甲第323段为21#裂缝），标签由1订正为0；FL-0134物理病害编号由同源待核订正为PD-CRACK-4",
+    "CP3-0574": "评价集维持标签0（记录甲为表孔主锚索单点最低值拉锚系数校核，记录乙为主锚索+1500kN次锚索多束损失区间统计）；入库底表将RPT_189记录粒度订正为宏观汇总记录、物理病害编号由PHY_ANC_SPILL_MAIN订正为PHY_ANC_SPILL_MACRO，消除评价与入库不一致"
+  },
+  "parameter_basis": {
+    "elevation_tolerance_15m": "仅适用于同一坝段或同一竖向结构分区内的混凝土裂缝/接缝候选对初筛（水平廊道层距约10~20m，竖向裂缝常跨越多个浇筑层且不同期报告分别记载起止高程或廊道出露高程）；实体对齐阶段不设容差（严格集合一致），跨坝段或不同建筑物亦不适用高程容差。",
+    "confidence_threshold_0.70": "模型输出 {verdict, confidence, reason} 中 confidence 为模型对三分类判定(same_defect/distinct_defect/uncertain_need_human)的自评置信度；0.70 为工程保守分流经验阈值（低于0.70或判uncertain全部转入人工复核，确保高置信度下才自动归并或排除）。"
+  },
+  "metrics_68": {
+    "组内全部归并": {
+      "TP": 23,
+      "FP": 45,
+      "FN": 0,
+      "TN": 0,
+      "P": 33.82,
+      "R": 100.0,
+      "F1": 50.55,
+      "Acc": 33.82
+    },
+    "初筛直接归并": {
+      "TP": 6,
+      "FP": 1,
+      "FN": 17,
+      "TN": 44,
+      "P": 85.71,
+      "R": 26.09,
+      "F1": 40.0,
+      "Acc": 73.53
+    },
+    "初筛结合上下文(本文方法)": {
+      "TP": 18,
+      "FP": 3,
+      "FN": 5,
+      "TN": 42,
+      "P": 85.71,
+      "R": 78.26,
+      "F1": 81.82,
+      "Acc": 88.24
+    }
+  },
+  "unmerged_positive_breakdown": {
+    "初筛排除": 5,
+    "模型排除": 0,
+    "待复核": 0,
+    "total_unmerged_positives": 5,
+    "details": [
+      {
+        "pair_id": "CP3-0505",
+        "station": "光照",
+        "decision": "tier3_auto_reject",
+        "ex_jac": 0.2177,
+        "nm_jac": 0.025,
+        "name_a": "表、底孔预应力闸墩部分锚索永存吨位偏低",
+        "name_b": "落实情况：加强对下游面渗水、坝段间错动变形的"
+      },
+      {
+        "pair_id": "CP3-0526",
+        "station": "光照",
+        "decision": "tier3_auto_reject",
+        "ex_jac": 0.2095,
+        "nm_jac": 0.0,
+        "name_a": "结构性裂缝",
+        "name_b": "落实情况：加强对下游面渗水、坝段间错动变形的"
+      },
+      {
+        "pair_id": "CP3-0410",
+        "station": "光照",
+        "decision": "tier3_auto_reject",
+        "ex_jac": 0.175,
+        "nm_jac": 0.2,
+        "name_a": "导流洞永久堵头蓄水过程出现较大渗漏增设补强与平压堵头",
+        "name_b": "导流洞堵头下游洞室积水较深且下部混凝土面有析出物痕迹"
+      },
+      {
+        "pair_id": "CP3-0188",
+        "station": "光照",
+        "decision": "tier3_auto_reject",
+        "ex_jac": 0.1509,
+        "nm_jac": 0.1389,
+        "name_a": "重点关注3#坝段降温引起表面裂缝继续扩展",
+        "name_b": "因此，通过对3#坝段坝基强约束区域温控措施的"
+      },
+      {
+        "pair_id": "CP3-0474",
+        "station": "光照",
+        "decision": "tier3_auto_reject",
+        "ex_jac": 0.2118,
+        "nm_jac": 0.4242,
+        "name_a": "调压井开挖边坡多点位移计Ma-2/Mb-2及2台锚索测力计全部失效",
+        "name_b": "调压井后边坡锚索测力计与多点位移计报废停测"
+      }
+    ]
+  }
+}
