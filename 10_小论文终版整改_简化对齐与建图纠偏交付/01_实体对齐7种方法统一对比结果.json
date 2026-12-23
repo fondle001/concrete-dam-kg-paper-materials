@@ -1,0 +1,279 @@
+{
+  "benchmark_version": "ch02-alignment-238-frozen-v2.0-audited",
+  "unified_bg_corpus_size": 1173,
+  "unified_tuning_rule": "Maximize validation F1 -> validation Precision -> -|alpha-0.5| -> larger tau (identical rule for all 7 methods)",
+  "val_pairs": 99,
+  "test_pairs": 139,
+  "test_pos": 54,
+  "test_neg": 85,
+  "test_cross_pairs": 62,
+  "methods_7": [
+    {
+      "method": "名称规范化精确匹配",
+      "alpha": null,
+      "tau": null,
+      "val_f1": 51.85,
+      "val_precision": 100.0,
+      "val_recall": 35.0,
+      "TP": 20,
+      "FP": 0,
+      "FN": 34,
+      "TN": 85,
+      "precision": 100.0,
+      "recall": 37.04,
+      "f1": 54.05,
+      "accuracy": 75.54,
+      "cross_f1": 0.0
+    },
+    {
+      "method": "字符TF-IDF",
+      "alpha": null,
+      "tau": 0.25,
+      "val_f1": 67.23,
+      "val_precision": 50.63,
+      "val_recall": 100.0,
+      "val_tau_plateau": [
+        0.23,
+        0.25
+      ],
+      "TP": 52,
+      "FP": 63,
+      "FN": 2,
+      "TN": 22,
+      "precision": 45.22,
+      "recall": 96.3,
+      "f1": 61.54,
+      "accuracy": 53.24,
+      "cross_f1": 32.14
+    },
+    {
+      "method": "白化RoBERTa",
+      "alpha": null,
+      "tau": 0.25,
+      "val_f1": 65.49,
+      "val_precision": 50.68,
+      "val_recall": 92.5,
+      "val_tau_plateau": [
+        0.25,
+        0.25
+      ],
+      "TP": 51,
+      "FP": 59,
+      "FN": 3,
+      "TN": 26,
+      "precision": 46.36,
+      "recall": 94.44,
+      "f1": 62.2,
+      "accuracy": 55.4,
+      "cross_f1": 31.37
+    },
+    {
+      "method": "四项工程判据＋字面相似度",
+      "alpha": null,
+      "tau": 0.25,
+      "val_f1": 95.24,
+      "val_precision": 90.91,
+      "val_recall": 100.0,
+      "val_tau_plateau": [
+        0.23,
+        0.25
+      ],
+      "TP": 52,
+      "FP": 9,
+      "FN": 2,
+      "TN": 76,
+      "precision": 85.25,
+      "recall": 96.3,
+      "f1": 90.43,
+      "accuracy": 92.09,
+      "cross_f1": 72.0
+    },
+    {
+      "method": "五项工程判据＋语义相似度",
+      "alpha": null,
+      "tau": 0.22,
+      "val_f1": 96.2,
+      "val_precision": 97.44,
+      "val_recall": 95.0,
+      "val_tau_plateau": [
+        0.22,
+        0.22
+      ],
+      "TP": 51,
+      "FP": 1,
+      "FN": 3,
+      "TN": 84,
+      "precision": 98.08,
+      "recall": 94.44,
+      "f1": 96.23,
+      "accuracy": 97.12,
+      "cross_f1": 88.89
+    },
+    {
+      "method": "五项工程判据＋双通道融合",
+      "alpha": 0.5,
+      "tau": 0.24,
+      "val_f1": 98.77,
+      "val_precision": 97.56,
+      "val_recall": 100.0,
+      "TP": 52,
+      "FP": 1,
+      "FN": 2,
+      "TN": 84,
+      "precision": 98.11,
+      "recall": 96.3,
+      "f1": 97.2,
+      "accuracy": 97.84,
+      "cross_f1": 94.74
+    },
+    {
+      "method": "五项工程判据＋字面相似度（本文方法）",
+      "alpha": null,
+      "tau": 0.25,
+      "val_f1": 98.77,
+      "val_precision": 97.56,
+      "val_recall": 100.0,
+      "val_tau_plateau": [
+        0.23,
+        0.25
+      ],
+      "TP": 52,
+      "FP": 1,
+      "FN": 2,
+      "TN": 84,
+      "precision": 98.11,
+      "recall": 96.3,
+      "f1": 97.2,
+      "accuracy": 97.84,
+      "cross_f1": 94.74
+    }
+  ],
+  "proposed_method_breakdown": {
+    "method": "五项工程判据＋字面相似度（本文方法）",
+    "tau_star": 0.25,
+    "val_tau_plateau": [
+      0.23,
+      0.25
+    ],
+    "neg_total": 85,
+    "blocked_by_delta5_zero": 76,
+    "blocked_by_delta5_zero_pct": 89.41,
+    "delta5_reasons": {
+      "type_conflict": 9,
+      "direction_conflict": 10,
+      "station_conflict": 22,
+      "sensor_code_conflict": 11,
+      "other_num_conflict": 7,
+      "section_num_conflict": 12,
+      "elev_conflict": 5
+    },
+    "excluded_by_tau": 8,
+    "excluded_by_tau_pct": 9.41,
+    "total_intercepted": 84,
+    "total_interception_pct": 98.82,
+    "pos_fn_delta5_zero": 0,
+    "false_positives": [
+      {
+        "pair_id": "AL-187",
+        "stratum": "N_struct",
+        "pair": "普定:左岸贯穿性裂缝 vs 普定:楼梯井温度裂缝",
+        "lex_norm": 0.3292,
+        "sem_norm": 0.152
+      }
+    ],
+    "false_negatives": [
+      {
+        "pair_id": "AL-145",
+        "stratum": "G_real_pos",
+        "pair": "善泥坡:大坝基础 vs 善泥坡:拱坝建基面",
+        "delta_5": 1,
+        "reason": "pass",
+        "lex_norm": 0.1665,
+        "sem_norm": 0.1115
+      },
+      {
+        "pair_id": "AL-213",
+        "stratum": "P_hard",
+        "pair": "光照:大坝上游防渗面板表面温度缝 vs 光照:上游面混凝土温缩龟裂",
+        "delta_5": 1,
+        "reason": "pass",
+        "lex_norm": 0.2347,
+        "sem_norm": 0.1778
+      }
+    ]
+  },
+  "tau_sensitivity_5factor_lex": [
+    {
+      "tau": 0.18,
+      "val_f1": 96.39,
+      "test_P": 98.15,
+      "test_R": 98.15,
+      "test_F1": 98.15,
+      "test_Acc": 98.56,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.2,
+      "val_f1": 96.39,
+      "test_P": 98.15,
+      "test_R": 98.15,
+      "test_F1": 98.15,
+      "test_Acc": 98.56,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.21,
+      "val_f1": 96.39,
+      "test_P": 98.15,
+      "test_R": 98.15,
+      "test_F1": 98.15,
+      "test_Acc": 98.56,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.22,
+      "val_f1": 97.56,
+      "test_P": 98.15,
+      "test_R": 98.15,
+      "test_F1": 98.15,
+      "test_Acc": 98.56,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.23,
+      "val_f1": 98.77,
+      "test_P": 98.15,
+      "test_R": 98.15,
+      "test_F1": 98.15,
+      "test_Acc": 98.56,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.24,
+      "val_f1": 98.77,
+      "test_P": 98.11,
+      "test_R": 96.3,
+      "test_F1": 97.2,
+      "test_Acc": 97.84,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.25,
+      "val_f1": 98.77,
+      "test_P": 98.11,
+      "test_R": 96.3,
+      "test_F1": 97.2,
+      "test_Acc": 97.84,
+      "test_CrossF1": 94.74
+    },
+    {
+      "tau": 0.28,
+      "val_f1": 96.2,
+      "test_P": 98.11,
+      "test_R": 96.3,
+      "test_F1": 97.2,
+      "test_Acc": 97.84,
+      "test_CrossF1": 94.74
+    }
+  ]
+}
