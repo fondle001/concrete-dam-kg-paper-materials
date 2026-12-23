@@ -570,7 +570,7 @@ def run_online_entity_alignment(
     kg_mod,
     out_dir: Path,
 ) -> tuple[dict[tuple[str, str, str], dict[str, Any]], dict[str, Any]]:
-    """在线运行冻结参数（α=0.55, τ=0.28）实体对齐，返回全量提及映射表并落盘明细。"""
+    """在线运行冻结参数（α=0.50, τ=0.21，五因子相容约束与几何均值融合）实体对齐，返回全量提及映射表并落盘明细。"""
     struct_pool: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for uid, props in kg_auto.nodes["工程结构"].items():
         struct_pool[props["电站"]].append({"uid": uid, **props})
@@ -615,7 +615,7 @@ def run_online_entity_alignment(
         for s in slist:
             all_norms.add(ev_old.normalize_text(s["标准名称"]))
 
-    tfidf_cos = ev_old.build_char_12gram_tfidf(sorted(set(bg_phrases) | all_norms))
+    tfidf_cos = ev_old.build_char_12gram_tfidf(bg_phrases)
     sem_vecs = ev_old.build_roberta_encoder(sorted(all_norms), whiten_dim=256)
 
     def sem_cos(na: str, nb: str) -> float:
@@ -624,7 +624,7 @@ def run_online_entity_alignment(
             return 0.0
         return max(0.0, float((va * vb).sum()))
 
-    ALPHA, TAU = 0.55, 0.28
+    ALPHA, TAU = 0.50, 0.21
     align_map: dict[tuple[str, str, str], dict[str, Any]] = {}
     ch_stats = Counter()
     rows_out = []
@@ -662,30 +662,31 @@ def run_online_entity_alignment(
                 best_blk_s, best_blk_nm = -1.0, ""
                 for s in struct_pool[st]:
                     cn = ev_old.normalize_text(s["标准名称"])
-                    d = ev_old.constraint_indicator(st, raw_t, st, s["标准名称"])
+                    rsn = ev_old.constraint_reason(st, raw_t, st, s["标准名称"], require_target_specificity=True)
+                    d = 1 if rsn == "pass" else 0
                     sl = max(0.0, float(tfidf_cos(norm_t, cn)))
                     sm = sem_cos(norm_t, cn)
-                    comb = ALPHA * sl + (1.0 - ALPHA) * sm
+                    comb = ev_old.dual_synergy_score(sl, sm, ALPHA)
                     if d == 0:
-                        if comb > best_blk_s:
+                        if rsn != "target_specificity" and comb > best_blk_s:
                             best_blk_s, best_blk_nm = comb, s["标准名称"]
                         continue
                     if comb > best_s:
                         best_s, best_l, best_sm, best_t = comb, sl, sm, s
                 if best_t is not None and best_s >= TAU:
-                    mode = "综合相似度双通道对齐(δ=1且S>=0.28)"
+                    mode = "综合相似度双通道对齐(δ=1且S>=0.21)"
                     res = {"uid": best_t["uid"], "std_name": best_t["标准名称"], "channel": mode, "delta": 1, "s_lex": best_l, "s_sem": best_sm, "s_comb": best_s,
-                           "note": f"δ=1 且 S={best_s:.3f}>=0.28 对齐至 {best_t['标准名称']}" + (f"（同时拦截冲突项 {best_blk_nm}）" if best_blk_s >= TAU else "")}
+                           "note": f"δ=1 且 S={best_s:.3f}>=0.21 对齐至 {best_t['标准名称']}" + (f"（同时拦截冲突项 {best_blk_nm}）" if best_blk_s >= TAU else "")}
                 elif best_blk_s >= TAU:
                     zn = kg_mod.classify_zone(raw_t)
                     mode = "工程约束因子δ=0拦截高相似冲突项"
                     res = {"uid": f"STRUCT::{st}::ZONE::{zn}", "std_name": zn, "channel": mode, "delta": 0, "s_lex": 0.0, "s_sem": 0.0, "s_comb": best_blk_s,
-                           "note": f"拦截与 {best_blk_nm}(S={best_blk_s:.3f}) 的编号/高程/方位冲突，挂载至分区 {zn}"}
+                           "note": f"拦截与 {best_blk_nm}(S={best_blk_s:.3f}) 的编号/高程/方位/类别冲突，挂载至分区 {zn}"}
                 else:
                     zn = kg_mod.classify_zone(raw_t)
-                    mode = "低于阈值τ=0.28（按分区挂载）"
+                    mode = "低于阈值τ=0.21（按分区挂载）"
                     res = {"uid": f"STRUCT::{st}::ZONE::{zn}", "std_name": zn, "channel": mode, "delta": 1, "s_lex": best_l, "s_sem": best_sm, "s_comb": max(0.0, best_s),
-                           "note": f"最高相似度 {max(0.0, best_s):.3f}<0.28，归属分区 {zn}"}
+                           "note": f"最高相似度 {max(0.0, best_s):.3f}<0.21，归属分区 {zn}"}
 
         align_map[(st, cat, raw_t)] = res
         ch_stats[res["channel"]] += 1
@@ -697,7 +698,7 @@ def run_online_entity_alignment(
 
     with (out_dir / "02_v3全量建图实体对齐前后明细表.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["电站", "实体大类", "对齐前原始提及", "规范化文本", "出现频次", "代表段落ID", "对齐后目标UID", "对齐后标准名", "实际匹配通道", "约束因子δ", "字面S1", "语义S2", "综合S(α=0.55)", "判定依据"])
+        w.writerow(["电站", "实体大类", "对齐前原始提及", "规范化文本", "出现频次", "代表段落ID", "对齐后目标UID", "对齐后标准名", "实际匹配通道", "约束因子δ", "字面S1", "语义S2", "综合S(α=0.50)", "判定依据"])
         w.writerows(rows_out)
 
     summary = {"alpha": ALPHA, "tau": TAU, "total_unique_mentions": len(rows_out), "by_channel": dict(ch_stats)}
@@ -758,7 +759,7 @@ def build_v3_auto_and_reviewed(args) -> None:
     # ------------------------------------------------------------------
     # Stage 2: Online frozen Entity Alignment (α=0.55, τ=0.28)
     # ------------------------------------------------------------------
-    print("[Stage 2] Running online frozen entity alignment (α=0.55, τ=0.28)...", flush=True)
+    print("[Stage 2] Running online frozen entity alignment (α=0.50, τ=0.21, 5-factor δ + geometric-mean fusion)...", flush=True)
     align_map, align_summary = run_online_entity_alignment(v3_records, kg_auto, ev_old, kg_mod, out_dir)
     print("  Alignment summary:", align_summary["by_channel"], flush=True)
 
@@ -1101,19 +1102,21 @@ def build_v3_auto_and_reviewed(args) -> None:
     tier_cnt = Counter(p["tier"] for p in cp_pairs)
     print(f"  Generated {len(cp_pairs)} v3 cross-period pairs: {dict(tier_cnt)}", flush=True)
 
-    # Call quota-guarded LLM judge on tier2_review pairs (with checkpointing!)
-    cp_ckpt = out_dir / "03_v3_cp_llm_verdicts.ckpt.jsonl"
-    verdicts: dict[str, dict[str, Any]] = {}
+    # Call quota-guarded LLM judge on tier2_review pairs (keyed by content signature so pair_id shifts never misalign cache!)
+    cp_ckpt = out_dir / "03_v3_cp_llm_verdicts_by_key.ckpt.jsonl"
+    def _pair_sig(p: dict[str, Any]) -> str:
+        return f"{p['station']}|{p['part']}|{p['name_a']}|{p['excerpt_a'][:80]}||{p['name_b']}|{p['excerpt_b'][:80]}"
+    verdicts_by_sig: dict[str, dict[str, Any]] = {}
     if cp_ckpt.exists():
         for ln in cp_ckpt.read_text(encoding="utf-8").splitlines():
             if ln.strip():
                 try:
                     o = json.loads(ln)
-                    verdicts[o["pair_id"]] = o["verdict_obj"]
+                    verdicts_by_sig[o["pair_sig"]] = o["verdict_obj"]
                 except Exception:
                     pass
 
-    to_judge = [p for p in cp_pairs if p["tier"] == "tier2_review" and p["pair_id"] not in verdicts]
+    to_judge = [p for p in cp_pairs if p["tier"] == "tier2_review" and _pair_sig(p) not in verdicts_by_sig]
     cp_watchdog = QuotaWatchdog(min_quota_percent=-1.0)
     if to_judge and not args.skip_cp_llm:
         api_key = os.getenv("CCMAX_API_KEY", "") or os.getenv("DEEPSEEK_API_KEY", "")
@@ -1129,20 +1132,20 @@ def build_v3_auto_and_reviewed(args) -> None:
                     f"记录A（{p['doc_a']}）：【{p['name_a']}】{p['excerpt_a']}\n"
                     f"记录B（{p['doc_b']}）：【{p['name_b']}】{p['excerpt_b']}"
                 )
-                return p["pair_id"], call_cp_judge_json(base_url, api_key, model, actor_hdr, uc, cp_watchdog)
+                return _pair_sig(p), call_cp_judge_json(base_url, api_key, model, actor_hdr, uc, cp_watchdog)
 
-            with ThreadPoolExecutor(max_workers=4) as ex:
+            with ThreadPoolExecutor(max_workers=5) as ex:
                 futs = [ex.submit(_j, p) for p in to_judge]
                 for fut in as_completed(futs):
                     try:
-                        pid, vobj = fut.result()
+                        psig, vobj = fut.result()
                         with lock:
-                            verdicts[pid] = vobj
-                            cf.write(json.dumps({"pair_id": pid, "verdict_obj": vobj}, ensure_ascii=False) + "\n")
+                            verdicts_by_sig[psig] = vobj
+                            cf.write(json.dumps({"pair_sig": psig, "verdict_obj": vobj}, ensure_ascii=False) + "\n")
                             cf.flush()
                     except Exception as exc:
                         print(f"    [CP LLM WARN] {exc}", flush=True)
-        print(f"  LLM judge done: {len(verdicts)} total cached, calls={cp_watchdog.api_calls}, tokens={cp_watchdog.total_tokens}", flush=True)
+        print(f"  LLM judge done: {len(verdicts_by_sig)} total cached, calls={cp_watchdog.api_calls}, tokens={cp_watchdog.total_tokens}", flush=True)
 
     TAU_D = 0.70
     dec_cnt = Counter()
@@ -1158,7 +1161,7 @@ def build_v3_auto_and_reviewed(args) -> None:
             dec = "tier3_auto_reject"
             reject_pairs.add(tuple(sorted((p["uid_a"], p["uid_b"]))))
         else:
-            v = verdicts.get(p["pair_id"], {"verdict": "uncertain_need_human", "confidence": 0.5, "reason": "未调用模型"})
+            v = verdicts_by_sig.get(_pair_sig(p), {"verdict": "uncertain_need_human", "confidence": 0.5, "reason": "未调用模型"})
             p["llm_verdict"] = v["verdict"]
             p["llm_confidence"] = v["confidence"]
             p["llm_reason"] = v["reason"]
@@ -1877,7 +1880,7 @@ def build_v3_auto_and_reviewed(args) -> None:
 
     # 6e. Item 6 Complete Human Review Workload Table for the NEW v3.0 Full Rebuild!
     ch = align_summary["by_channel"]
-    al_auto = ch.get("台账标准编号直接匹配", 0) + ch.get("编号后缀规范化后精确匹配台账", 0) + ch.get("标准构件名称精确匹配", 0) + ch.get("工程编号与同义词规范化后直接匹配", 0) + ch.get("综合相似度双通道对齐(δ=1且S>=0.28)", 0)
+    al_auto = ch.get("台账标准编号直接匹配", 0) + ch.get("编号后缀规范化后精确匹配台账", 0) + ch.get("标准构件名称精确匹配", 0) + ch.get("工程编号与同义词规范化后直接匹配", 0) + ch.get("综合相似度双通道对齐(δ=1且S>=0.21)", 0)
     al_blk = ch.get("显式测点编号不在现台账（δ2编号约束拦截）", 0) + ch.get("工程约束因子δ=0拦截高相似冲突项", 0)
     with (out_dir / "06_新版v3全流程自动处理与人工复核工作量统计总表.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
@@ -1888,9 +1891,9 @@ def build_v3_auto_and_reviewed(args) -> None:
              f"人工核查198条旧光照审校档案与v3自动抽取差异",
              f"新版自动覆盖{rec_stats['新版自动完全覆盖(去重保留自动版)']}条、自动覆盖+人工更正属性{rec_stats['新版自动覆盖+人工更正属性']}条、384段外页人工补录{rec_stats['384段外有效病害人工补录(仅入审校版)']}条、审校版隔离非本坝/仿真{sum(rev_non_defect_isolated.values())}条",
              "见01核对表与v3_auto/v3_reviewed双版本CSV"],
-            ["2. 在线实体对齐（α=0.55, τ=0.28）", "v3去重结构与测点提及", f"{align_summary['total_unique_mentions']} 项",
+            ["2. 在线实体对齐（α=0.50, τ=0.21）", "v3去重结构与测点提及", f"{align_summary['total_unique_mentions']} 项",
              f"精确/规范直匹+双通道对齐共 {al_auto} 项",
-             f"δ=0拦截 {al_blk} 项 + 低于阈值分区挂载 {ch.get('低于阈值τ=0.28（按分区挂载）', 0)} 项 + 类别词 {ch.get('通用仪器类别词（不直接对齐单支测点）', 0)} 项",
+             f"δ=0拦截 {al_blk} 项 + 低于阈值分区挂载 {ch.get('低于阈值τ=0.21（按分区挂载）', 0)} 项 + 类别词 {ch.get('通用仪器类别词（不直接对齐单支测点）', 0)} 项",
              f"{al_blk} 项（不在册编号+冲突高相似项复核）", "0 项误配推翻（不在册历史报废测点单列保留）", "见02_v3全量建图实体对齐明细表"],
             ["3. 新版跨期病害辨识与分组", "同站同部位同类候选对 / 连通组", f"{len(cp_pairs)} 对（多记录连通组 {sum(1 for m in comps_by_root.values() if len(m)>1)} 个）",
              f"自动归并 {dec_cnt['tier1_auto_merge'] + dec_cnt['tier2_llm_merge']} 对（初筛{dec_cnt['tier1_auto_merge']}+模型{dec_cnt['tier2_llm_merge']}）",

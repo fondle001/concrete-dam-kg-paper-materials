@@ -1,0 +1,99 @@
+% === 2.4.1–2.4.2 节：多源实体对齐方法最新正文 ===
+\section{多源实体对齐与跨期病害整合}
+\label{sec:ch2_fusion}
+
+不同文档与台账对同一构件命名不一，历次病害记录也分散在多份档案中。参照记录链接的规范化初筛、相似度计算与分级决策框架\cite{fellegi1969theory,christen2012data}，构建实体对齐与跨期整合方法，流程如\figref{fig:entity_alignment}所示。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\textwidth]{fig_2_4_0_entity_alignment}
+  \caption{多源工程实体对齐流程}
+  \label{fig:entity_alignment}
+\end{figure}
+
+\subsection{工程名称规范化与相容约束}
+\label{sec:ch2_align_code}
+
+对齐前对原始表述对 $(s_1, s_2)$ 执行规范化处理\cite{christen2012data}。去除电站前缀及损坏、故障、停测、已无测值等状态附注，对照监测台账别名栏将历史别名映射为标准编号，将括号形式的增设与补埋后缀统一规整为无括号标准写法，并将中文序号、星号笔误与高程写法统一为阿拉伯数字，同时规整常见同义构件词，得到规范文本对 $(\tilde{s}_1, \tilde{s}_2)$。对后期增设或原孔旁补埋的新孔，完整保留增、补、补埋后缀以区分独立观测孔。
+
+为抑制相邻构件、增补测点及同部位异类现象误合并，提取所属电站、工程编号、高程、空间方位与领域本体类别五类属性，构造工程相容约束指示因子：
+\begin{equation}
+  \delta(s_1, s_2) = \delta_{\mathrm{sta}} \cdot \delta_{\mathrm{code}} \cdot \delta_{\mathrm{elev}} \cdot \delta_{\mathrm{dir}} \cdot \delta_{\mathrm{type}} \in \{0, 1\}
+  \label{eq:hard_constraint}
+\end{equation}
+式中，$\delta(s_1, s_2)$ 为工程相容约束指示因子，$\delta_{\mathrm{sta}}$、$\delta_{\mathrm{code}}$、$\delta_{\mathrm{elev}}$、$\delta_{\mathrm{dir}}$ 与 $\delta_{\mathrm{type}}$ 分别为电站、编号、高程、方位与类别相容指示因子。其中，$\delta_{\mathrm{dir}}$ 涵盖左右岸、上下游、进出口、岸坡与河床、坝踵与坝趾、表孔与底孔以及水平位移与垂直沉降等空间与观测方向对立项。$\delta_{\mathrm{type}}$ 依据领域本体界定裂缝、渗流、滑坡、变形、冲蚀与锚索等物理机理及构件措施子类别相容关系。双侧均标明某属性且取值冲突时对应因子取 0，无冲突时取 1。例如 12\# 坝段与 13\# 坝段、原孔 UPB1-8 与补孔 UPB1-8增因 $\delta_{\mathrm{code}} = 0$ 在初筛阶段直接排除，同部位的坝体结构裂缝与坝体结构渗水因 $\delta_{\mathrm{type}} = 0$ 保持独立。在全量建图流程中，对报告明确点名、因早期损毁报废核销而不在现行监测台账中的测点编号，同样通过 $\delta_{\mathrm{code}} = 0$ 直接拦截防止跨孔错配，并单列保留于缺失台账清单中。
+
+\subsection{字面与语义综合相似度计算}
+\label{sec:ch2_align_sim}
+
+通过初筛约束（$\delta(s_1, s_2) = 1$）的候选实体对，联合字面词频与预训练句向量语义特征量化等价程度\cite{salton1988term,cui2021pre,su2021whitening}。
+
+字面通道将规范文本 $\tilde{s}$ 去空白后切分为字符 1 至 2 元组集合 $V$，按 TF-IDF 计算项权重\cite{salton1988term}：
+\begin{equation}
+  \mathrm{idf}(v) = \ln\!\left(\frac{N_d + 1}{\mathrm{df}(v) + 1}\right) + 1, \qquad
+  w_v(\tilde{s}) = \mathrm{tf}(v, \tilde{s}) \cdot \mathrm{idf}(v)
+  \label{eq:tfidf_weight}
+\end{equation}
+式中，$N_d$ 为领域短语总数，$\mathrm{df}(v)$ 为含项 $v \in V$ 的短语数，$\mathrm{tf}(v, \tilde{s})$ 为 $v$ 在 $\tilde{s}$ 中的频次，$\mathrm{idf}(v)$ 为逆文档频率，$w_v(\tilde{s})$ 为项权重。由全部权重组成字面向量 $\bm{v}(\tilde{s})$，字面余弦相似度为：
+\begin{equation}
+  S_{\mathrm{lex}}(\tilde{s}_1, \tilde{s}_2) = \frac{\bm{v}(\tilde{s}_1)^{\mathsf{T}}\bm{v}(\tilde{s}_2)}{\|\bm{v}(\tilde{s}_1)\|_2\,\|\bm{v}(\tilde{s}_2)\|_2}
+  \label{eq:lex_sim}
+\end{equation}
+式中，$S_{\mathrm{lex}}(\tilde{s}_1, \tilde{s}_2)$ 为字面余弦相似度，$\|\bm{v}(\tilde{s})\|_2$ 为向量欧几里得范数。
+
+为识别字符重合少的同义异名表述，引入 Chinese-RoBERTa-wwm-ext\cite{cui2021pre}，对首末层隐状态取均值池化\cite{su2021whitening}得 $d_0 = 768$ 维初始句向量：
+\begin{equation}
+  \bm{z}(\tilde{s}) = \frac{1}{L}\sum_{l=1}^{L}\frac{\bm{h}_l^{(1)} + \bm{h}_l^{(-1)}}{2}
+  \label{eq:roberta_pool}
+\end{equation}
+式中，$L$ 为词元序列长度，$\bm{h}_l^{(1)}$ 与 $\bm{h}_l^{(-1)}$ 分别为第 $l$ 个词元的首层与末层隐状态向量。
+
+针对坝段、廊道、裂缝等高频词引发的句向量各向异性，汇集图谱工程结构名称、病害标题、措施描述与监测台账安装位置构成无标注背景词库，在零配对标签条件下估计均值 $\bm{\mu}$ 与协方差特征分解 $\bm{\Sigma} = \mathbf{U}\bm{\Lambda}\mathbf{U}^{\mathsf{T}}$，截取前 $k$ 阶主方向作无监督白化正交投影并归一化\cite{su2021whitening}：
+\begin{equation}
+  \mathbf{W}_k = \mathbf{U}_k (\bm{\Lambda}_k + \varepsilon\mathbf{I}_k)^{-1/2}, \qquad
+  \tilde{\bm{z}}(\tilde{s}) = \frac{\mathbf{W}_k^{\mathsf{T}}\bigl(\bm{z}(\tilde{s}) - \bm{\mu}\bigr)}{\bigl\|\mathbf{W}_k^{\mathsf{T}}\bigl(\bm{z}(\tilde{s}) - \bm{\mu}\bigr)\bigr\|_2}
+  \label{eq:whiten_proj}
+\end{equation}
+式中，$\mathbf{U}_k$ 与 $\bm{\Lambda}_k$ 为前 $k$ 阶主特征矩阵，$\varepsilon$ 为正则化常数，$\mathbf{I}_k$ 为 $k$ 阶单位阵，$\tilde{\bm{z}}(\tilde{s})$ 为白化语义向量。取非负截断余弦作为白化语义相似度 $S_{\mathrm{sem}}(\tilde{s}_1, \tilde{s}_2) = \max\!\bigl(0,\,\tilde{\bm{z}}(\tilde{s}_1)^{\mathsf{T}}\tilde{\bm{z}}(\tilde{s}_2)\bigr)$。考虑到简单线性加权易使缺乏字面支撑的异物短语因语义余弦偏高而发生误并，采用字面项与双通道几何均值融合计算综合相似度，联立\eqref{eq:hard_constraint}与\eqref{eq:lex_sim}表示为：
+\begin{equation}
+  \mathrm{Sim}(s_1, s_2) = \delta(s_1, s_2)\cdot\Bigl[\alpha\,S_{\mathrm{lex}}(\tilde{s}_1, \tilde{s}_2) + (1 - \alpha)\sqrt{S_{\mathrm{lex}}(\tilde{s}_1, \tilde{s}_2)\,S_{\mathrm{sem}}(\tilde{s}_1, \tilde{s}_2)}\Bigr]
+  \label{eq:improved_sim}
+\end{equation}
+式中，$\alpha \in [0, 1]$ 为字面权重系数。参数 $\alpha$ 与阈值 $\tau$ 由独立验证集按 $F_1$ 值最大化网格选定。全量建图时在线执行台账精确匹配与双通道相似度对齐，满足 $\delta(s_1, s_2) = 1$ 且 $\mathrm{Sim}(s_1, s_2) \ge \tau$ 时合并对齐至标准构件或台账测点，低于阈值者按对应结构分区挂载，通用仪器类别词不直接对齐至单支测点。
+
+
+% === 2.5.1 节：实体对齐参数设置 ===
+文本抽取评测样本从三座混凝土坝及流域综合档案按 7 类语境抽样 59 段，含 30 段运行有效段与 29 段对照段，划分为 39 段开发样本与 20 段独立盲测样本。在 30 段双人独立盲标重叠子集上，文本可用性、段级安全状态与处置状态的 Cohen's $\kappa$ 系数分别为 0.7368、0.7865 与 0.9405，分歧项经领域专家逐段审校后形成核定集，共标注 460 个实体、221 条关系、96 条病害状态与 38 条措施状态。多源实体对齐评测集包含人工核定并静态冻结的 238 对三坝样本，划分为 99 对验证集与 139 对独立测试集，测试集含正例 54 对、负例 85 对及跨源子集 62 对。同源病害合并评测集经盲态复核与非实际病害剔除后包含 68 对有效病害样本，其中同源 23 对、异源 45 对。各项实验采用精确率 $P$、召回率 $R$、$F_1$ 值与准确率 $A$ 评价。
+
+段级筛选、单步对照、第一阶段实体抽取与同源病害判别均采用 DeepSeek-Chat，设置 $\mathrm{temperature} = 0$，第二阶段状态复核与关系抽取采用 DeepSeek-Reasoner。相似示例检索库仅由 39 段开发样本构成，每次检索 3 组相似示例且开发集评测时排除样本自身，20 段盲测集不进入检索库。对齐语义通道采用 Chinese-RoBERTa-wwm-ext，初始句向量维度 $d_0 = 768$，无监督白化词库含 1208 条多源领域短语，取主成分维数 $k = 256$、正则化常数 $\varepsilon = 10^{-5}$。由验证集网格选定字面权重 $\alpha = 0.50$、对齐阈值 $\tau = 0.21$。同源病害初筛高程容差取 $\Delta h = 15\,\mathrm{m}$，复判阈值取 $\tau_d = 0.70$。
+
+
+% === 2.5.3 节：表 2.5.3 与分析正文 ===
+\subsection{实体对齐与同源病害合并结果}
+\label{sec:ch2_eval_align}
+
+在 139 对独立测试集上，将本文实体对齐方法与精确匹配、无工程约束双通道、单通道相似度以及不含本体类别约束的空间约束稀疏稠密混合方法统一对比，结果见\tabref{tab:eval_comparison}。
+
+\begin{table}[htbp]
+  \centering
+  \caption{不同实体对齐方法在冻结基准测试集上的计算结果对比}
+  \label{tab:eval_comparison}
+  \zihao{-5}
+  \setlength{\tabcolsep}{3.4pt}
+  \renewcommand{\arraystretch}{1.14}
+  \begin{tabularx}{\textwidth}{L{4.55cm} C{1.40cm} C{1.40cm} C{1.50cm} C{1.50cm} >{\centering\arraybackslash}X}
+    \toprule
+    \textbf{对比方法} & \textbf{精确率/\%} & \textbf{召回率/\%} & \textbf{$F_1$ 值/\%} & \textbf{准确率/\%} & \textbf{跨源子集 $F_1$ 值/\%} \\
+    \midrule
+    名称规范化精确匹配 & 100.00 & 37.04 & 54.05 & 75.54 & 0.00 \\
+    无工程约束的双通道方法 & 49.06 & 96.30 & 65.00 & 59.71 & 37.50 \\
+    编号空间约束加字面相似度 & 83.87 & 96.30 & 89.66 & 91.37 & 72.00 \\
+    编号空间约束加白化语义相似度 & 91.07 & 94.44 & 92.73 & 94.24 & 80.00 \\
+    空间约束加稀疏稠密混合方法 & 91.23 & 96.30 & 93.69 & 94.96 & 78.26 \\
+    \textbf{本文方法} & 96.36 & \textbf{98.15} & \textbf{97.25} & \textbf{97.84} & \textbf{90.00} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+由\tabref{tab:eval_comparison}可见，仅靠名称规范化精确匹配虽取得 100.00\% 精确率，召回率仅 37.04\% 且跨源子集 $F_1$ 值为 0.00\%，难以覆盖跨档案与跨台账异名表述。无工程约束的双通道方法精确率仅 49.06\%、$F_1$ 值 65.00\%，负例拦截率仅 36.47\%。以原孔 12\# 坝段 UPB1-8 与补孔 12\# 坝段 UPB1-8增为例，二者规范化后的字面与白化语义相似度分别达 0.9435 与 0.8655，无约束综合相似度达 0.9236，极易发生跨孔误合并。引入工程相容约束后因增补后缀冲突使 $\delta_{\mathrm{code}} = 0$，在初筛阶段即保持独立。在全部 85 对测试负例中，工程相容约束 $\delta = 0$ 直接拦截 76 对，占 89.41\%，且 54 对正例零误拦，配合阈值 $\tau = 0.21$ 进一步排除 7 对负例，总拦截率达 97.65\%。在常规编号与基础方位约束下，单字面与单白化语义方法的测试 $F_1$ 值分别为 89.66\% 与 92.73\%。进一步引入完整空间层位约束与稀疏稠密双通道融合后，$F_1$ 值升至 93.69\%、准确率达 94.96\%，跨源子集 $F_1$ 值为 78.26\%。在此基础上叠加领域本体类别相容项 $\delta_{\mathrm{type}}$，直接拦截 9 对同部位异类负例，本文方法在 99 对验证集上取得最高 $F_1$ 值 98.77\%，并在 $\alpha \in [0.25, 0.70]$ 区间保持平稳。在 139 对测试集上，本文方法精确率达 96.36\%、召回率达 98.15\%、$F_1$ 值达 97.25\%、准确率达 97.84\%，跨源子集 $F_1$ 值由 78.26\% 升至 90.00\%。余下仅 1 对漏匹配为大坝基础与拱坝建基面这类字面重合极低的跨术语改写，2 对误合并为同电站未标明具体坝段号与高程的异部位裂缝表述，可在入库复核环节拆分。
+

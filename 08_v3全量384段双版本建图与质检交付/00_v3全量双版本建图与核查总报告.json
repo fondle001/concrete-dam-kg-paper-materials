@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23 15:14:11",
+  "generated_at": "2026-12-23 17:52:28",
   "input_v3_segments": 384,
   "stage1_triage": {
     "kept_for_kg": 239,
@@ -9,38 +9,38 @@
     "reassigned_gz_to_pd": 1
   },
   "stage2_alignment": {
-    "alpha": 0.55,
-    "tau": 0.28,
+    "alpha": 0.5,
+    "tau": 0.21,
     "total_unique_mentions": 1116,
     "by_channel": {
       "显式测点编号不在现台账（δ2编号约束拦截）": 34,
       "编号后缀规范化后精确匹配台账": 18,
       "台账标准编号直接匹配": 37,
       "通用仪器类别词（不直接对齐单支测点）": 72,
-      "工程约束因子δ=0拦截高相似冲突项": 32,
+      "工程约束因子δ=0拦截高相似冲突项": 62,
       "标准构件名称精确匹配": 22,
-      "综合相似度双通道对齐(δ=1且S>=0.28)": 136,
+      "综合相似度双通道对齐(δ=1且S>=0.21)": 215,
       "工程编号与同义词规范化后直接匹配": 9,
-      "低于阈值τ=0.28（按分区挂载）": 756
+      "低于阈值τ=0.21（按分区挂载）": 647
     }
   },
   "stage3_crossperiod": {
-    "total_pairs": 5640,
+    "total_pairs": 5122,
     "tier_counts": {
-      "tier3_auto_reject": 5328,
-      "tier1_auto_merge": 163,
-      "tier2_review": 149
+      "tier3_auto_reject": 4836,
+      "tier1_auto_merge": 177,
+      "tier2_review": 109
     },
     "decision_counts": {
-      "tier3_auto_reject": 5328,
-      "tier1_auto_merge": 163,
-      "tier2_llm_merge": 123,
-      "tier2_manual_review": 14,
-      "tier2_llm_reject": 12
+      "tier3_auto_reject": 4836,
+      "tier1_auto_merge": 177,
+      "tier2_llm_merge": 87,
+      "tier2_llm_reject": 10,
+      "tier2_manual_review": 12
     },
-    "conflict_groups_count": 7,
-    "cp_llm_api_calls": 0,
-    "cp_llm_tokens": 0
+    "conflict_groups_count": 10,
+    "cp_llm_api_calls": 109,
+    "cp_llm_tokens": 51677
   },
   "stage4_six_cracks_live_auto": {
     "in_ledger": {
@@ -104,9 +104,9 @@
     ]
   },
   "stage5_gz198_reconciliation": {
-    "新版自动覆盖+人工更正属性": 12,
-    "新版自动完全覆盖(去重保留自动版)": 48,
-    "384段外有效病害人工补录(仅入审校版)": 128,
+    "新版自动覆盖+人工更正属性": 20,
+    "新版自动完全覆盖(去重保留自动版)": 50,
+    "384段外有效病害人工补录(仅入审校版)": 118,
     "旧198非病害不补录(检查正常)": 9,
     "旧198非病害不补录(仿真预测)": 1
   },
@@ -116,13 +116,13 @@
   },
   "kg_v3_auto": {
     "version": "v3_auto",
-    "total_nodes": 2131,
-    "total_rels": 3576,
+    "total_nodes": 2176,
+    "total_rels": 3685,
     "node_counts": {
       "水电站": 3,
       "工程结构": 66,
-      "病害记录": 497,
-      "检查事件": 312,
+      "病害记录": 516,
+      "检查事件": 338,
       "处置措施": 174,
       "安全监测": 1014,
       "运行工况": 6,
@@ -132,27 +132,27 @@
     },
     "rel_counts": {
       "包含部位": 66,
-      "发生病害": 497,
-      "检查部位": 312,
+      "发生病害": 516,
+      "检查部位": 338,
       "采取措施": 140,
       "后续复查": 28,
-      "所处工况": 497,
+      "所处工况": 516,
       "布置于": 1014,
       "监测对象": 23,
       "潜在演化": 6,
       "属于主体模式": 10,
-      "出自文档": 983
+      "出自文档": 1028
     }
   },
   "kg_v3_reviewed": {
     "version": "v3_reviewed",
-    "total_nodes": 2254,
-    "total_rels": 4066,
+    "total_nodes": 2289,
+    "total_rels": 4140,
     "node_counts": {
       "水电站": 3,
       "工程结构": 66,
-      "病害记录": 611,
-      "检查事件": 313,
+      "病害记录": 620,
+      "检查事件": 339,
       "处置措施": 183,
       "安全监测": 1014,
       "运行工况": 6,
@@ -162,41 +162,41 @@
     },
     "rel_counts": {
       "包含部位": 66,
-      "发生病害": 611,
-      "检查部位": 313,
+      "发生病害": 620,
+      "检查部位": 339,
       "采取措施": 147,
       "后续复查": 29,
-      "所处工况": 611,
+      "所处工况": 620,
       "布置于": 1014,
-      "监测对象": 153,
+      "监测对象": 148,
       "潜在演化": 6,
       "属于主体模式": 10,
-      "出自文档": 1106
+      "出自文档": 1141
     }
   },
   "table4_audit_auto": {
     "total_sampled": 100,
-    "strict_acc_pct": 89.0,
+    "strict_acc_pct": 92.0,
     "fact_valid_pct": 100.0,
     "per_relation": [
       {
         "relation_type": "发生病害",
-        "total_edges": 497,
+        "total_edges": 516,
         "sampled": 45,
-        "strictly_accurate": 38,
-        "deviation": 7,
+        "strictly_accurate": 42,
+        "deviation": 3,
         "factual_error": 0,
-        "strict_acc_pct": 84.44,
+        "strict_acc_pct": 93.33,
         "fact_valid_pct": 100.0
       },
       {
         "relation_type": "检查部位",
-        "total_edges": 312,
+        "total_edges": 338,
         "sampled": 20,
-        "strictly_accurate": 19,
-        "deviation": 1,
+        "strictly_accurate": 20,
+        "deviation": 0,
         "factual_error": 0,
-        "strict_acc_pct": 95.0,
+        "strict_acc_pct": 100.0,
         "fact_valid_pct": 100.0
       },
       {
@@ -213,52 +213,52 @@
         "relation_type": "采取措施",
         "total_edges": 140,
         "sampled": 10,
-        "strictly_accurate": 8,
-        "deviation": 2,
+        "strictly_accurate": 7,
+        "deviation": 3,
         "factual_error": 0,
-        "strict_acc_pct": 80.0,
+        "strict_acc_pct": 70.0,
         "fact_valid_pct": 100.0
       },
       {
         "relation_type": "后续复查",
         "total_edges": 28,
         "sampled": 5,
-        "strictly_accurate": 4,
-        "deviation": 1,
+        "strictly_accurate": 3,
+        "deviation": 2,
         "factual_error": 0,
-        "strict_acc_pct": 80.0,
+        "strict_acc_pct": 60.0,
         "fact_valid_pct": 100.0
       }
     ]
   },
   "table4_audit_reviewed": {
     "total_sampled": 100,
-    "strict_acc_pct": 84.0,
+    "strict_acc_pct": 90.0,
     "fact_valid_pct": 100.0,
     "per_relation": [
       {
         "relation_type": "发生病害",
-        "total_edges": 611,
+        "total_edges": 620,
         "sampled": 45,
-        "strictly_accurate": 39,
-        "deviation": 6,
+        "strictly_accurate": 42,
+        "deviation": 3,
         "factual_error": 0,
-        "strict_acc_pct": 86.67,
+        "strict_acc_pct": 93.33,
         "fact_valid_pct": 100.0
       },
       {
         "relation_type": "检查部位",
-        "total_edges": 313,
+        "total_edges": 339,
         "sampled": 20,
-        "strictly_accurate": 18,
-        "deviation": 2,
+        "strictly_accurate": 20,
+        "deviation": 0,
         "factual_error": 0,
-        "strict_acc_pct": 90.0,
+        "strict_acc_pct": 100.0,
         "fact_valid_pct": 100.0
       },
       {
         "relation_type": "监测对象",
-        "total_edges": 153,
+        "total_edges": 148,
         "sampled": 20,
         "strictly_accurate": 20,
         "deviation": 0,
@@ -270,20 +270,20 @@
         "relation_type": "采取措施",
         "total_edges": 147,
         "sampled": 10,
-        "strictly_accurate": 3,
-        "deviation": 7,
+        "strictly_accurate": 5,
+        "deviation": 5,
         "factual_error": 0,
-        "strict_acc_pct": 30.0,
+        "strict_acc_pct": 50.0,
         "fact_valid_pct": 100.0
       },
       {
         "relation_type": "后续复查",
         "total_edges": 29,
         "sampled": 5,
-        "strictly_accurate": 4,
-        "deviation": 1,
+        "strictly_accurate": 3,
+        "deviation": 2,
         "factual_error": 0,
-        "strict_acc_pct": 80.0,
+        "strict_acc_pct": 60.0,
         "fact_valid_pct": 100.0
       }
     ]
