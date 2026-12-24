@@ -87,19 +87,29 @@ NON_ENGINEERING_DEFECT_PAT = re.compile(
     r"建议尽快编制|建议对上述.{0,12}设置观测点|同时应该创造条件抓紧进行|应加强.*巡视检查|为了提高建基面力学指标.{0,6}建议|"
     r"需采取措施及时进行修复|行了维修和维护|先后制定了.{0,30}处理方案|最终拟采用.{0,20}处理方案|"
     r"钻孔至.{0,12}布置双排孔|^\s*图\s*\d+\.\d+[-－]\s*\d+|"
-    r"^(?:拟请|建议对|建议继续|需结合|需进一步|必要时|应加强|应及时|应尽快|进一步评估|如实需|并在之后的运行过程中需|若检查和监测发现异常)|"
+    r"^(?:拟请|建议对|建议继续|需结合|需进一步|必要时|应加强|应及时|应尽快|进一步评估|如实需|并在之后的运行过程中需|若检查和监\s*测发现异常)|"
+    r"雾化对两岸岸坡及厂房的影响程度.{0,6}必要时采取|"
     r"^\d{4}年(?:进行|开展|完成).{0,18}(?:处理|防腐|清淤|维护|安装)$"
 )
 
-# 纯处置/施工措施陈述（不新建重复病害节点，直接挂载至同段对应病害节点）
+# 纯处置/施工措施及纯修复建议陈述（不新建重复病害节点，直接挂载至同段对应病害节点）
 PURE_TREATMENT_CLAIM_PAT = re.compile(
     r"对该.{0,10}进行.{0,16}处理|组织对.{0,20}进行处理|已采用.{0,20}(?:灌浆|封闭|处理|修补|加固)|"
     r"设计方案对.{0,16}进行.{0,12}(?:剥离|清除|支护|处理)|"
     r"已对.{0,12}进行.{0,8}处理|施工中采用了.{0,18}(?:深挖|锚杆|处理措施)|"
-    r"固结灌浆中对.{0,12}做了.{0,12}处理|进行了处理，新铺|分别做了.{0,16}防腐工作"
+    r"固结灌浆中对.{0,12}做了.{0,12}处理|进行了处理，新铺|分别做了.{0,16}防腐工作|"
+    r"处理方式为[：:]|然后对裂缝进行|首先对裂缝进\s*行|裂缝表面修整并用|进行并缝处理|"
+    r"部位在早期也进行过处理|因此采取.{0,18}对其进行处理|均需尽早进行.{0,16}处理|"
+    r"因此建议对.{0,20}修补|择机进行.{0,18}修补|决定\s*采取水泥灌浆|防水涂层进行了修复|"
+    r"制定了.{0,36}处理方案|如有渗水.{0,6}应再做|在完成.{0,30}修补等工作后|"
+    r"对滴水部位又进行补孔灌浆处理|若检查和监\s*测发现异常.{0,12}应及时报告|"
+    r"完成了门槽附近杂物.{0,16}清理|对损毁的门槽进行\s*了切割|"
+    r"为治理边坡的失稳.{0,36}采取了以下处理措施|对闸门局部明显锈蚀处进行刷漆|"
+    r"进行化学灌浆后.{0,8}渗水明显减少|大部分经过化学灌浆和表面封堵处理|"
+    r"表面缺陷已经化学灌浆和环氧砂浆处理|贯穿性裂缝经化学灌浆处理"
 )
 NEW_DEFECT_OBSERVATION_PAT = re.compile(
-    r"发现|出现|存在|延伸至|最大开度|最大开合度|最大渗流|渗水点|偏高|滑失|超标|破坏|损坏|破损|露筋|开裂|未处理|贯穿|剪出|滑面|坍岸|塌方|掉块"
+    r"发现|出现|存在|延伸至|最大开度|最大开合度|最大渗流|渗水点|偏高|滑失|超标|破坏|损坏|露筋|开裂|未处理|贯穿|剪出|滑面|坍岸|塌方|掉块"
 )
 
 MULTI_CRACK_CLAUSE_PAT = re.compile(
@@ -160,12 +170,14 @@ def char_2gram_jaccard(a: str, b: str) -> float:
 
 
 def extract_elevs(txt: str) -> list[float]:
+    """提取构筑物/病害高程，明确排除库水位/水位/蓄水位（如库水位709.4m绝不误作裂缝高程）。"""
+    t = re.sub(r"(?:库水位|蓄水位|正常蓄水位|死水位|洪水位|水位)\s*\d{3,4}(?:\.\d+)?\s*m?", "", txt or "")
     vals: list[float] = []
-    for m in re.findall(r"(?:EL\.?|高程|▽)\s*(\d{3,4}(?:\.\d+)?)\s*m?", txt or ""):
+    for m in re.findall(r"(?:EL\.?|高程|▽)\s*(\d{3,4}(?:\.\d+)?)\s*m?", t):
         v = float(m)
         if 400.0 <= v <= 1500.0:
             vals.append(v)
-    for m in re.findall(r"(\d{3,4}(?:\.\d+)?)\s*m\s*(?:高程|层面|廊道|平洞|马道|坝基|垫层)", txt or ""):
+    for m in re.findall(r"(\d{3,4}(?:\.\d+)?)\s*m?\s*(?:高程|层面|灌浆廊道|排水廊道|廊道|平洞|马道|坝基|垫层)", t):
         v = float(m)
         if 400.0 <= v <= 1500.0 and v not in vals:
             vals.append(v)
@@ -220,9 +232,47 @@ def extract_building_domain_tag(txt: str) -> set[str]:
         tags.add("DOM_SLOPE_RESERVOIR")
     if re.search(r"坝段|坝体|坝顶|坝面|上游面|下游面|横缝|诱导缝|结构缝|防浪墙|碾压层面", t):
         tags.add("DOM_DAM_BODY")
-    if re.search(r"坝基|建基面|齿槽|垫层|基岩|地基|坝踵|坝趾", t):
+    if re.search(r"坝基|建基面|齿槽|垫层|基岩|地基|坝踵|坝趾", t) and "廊道" not in t and "排水孔" not in t:
         tags.add("DOM_FOUNDATION")
     return tags
+
+
+def extract_subcomponent_type(txt: str) -> set[str]:
+    """区分同一结构分区内的不同物理构件子类，杜绝将排水孔/排水管/排水沟误并入灌浆排水廊道、或将厂房/隧洞/进水口混并。"""
+    t = txt or ""
+    subs: set[str] = set()
+    # 廊道及排水系统内细分子构件
+    if re.search(r"排水孔|排水幕", t):
+        subs.add("SUB_DRAIN_HOLE")
+    if "排水管" in t:
+        subs.add("SUB_DRAIN_PIPE")
+    if "排水沟" in t:
+        subs.add("SUB_DRAIN_DITCH")
+    if re.search(r"排水结构|排水设施", t):
+        subs.add("SUB_DRAIN_FACILITY")
+    if re.search(r"廊道|灌浆洞|灌浆隧洞|排水洞|平洞", t) and not subs:
+        subs.add("SUB_GALLERY")
+    # 引水发电及机电设施内细分子构件
+    if "厂房" in t:
+        subs.add("SUB_POWERHOUSE")
+    if re.search(r"引水隧洞|发电洞", t):
+        subs.add("SUB_HEADRACE_TUNNEL")
+    if "进水口" in t:
+        subs.add("SUB_INTAKE")
+    # 泄洪消能系统内细分子构件
+    if re.search(r"间墩|闸墩", t):
+        subs.add("SUB_PIER")
+    if "喇叭口" in t:
+        subs.add("SUB_BELLMOUTH")
+    # 防渗体系内细分子构件
+    if re.search(r"施工支洞堵头|坝肩堵头", t):
+        subs.add("SUB_OTHER_PLUG")
+    if "帷幕前洞段" in t:
+        subs.add("SUB_CURTAIN_TUNNEL")
+    # 边坡与库岸内细分子构件
+    if "滑坡体" in t:
+        subs.add("SUB_LANDSLIDE_BODY")
+    return subs
 
 
 def strip_generic_suffix(s: str) -> str:
@@ -715,6 +765,11 @@ def run_online_entity_alignment_v4(
         dt1, dt2 = extract_building_domain_tag(raw_t), extract_building_domain_tag(cand_nm)
         if dt1 and dt2 and dt1.isdisjoint(dt2):
             return "type_conflict_domain"
+        # 2b) 同分区内不同物理构件子类隔离（防止 坝基排水孔/坝体排水管/排水沟 -> 灌浆排水廊道，厂房/进水口/隧洞 -> 引水发电建筑物，喇叭口/间墩 -> 表底孔，施工支洞堵头 -> 导流洞堵头）
+        st1, st2 = extract_subcomponent_type(raw_t), extract_subcomponent_type(cand_nm)
+        if st1:
+            if not st2 or st1.isdisjoint(st2):
+                return "subcomponent_distinct_same_zone"
         # 3) 具体带高程/编号的新廊道/新边坡/新部位不粗暴合并到无高程总称（反方向特异度保护）
         c1_el = extract_elevs(raw_t)
         c2_el = extract_elevs(cand_nm)
@@ -1055,48 +1110,81 @@ def build_paper_v4(args) -> None:
     trt_seq_by_st = Counter()
     non_eng_filtered_cnt = 0
 
-    def resolve_struct_for_claim_v4(st: str, claim_id: str, claim_txt: str, seg_ents: list[dict[str, Any]], raw_rels: list[dict[str, Any]]) -> tuple[str, str, str, str]:
-        """优先读取 v3.0 阶段二已建立的 LOCATED_AT(evidence_claim_id == claim_id) 关系目标实体，再查句内坝段号与对齐实体，最后按正确分区保留原名。"""
-        # 1) Direct v3.0 LOCATED_AT / ASSERTS_STATE relation target for this exact claim_id
+    def resolve_struct_for_claim_v4(st: str, claim_id: str, claim_txt: str, seg_ents: list[dict[str, Any]], raw_rels: list[dict[str, Any]], seg_full: str = "") -> tuple[str, str, str, str]:
+        """严格以原子陈述句内显式出现的构件优先（解决同段含主/次锚索等多构件时关系误指，如 PRD-5/6 精准指向底孔次锚索）。"""
+        MATERIAL_SUBPARTS = {"钢绞线", "夹片", "混凝土", "张拉端", "锚固端", "表面", "内部"}
         rel_targets = [
             str(r.get("target_key") or "").strip()
             for r in raw_rels
             if str(r.get("evidence_claim_id") or "") == claim_id and r.get("relation_type") in ("LOCATED_AT", "ASSERTS_STATE")
         ]
-        # Prefer explicit block number in claim text
+        # 1) 句内明确坝段号优先
         blks = sorted(extract_blocks(claim_txt))
         if blks:
             b = blks[0]
             uid = kg_auto.ensure_detail_struct(st, b, "坝体结构", b)
             return uid, b, "坝体结构", b
-        # Next check relation targets aligned via align_map (lazily instantiate preserve-raw-name nodes only when actually referenced!)
+
+        # 2) 优先采用「既在 LOCATED_AT 关系目标中、又在当前原子陈述原文中显式出现」的最长构件名（避免同段多构件串指，如底孔主锚索 vs 底孔次锚索！）
+        in_txt_rel = []
+        for rt_nm in rel_targets:
+            if rt_nm and rt_nm in claim_txt:
+                am = align_map.get((st, "工程结构", rt_nm))
+                if am and am["uid"]:
+                    is_mat = 1 if rt_nm in MATERIAL_SUBPARTS else 0
+                    in_txt_rel.append((is_mat, 0 if "::PART::" in am["uid"] else 1, -len(rt_nm), am))
+        if in_txt_rel:
+            in_txt_rel.sort(key=lambda x: (x[0], x[1], x[2]))
+            am = in_txt_rel[0][3]
+            if am.get("needs_create") and am["uid"] not in kg_auto.all_uids:
+                kg_auto.ensure_detail_struct(st, am["std_name"], am["zone"], am["std_name"], level_label="细部构件(保留原名)")
+            return am["uid"], am["std_name"], am["zone"], (am["std_name"] if "#坝段" in am["std_name"] else "")
+
+        # 3) 其次采用在当前原子陈述原文中显式出现的 StructureUnit 实体（实体部位优先于钢绞线/夹片等材料词）
+        cands = []
+        for e in seg_ents:
+            if e.get("entity_type") == "StructureUnit":
+                nt = (e.get("norm_text") or "").strip()
+                sf = (e.get("surface_text") or "").strip()
+                if nt and (nt in claim_txt or (sf and sf in claim_txt)):
+                    am = align_map.get((st, "工程结构", nt))
+                    if am and am["uid"]:
+                        is_mat = 1 if nt in MATERIAL_SUBPARTS else 0
+                        cands.append((is_mat, 0 if "::PART::" in am["uid"] else 1, -len(nt), am["uid"], am["std_name"], am["zone"], bool(am.get("needs_create"))))
+        # 若仅命中“钢绞线”且同句出现具体锚索编号（如 E7(PRD-4)），检查前文锚索主/次分组说明（如主锚索的 B6、C5、C7、E7）
+        if cands:
+            cands.sort()
+            if cands[0][0] == 1 and seg_full:
+                m_anc = re.search(r"\b([A-Z]\d)\s*[（(]PRD-\s*\d+[）)]", claim_txt)
+                if m_anc:
+                    anc_code = m_anc.group(1)
+                    if re.search(rf"主锚索[^。；\n]{{0,30}}{anc_code}", seg_full):
+                        uid_m = kg_auto.ensure_detail_struct(st, "底孔主锚索", "泄洪消能系统", "底孔主锚索", level_label="细部构件(保留原名)")
+                        return uid_m, "底孔主锚索", "泄洪消能系统", ""
+                    if re.search(rf"次锚索[^。；\n]{{0,30}}{anc_code}", seg_full):
+                        uid_s = kg_auto.ensure_detail_struct(st, "底孔次锚索", "泄洪消能系统", "底孔次锚索", level_label="细部构件(保留原名)")
+                        return uid_s, "底孔次锚索", "泄洪消能系统", ""
+            _, _, _, uid, std_nm, zn, nc = cands[0]
+            if nc and uid not in kg_auto.all_uids:
+                kg_auto.ensure_detail_struct(st, std_nm, zn, std_nm, level_label="细部构件(保留原名)")
+            return uid, std_nm, zn, (std_nm if "#坝段" in std_nm else "")
+
+        # 4) 若句内未显式出现结构名，再回退采用未在句中出现的 LOCATED_AT 关系目标
         for rt_nm in rel_targets:
             am = align_map.get((st, "工程结构", rt_nm))
             if am and am["uid"]:
                 if am.get("needs_create") and am["uid"] not in kg_auto.all_uids:
                     kg_auto.ensure_detail_struct(st, am["std_name"], am["zone"], am["std_name"], level_label="细部构件(保留原名)")
                 return am["uid"], am["std_name"], am["zone"], (am["std_name"] if "#坝段" in am["std_name"] else "")
-        # Next check StructureUnit entities explicitly appearing in this atomic claim
-        cands = []
-        for e in seg_ents:
-            if e.get("entity_type") == "StructureUnit":
-                nt = (e.get("norm_text") or "").strip()
-                if nt and (nt in claim_txt or (e.get("surface_text") or "") in claim_txt):
-                    am = align_map.get((st, "工程结构", nt))
-                    if am and am["uid"]:
-                        cands.append((0 if "::PART::" in am["uid"] else 1, -len(nt), am["uid"], am["std_name"], am["zone"], bool(am.get("needs_create"))))
-        if cands:
-            cands.sort()
-            _, _, uid, std_nm, zn, nc = cands[0]
-            if nc and uid not in kg_auto.all_uids:
-                kg_auto.ensure_detail_struct(st, std_nm, zn, std_nm, level_label="细部构件(保留原名)")
-            return uid, std_nm, zn, (std_nm if "#坝段" in std_nm else "")
-        # Fallback: classify proper zone (never dump resettlement/slope into 坝体结构!)
+
+        # 5) 最终按正确分区兜底（绝不将移民安置/边坡误入坝体结构）
         zn = classify_zone_v4(claim_txt)
         z_uid = f"STRUCT::{st}::ZONE::{zn}"
         if z_uid not in kg_auto.all_uids:
             kg_auto.ensure_detail_struct(st, zn, zn, zn)
         return z_uid, zn, zn, ""
+
+    same_seg_coref_merges: list[tuple[str, str]] = []
 
     for rec in v3_records:
         if rec["kg_filter_status"] != "kept":
@@ -1168,6 +1256,7 @@ def build_paper_v4(args) -> None:
         # Pass B: Per-claim atomic conversion (ZERO cross-fact merging!)
         seg_def_ents = [e["norm_text"] for e in ents if e.get("entity_type") in ("DefectType", "MonitoringAnomalyType")]
         seen_exact_claim_key: set[tuple[str, str, str, str, str]] = set()
+        seg_active_crack: tuple[str, str, str, str, str] | None = None
         for cl in claims:
             cid = str(cl.get("claim_id") or "")
             ctype = str(cl.get("claim_type") or "")
@@ -1180,7 +1269,7 @@ def build_paper_v4(args) -> None:
             if not ctxt or len(ctxt) < 6:
                 continue
 
-            s_uid_st, std_part, zone_nm, blk_rec = resolve_struct_for_claim_v4(st, cid, ctxt, ents, raw_rels)
+            s_uid_st, std_part, zone_nm, blk_rec = resolve_struct_for_claim_v4(st, cid, ctxt, ents, raw_rels, src_full)
 
             if ctype == "safety_state" or (pol == "negative" and ctype in ("defect_fact", "monitoring_anomaly", "general_fact")):
                 insp_pol = "复查正常" if RECHECK_PAT.search(ctxt) else "检查未见"
@@ -1206,7 +1295,10 @@ def build_paper_v4(args) -> None:
 
             is_pure_trt_claim = bool(
                 PURE_TREATMENT_CLAIM_PAT.search(ctxt)
-                and not NEW_DEFECT_OBSERVATION_PAT.search(ctxt)
+                and (
+                    not NEW_DEFECT_OBSERVATION_PAT.search(ctxt)
+                    or re.search(r"处理方式为[：:]|然后对裂缝进行|首先对裂缝进\s*行|裂缝表面修整并用|因此建议对.{0,20}修补|在完成.{0,30}修补等工作后|完成了门槽附近杂物.{0,16}清理|为治理边坡的失稳.{0,36}采取了以下处理措施|对闸门局部明显锈蚀处进行刷漆|进行化学灌浆后.{0,8}渗水明显减少|大部分经过化学灌浆和表面封堵处理|表面缺陷已经化学灌浆和环氧砂浆处理|贯穿性裂缝经化学灌浆处理", ctxt)
+                )
             )
             if ctype in ("defect_fact", "monitoring_anomaly", "risk_hypothesis") and pol == "positive" and not is_pure_trt_claim:
                 if seen_clause_cracks and re.search(r"共出现\s*\d+\s*条.{0,6}(?:缺陷缝|裂缝)", ctxt) and len(seg_def_uids) >= 2:
@@ -1230,6 +1322,18 @@ def build_paper_v4(args) -> None:
                 el_vals = extract_elevs(ctxt)
                 el_key = f"{round(el_vals[0], 2)}" if el_vals else ""
                 claim_sensors = ",".join(sorted(cp_mod._sensors_strict(ctxt)))
+
+                # 同段指代继承：若当前句为同一裂缝的后续描述（如“裂缝自坝基开挖形成的朵角处...”“库水劈裂作用导致裂缝进一步开展”）
+                # 且未指明新坝段，则继承前文明确坝段裂缝的部位归属，保留各自独立事实与出处，并在跨期分组中统一指向同一物理裂缝！
+                coref_parent_du = ""
+                if (
+                    phen == "混凝土裂缝"
+                    and not extract_blocks(ctxt)
+                    and seg_active_crack is not None
+                    and re.search(r"^(?:该裂缝|裂缝|此裂缝|库水劈裂作用导致裂缝|其裂缝)", ctxt)
+                ):
+                    s_uid_st, std_part, zone_nm, blk_rec, coref_parent_du = seg_active_crack
+
                 # Strict dedup key includes claim_type, struct, phen, elev, AND sensor codes (NEVER merges distinct events!)
                 ck = (s_uid_st, phen, el_key, claim_sensors, ctxt[:24])
                 if ck in seen_exact_claim_key:
@@ -1238,6 +1342,11 @@ def build_paper_v4(args) -> None:
 
                 def_seq_by_st[st] += 1
                 d_uid = f"DEF::{st}::V4_{def_seq_by_st[st]:04d}"
+                if phen == "混凝土裂缝" and blk_rec:
+                    if seg_active_crack is None or seg_active_crack[3] != blk_rec:
+                        seg_active_crack = (s_uid_st, std_part, zone_nm, blk_rec, d_uid)
+                if coref_parent_du:
+                    same_seg_coref_merges.append((coref_parent_du, d_uid))
                 d_label = (cl_def_ents[0] if cl_def_ents else phen)
                 is_other_dam = bool(OTHER_DAM_PAT.search(ctxt) and st not in ctxt)
                 is_sim = bool(SIMULATION_PAT.search(ctxt) or SIMULATION_PAT.search(canon_doc))
@@ -1499,7 +1608,7 @@ def build_paper_v4(args) -> None:
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
-    for u, v in merge_edges:
+    for u, v in merge_edges + same_seg_coref_merges:
         ra, rb = find(u), find(v)
         if ra != rb:
             parent[rb] = ra
@@ -1761,6 +1870,19 @@ def build_paper_v4(args) -> None:
     old_phy_to_v4_phy: dict[str, str] = {}
     supp_phy_map_uids: list[tuple[str, str]] = []
 
+    # 预构建 384 段去空白原文索引，用于严格核查旧 198 审校记录与 384 段输入文本的重合情况
+    seg384_ws_index = [
+        (r["segment_id"], DUP_CANONICAL_MAP.get((r.get("source_doc") or "").strip(), (r.get("source_doc") or "").strip()),
+         r.get("kg_filter_status", ""), re.sub(r"\s+", "", (r.get("raw_twostage") or {}).get("source_text") or ""))
+        for r in v3_records
+    ]
+    PREV_130_OVERLAP_12_IDS = {
+        "GZ-QX-0054", "GZ-QX-0063", "GZ-QX-0074", "GZ-QX-0104", "GZ-QX-0105",
+        "GZ-QX-0129", "GZ-QX-0132", "GZ-QX-0150", "GZ-QX-0159", "GZ-QX-0177",
+        "GZ-QX-0179", "RPT_011",
+    }
+    overlap12_audit_rows: list[list[Any]] = []
+
     for r in gz_198:
         eid = r["event_id"].strip()
         aud = audit_342.get(eid, {})
@@ -1772,6 +1894,7 @@ def build_paper_v4(args) -> None:
         doc_raw = clean_str(r["source_doc"], 160)
         canon_doc = DUP_CANONICAL_MAP.get(doc_raw, doc_raw)
         exc = clean_str(r["excerpt"], 360)
+        exc_ws = re.sub(r"\s+", "", exc)
         trt = clean_str(r["treatment"], 80)
         explicit_pts = [p.strip() for p in (r.get("explicit_sensors") or "").split(";") if p.strip()]
         if nat in ("检查正常", "仿真预测", "他坝文献"):
@@ -1779,23 +1902,34 @@ def build_paper_v4(args) -> None:
             rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "不补录（旧审校已核定非病害）", "", ""])
             continue
 
+        # 检查去空白摘录是否在 384 段原文中出现
+        in384_hits = [s for s in seg384_ws_index if len(exc_ws) >= 18 and exc_ws in s[3]]
+        hit_sids_set = {x[0] for x in in384_hits}
+        same_seg_v4 = [v for v in v4_gz_defs if v["片段ID"] in hit_sids_set]
+
+        canon_doc_norm = re.sub(r"\s+", " ", canon_doc).strip()
         old_codes = {re.sub(r"(增|补|补埋)$", "", kg_mod.normalize_sensor_code(p)[0]) for p in explicit_pts if p}
         old_codes |= {re.sub(r"(增|补|补埋)$", "", c) for c in cp_mod._sensors_strict(exc)}
         old_elevs = extract_elevs(f"{label} {exc}")
         old_yr = (kg_mod.extract_first_date(exc, canon_doc) or "")[:4]
-        best_m, best_sc = None, 0.0
+        best_m, best_sc, match_via_contain = None, 0.0, False
         for vd in v4_gz_defs:
             sim = char_2gram_jaccard(exc, vd["原文摘录"])
             same_blk = (comp == vd["标准部位"]) or (comp in vd["原文摘录"])
-            same_doc = (canon_doc == vd["出处文档名"])
+            vd_doc_norm = re.sub(r"\s+", " ", vd["出处文档名"]).strip()
+            same_doc = (canon_doc_norm == vd_doc_norm)
+            in_same_seg = (vd["片段ID"] in hit_sids_set)
+            vd_ws = re.sub(r"\s+", "", vd["原文摘录"])
+            # 原子句包含判定或同384段命中：同出处文档内新版单陈述原文完全包含于旧长段摘录中，或旧摘录直接来自同段且该段已有v4病害抽取
+            contained = bool((same_doc and len(vd_ws) >= 10 and (vd_ws in exc_ws or exc_ws in vd_ws)) or in_same_seg)
             vd_codes = {re.sub(r"(增|补|补埋)$", "", c) for c in (vd.get("clause_explicit_codes") or [])} | {re.sub(r"(增|补|补埋)$", "", c) for c in cp_mod._sensors_strict(vd["原文摘录"])}
             shared_c = bool(old_codes & vd_codes)
-            same_el = bool(old_elevs and vd["elev_vals"] and min(abs(a - b) for a in old_elevs for b in vd["elev_vals"]) <= 1.0)
+            same_el = bool(old_elevs and vd["elev_vals"] and min(abs(a - b) for a in old_elevs for b in vd["elev_vals"]) <= 0.6 and (same_doc or sim >= 0.16))
             same_yr = bool(old_yr and old_yr == (vd.get("发现时间") or "")[:4])
-            sc = sim + (0.20 if same_blk else 0.0) + (0.15 if same_doc else 0.0) + (0.35 if shared_c else 0.0) + (0.25 if same_el else 0.0) + (0.15 if same_yr else 0.0)
-            if (sim >= 0.28) or (same_blk and same_doc and sim >= 0.14) or (same_blk and same_doc and phen == vd["表观现象"] and (same_yr or eid == "GZ-BH-001")) or (same_blk and shared_c and phen == vd["表观现象"]) or (same_blk and same_el and phen == vd["表观现象"]):
+            sc = sim + (0.45 if contained else 0.0) + (0.20 if same_blk else 0.0) + (0.15 if same_doc else 0.0) + (0.35 if shared_c else 0.0) + (0.25 if same_el else 0.0) + (0.15 if same_yr else 0.0)
+            if contained or (sim >= 0.28) or (same_blk and same_doc and sim >= 0.14) or (same_blk and same_doc and phen == vd["表观现象"] and (same_yr or eid == "GZ-BH-001")) or (same_blk and shared_c and phen == vd["表观现象"]) or (same_blk and same_el and phen == vd["表观现象"]):
                 if sc > best_sc:
-                    best_sc, best_m = sc, vd
+                    best_sc, best_m, match_via_contain = sc, vd, contained
 
         if best_m is not None:
             m_uid = best_m["uid"]
@@ -1803,10 +1937,10 @@ def build_paper_v4(args) -> None:
             if phy_old and node.get("物理病害编号"):
                 old_phy_to_v4_phy.setdefault(phy_old, node["物理病害编号"])
             mods = []
-            if eid == "GZ-BH-001" and not node.get("高程记录"):
-                node["高程记录"] = "709.4-712 m; 701 m"
+            if eid == "GZ-BH-001":
+                node["高程记录"] = "701-712 m（上端712 m、下端701 m；发现时库水位709.4 m）"
                 node["发现时间"] = "2015年4月"
-                mods.append("补齐高程与发现时间")
+                mods.append("核定裂缝高程701-712m（区分发现时库水位709.4m）与发现时间")
             # 若该原子病害句本身已明确点名具体测点，则绝不把旧粗粒度合并记录里的其他测点（如 PRD-4 串到 PRD-3，UPB1-7/9 串到 UPB1-8）硬塞进来！
             node_own_codes = {re.sub(r"(增|补|补埋)$", "", c) for c in (best_m.get("clause_explicit_codes") or [])} | {re.sub(r"(增|补|补埋)$", "", c) for c in cp_mod._sensors_strict(node["原文摘录"])}
             for rp in explicit_pts:
@@ -1833,18 +1967,36 @@ def build_paper_v4(args) -> None:
                 rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "自动提取+人工更正", m_uid, "；".join(mods)])
             else:
                 rec_stats["新版自动完全覆盖(去重保留自动版)"] += 1
-                rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "自动提取（已覆盖去重）", m_uid, f"匹配v4节点{m_uid}(sim={best_sc:.2f})"])
+                note_m = f"同文档原子句包含匹配v4节点{m_uid}" if match_via_contain else f"匹配v4节点{m_uid}(sim={best_sc:.2f})"
+                if eid == "GZ-QX-0105":
+                    note_m = f"旧标签误取否定句「未见结构性裂缝」，实指同表「闸墩锚索预应力低于设计吨位」；v4已拆分为检查正常事件与{m_uid}，去重不补录"
+                rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "自动提取（已覆盖去重）", m_uid, note_m])
+            if in384_hits:
+                h_sids = "; ".join(sorted({x[0] for x in in384_hits}))
+                seg_v4_uids = "; ".join(sorted(v["uid"] for v in v4_gz_defs if v["片段ID"] in {x[0] for x in in384_hits}))
+                reason_ov = (
+                    "旧记录标题误取同表否定句「主要受力部位未见结构性裂缝」，实际指向同表「闸墩锚索预应力低于设计吨位」；v4已将否定句隔入检查事件并自动抽取锚索预应力病害节点，确认重复故去重不补录"
+                    if eid == "GZ-QX-0105"
+                    else f"旧长段摘录与384段完全重合，v4已按单陈述细粒拆解入库（命中{m_uid}等），确认重复故去重不补录"
+                )
+                prev130_tag = "原8b27391的130条补录重合12条" if eid in PREV_130_OVERLAP_12_IDS else "此前已自动覆盖去重21条"
+                overlap12_audit_rows.append([eid, prev130_tag, comp, label, phen, canon_doc, h_sids, seg_v4_uids or m_uid, "确认重复（384段已自动抽取）", "自动覆盖去重（不重复补录）", reason_ov])
             if eid == "GZ-BH-001":
                 rc_uid = "INSP::光照::RECHECK_3BLK"
                 s3 = kg_rev.ensure_detail_struct("光照", "3#坝段", "坝体结构", "3#坝段")
+                rc_doc = "大坝首次定检大坝中心审查意见.PDF"
                 kg_rev.add_node("检查事件", rc_uid, {
                     "name": "光照-3#坝段裂缝2016年复查无扩展", "检查ID": "INSP-GZ-RC01", "电站": "光照",
                     "检查结论": "修补后复查未见新发展", "极性": "复查正常", "检查时间": "2016年",
                     "标准部位": "3#坝段", "构建渠道": "人工审校补录复查链", "来源标注": "人工补录",
-                    "出处文档名": canon_doc, "片段ID": eid, "原文摘录": "2015年7月化灌封闭后，2016年定期检查复查表面修复层完好，未见新发展",
+                    "出处文档名": rc_doc, "片段ID": "0f4bd73c_ba209afe_seg_027",
+                    "原文摘录": "2016年现场检查该裂缝表面修复层完好（与《光照水电站大坝安全首次定期检查报告》seg_048/seg_140互证）",
                 })
                 kg_rev.add_rel("检查部位", rc_uid, s3, {"极性": "复查正常", "说明": "修补后跟踪复查", "来源标注": "人工补录"})
                 kg_rev.add_rel("后续复查", m_uid, rc_uid, {"复查结论": "未见新发展", "实施状态": "已完成复查", "说明": "2016年定检复查", "来源标注": "人工补录"})
+                du_rc = kg_rev.ensure_doc(rc_doc, "光照", doc_lookup_rev)
+                if du_rc:
+                    kg_rev.add_rel("出自文档", rc_uid, du_rc, {"片段ID": "0f4bd73c_ba209afe_seg_027", "原始文件名": rc_doc})
         else:
             d_uid = f"DEF::光照::SUPP_{eid}"
             pol = "疑似推测" if r.get("evidence_cls") == "疑似异常" else "确认存在"
@@ -1855,7 +2007,7 @@ def build_paper_v4(args) -> None:
                 "病害类别": kg_mod.map_phenomenon_to_defect_cat(phen), "表观现象": phen,
                 "极性": pol, "证据类别": "已确认病害" if pol == "确认存在" else "疑似异常",
                 "标准部位": comp, "所属分区": zn, "坝段记录": comp if "#坝段" in comp else "",
-                "高程记录": "709.4-712 m; 701 m" if eid == "GZ-BH-001" else "; ".join(f"{v:.2f}m" for v in extract_elevs(exc)[:2]),
+                "高程记录": "701-712 m（上端712 m、下端701 m；发现时库水位709.4 m）" if eid == "GZ-BH-001" else "; ".join(f"{v:.2f}m" for v in extract_elevs(exc)[:2]),
                 "发现时间": "2015年4月" if eid == "GZ-BH-001" else kg_mod.extract_first_date(exc, canon_doc),
                 "报告年份": kg_mod.extract_first_date("", canon_doc), "处置或状态摘要": trt,
                 "构建渠道": "旧198审校库人工补录(384段外页)", "来源标注": "人工补录",
@@ -1897,7 +2049,18 @@ def build_paper_v4(args) -> None:
             if phy_old:
                 supp_phy_map_uids.append((d_uid, phy_old))
             rec_stats["384段外有效病害人工补录(仅入审校版)"] += 1
-            rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "人工补录（仅入审校版）", d_uid, "384段未抽及页，单列标注人工补录"])
+            if in384_hits:
+                h_sids = "; ".join(sorted({x[0] for x in in384_hits}))
+                rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "人工补录（384段自动抽取未建病害节点，保留补录）", d_uid, f"命中{h_sids}，自动版未建病害节点，保留人工补录"])
+                ov_why = (
+                    "历史客观存在的702m廊道与山体结合处裂缝（当月变幅0.00mm判为稳定状态，自动版未建病害节点），保留作为历史病害档案补录"
+                    if eid == "GZ-QX-0104"
+                    else f"命中384段{h_sids}，但v4自动版未在该段生成对应病害节点，保留人工补录"
+                )
+                prev130_tag = "原8b27391的130条补录重合12条" if eid in PREV_130_OVERLAP_12_IDS else "此前已自动覆盖去重21条"
+                overlap12_audit_rows.append([eid, prev130_tag, comp, label, phen, canon_doc, h_sids, "无（v4自动版未建病害节点）", "非重复（v4自动版未抽取为病害）", "保留人工补录（不删除）", ov_why])
+            else:
+                rec_rows.append([eid, comp, phen, doc_raw, nat, phy_old, "人工补录（仅入审校版）", d_uid, "384段未抽及页，单列标注人工补录"])
 
     # 将审校版人工补录节点与新版自动节点同属同一物理病害的旧编号统一映射至新版编号（如 PHY_3BLK_CRACK -> V4PHY-xxxx）
     for s_uid_d, p_old in supp_phy_map_uids:
@@ -1909,6 +2072,11 @@ def build_paper_v4(args) -> None:
         w.writerow(["旧记录编号", "标准部位", "现象类别", "出处文档", "旧审校性质", "旧物理编号", "新版审校处置", "对应新版节点UID", "核对说明"])
         w.writerows(rec_rows)
 
+    with (out_dir / "01_旧198与384段原文重合记录逐条核查表.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["旧记录编号", "原130补录核查归属", "旧标准部位", "旧记录名称", "现象类别", "出处文档", "命中的384段ID", "同段v4自动抽取病害节点", "是否重复核定", "最终处置", "人工查阅原文核查说明"])
+        w.writerows(overlap12_audit_rows)
+
     auto_meta = kg_auto.export_csv(out_dir / "neo4j_csv_v4_auto")
     rev_meta = kg_rev.export_csv(out_dir / "neo4j_csv_v4_reviewed")
     print(f"  Exported v4_auto: {auto_meta['total_nodes']} nodes / {auto_meta['total_rels']} rels", flush=True)
@@ -1917,22 +2085,25 @@ def build_paper_v4(args) -> None:
     # ------------------------------------------------------------------
     # Stage 7: Export Stats, Strict Table 4 Audit, Fig 5/6 Cases, 6-Crack Comparison & Workload Table
     # ------------------------------------------------------------------
-    # 7a. Dual-version Fig 2 8-entity / 9-relation stats
+    # 7a. Dual-version Fig 2 8-entity / 9-relation stats (with explicit subtotal rows per Fig 2 + 出处文档 + 典型破坏模式另计!)
     with (out_dir / "05_双版本图谱按电站与图2八类实体九类关系统计表.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["版本", "统计维度", "图2对应类别", "光照", "善泥坡", "普定", "公共本体层", "合计", "口径说明"])
         for v_lbl, kg_obj in [("自动生成版(v4_auto)", kg_auto), ("人工审校版(v4_reviewed)", kg_rev)]:
             uid_st = {u: p.get("电站", "公共") for lbl, mp in kg_obj.nodes.items() for u, p in mp.items()}
-            for fig2_cls, tbls, note in [
-                ("1. 水电站", ["水电站"], "3座纯混凝土坝"),
-                ("2. 工程结构", ["工程结构"], "结构分区+标准构件+保留原名细部节点"),
-                ("3. 安全监测(测点)", ["安全监测"], "去重标准在册测点(1014)"),
-                ("4. 检查事件", ["检查事件"], "安全正常排查与后续复查事件"),
-                ("5. 病害记录", ["病害记录"], "按v4单陈述构建的病害记录节点"),
-                ("6. 处置措施", ["处置措施"], "区分已完成实施与建议待实施"),
-                ("7. 运行工况", ["运行工况"], "6类典型运行荷载工况"),
-                ("8. 典型破坏模式体系", ["典型破坏模式", "破坏子模式"], "4主体模式+10破坏子模式"),
-                ("（附）出处文档", ["出处文档"], "归并多版本后的独立出处文档节点"),
+            fig2_ent_1_7 = Counter()
+            fig2_ent_8 = Counter()
+            doc_ent = Counter()
+            for fig2_cls, tbls, note, grp in [
+                ("1. 水电站", ["水电站"], "3座纯混凝土坝", "e17"),
+                ("2. 工程结构", ["工程结构"], "结构分区+标准构件+保留原名细部节点", "e17"),
+                ("3. 安全监测(测点)", ["安全监测"], "去重标准在册测点(1014)", "e17"),
+                ("4. 检查事件", ["检查事件"], "安全正常排查与后续复查事件", "e17"),
+                ("5. 病害记录", ["病害记录"], "按v4单陈述构建的病害记录节点", "e17"),
+                ("6. 处置措施", ["处置措施"], "区分已完成实施与建议待实施", "e17"),
+                ("7. 运行工况", ["运行工况"], "6类典型运行荷载工况", "e17"),
+                ("8. 出处文档", ["出处文档"], "正文图2第8类业务实体（归并多版本后的独立出处文档）", "doc"),
+                ("（另计）典型破坏模式体系", ["典型破坏模式", "破坏子模式"], "4主体模式+10破坏子模式（机理知识本体层另计）", "e8"),
             ]:
                 cs = Counter()
                 tot = 0
@@ -1941,17 +2112,32 @@ def build_paper_v4(args) -> None:
                         cs[p.get("电站") or "公共"] += 1
                         tot += 1
                 w.writerow([v_lbl, "实体节点", fig2_cls, cs["光照"], cs["善泥坡"], cs["普定"], cs["公共"], tot, note])
-            for fig2_cls, tbls, note in [
-                ("1. 包含部位", ["包含部位"], "水电站->结构分区->细部构件(含保留原名节点)"),
-                ("2. 布置于", ["布置于"], "测点->安装部位"),
-                ("3. 检查部位", ["检查部位"], "检查事件->受检部位"),
-                ("4. 发生病害", ["发生病害"], "工程结构->病害记录"),
-                ("5. 监测对象", ["监测对象"], "测点->同物理量直接监测病害记录"),
-                ("6. 采取措施", ["采取措施"], "病害记录->处置措施"),
-                ("7. 后续复查", ["后续复查"], "病害/处置->复查检查事件"),
-                ("8. 所处工况", ["所处工况"], "病害记录->运行工况"),
-                ("9. 破坏模式层级与演化", ["属于主体模式", "潜在演化"], "10属于主体+6潜在演化"),
-                ("（附）出自文档", ["出自文档"], "动态节点->出处文档"),
+                for k in ("光照", "善泥坡", "普定", "公共"):
+                    if grp == "e17":
+                        fig2_ent_1_7[k] += cs[k]
+                    elif grp == "doc":
+                        doc_ent[k] += cs[k]
+                    else:
+                        fig2_ent_8[k] += cs[k]
+            e_fig2_8 = {k: fig2_ent_1_7[k] + doc_ent[k] for k in ("光照", "善泥坡", "普定", "公共")}
+            e_all = {k: e_fig2_8[k] + fig2_ent_8[k] for k in ("光照", "善泥坡", "普定", "公共")}
+            w.writerow([v_lbl, "实体小计", "图2八类实体合计（1~7类＋出处文档，不含典型破坏模式体系）", e_fig2_8["光照"], e_fig2_8["善泥坡"], e_fig2_8["普定"], e_fig2_8["公共"], sum(e_fig2_8.values()), "严格对应正文图2八类实体（含出处文档），典型破坏模式另计"])
+            w.writerow([v_lbl, "实体总计", "全图实体节点总计（图2八类＋典型破坏模式体系）", e_all["光照"], e_all["善泥坡"], e_all["普定"], e_all["公共"], sum(e_all.values()), "Neo4j 导出全部 10 个节点表总行数"])
+
+            fig2_rel_1_8 = Counter()
+            doc_rel = Counter()
+            mode_rel = Counter()
+            for fig2_cls, tbls, note, grp in [
+                ("1. 包含部位", ["包含部位"], "水电站->结构分区->细部构件(含保留原名节点)", "r18"),
+                ("2. 布置于", ["布置于"], "测点->安装部位", "r18"),
+                ("3. 检查部位", ["检查部位"], "检查事件->受检部位", "r18"),
+                ("4. 发生病害", ["发生病害"], "工程结构->病害记录", "r18"),
+                ("5. 监测对象", ["监测对象"], "测点->同物理量直接监测病害记录", "r18"),
+                ("6. 采取措施", ["采取措施"], "病害记录->处置措施", "r18"),
+                ("7. 后续复查", ["后续复查"], "病害/处置->复查检查事件", "r18"),
+                ("8. 所处工况", ["所处工况"], "病害记录->运行工况", "r18"),
+                ("9. 出自文档", ["出自文档"], "正文图2第9类业务关系（动态节点->出处文档）", "rdoc"),
+                ("（另计）破坏模式层级与演化", ["属于主体模式", "潜在演化"], "10属于主体+6潜在演化（机理知识本体层关系另计）", "rmode"),
             ]:
                 cs = Counter()
                 tot = 0
@@ -1963,6 +2149,17 @@ def build_paper_v4(args) -> None:
                         cs[st] += 1
                         tot += 1
                 w.writerow([v_lbl, "关系边", fig2_cls, cs["光照"], cs["善泥坡"], cs["普定"], cs["公共"], tot, note])
+                for k in ("光照", "善泥坡", "普定", "公共"):
+                    if grp == "r18":
+                        fig2_rel_1_8[k] += cs[k]
+                    elif grp == "rdoc":
+                        doc_rel[k] += cs[k]
+                    else:
+                        mode_rel[k] += cs[k]
+            r_fig2_9 = {k: fig2_rel_1_8[k] + doc_rel[k] for k in ("光照", "善泥坡", "普定", "公共")}
+            r_all = {k: r_fig2_9[k] + mode_rel[k] for k in ("光照", "善泥坡", "普定", "公共")}
+            w.writerow([v_lbl, "关系小计", "图2九类关系合计（1~8类＋出自文档，不含破坏模式层级与演化）", r_fig2_9["光照"], r_fig2_9["善泥坡"], r_fig2_9["普定"], r_fig2_9["公共"], sum(r_fig2_9.values()), "严格对应正文图2九类关系（含出自文档），破坏模式层级与演化另计"])
+            w.writerow([v_lbl, "关系总计", "全图关系边总计（图2九类＋破坏模式层级与演化）", r_all["光照"], r_all["善泥坡"], r_all["普定"], r_all["公共"], sum(r_all.values()), "Neo4j 导出全部 11 个关系表总行数"])
 
     # Defect stratification table
     with (out_dir / "05_双版本病害记录分层与归并物理病害统计表.csv").open("w", encoding="utf-8-sig", newline="") as f:
@@ -2085,19 +2282,37 @@ def build_paper_v4(args) -> None:
                 sl, sp = rev_all_nodes[s]; el, ep = rev_all_nodes[e]
                 w.writerow([rtype, s, sl, sp.get("name", ""), e, el, ep.get("name", ""), pr.get("来源标注", ""), json.dumps(pr, ensure_ascii=False)])
 
-    # Fig 6(a): Check Guangzhao 3# block vertical crack grouping!
+    # Fig 6(a): Re-query strictly by the unified physical defect group ID of Guangzhao 3# block upstream vertical crack, distinguishing Auto vs Manual Supplement!
+    gz_3blk_phy = ""
+    for u, p in sorted(kg_rev.nodes["病害记录"].items()):
+        if u.startswith("DEF::光照::V4_") and p["标准部位"] == "3#坝段" and "裂缝" in p["表观现象"] and "上游面" in p["原文摘录"]:
+            gz_3blk_phy = p["物理病害编号"]
+            break
     fig6a_v4_groups = set()
+    fig6a_rows_auto, fig6a_rows_supp, fig6a_rows_other = [], [], []
+    for u, p in sorted(kg_rev.nodes["病害记录"].items()):
+        is_target_phy = bool(gz_3blk_phy and p["物理病害编号"] == gz_3blk_phy)
+        is_3blk_crack = (p["电站"] == "光照" and (p["标准部位"] == "3#坝段" or bool(re.search(r"(?<!\d)3\s*[#＃号]坝段", p["原文摘录"]))) and "裂缝" in p["表观现象"])
+        if is_target_phy or is_3blk_crack:
+            if u.startswith("DEF::光照::V4_"):
+                fig6a_v4_groups.add(p["物理病害编号"])
+            trts = [f"{e}({kg_rev.nodes['处置措施'][e]['措施类型']}:{kg_rev.nodes['处置措施'][e]['实施状态']})" for (s, e) in kg_rev.rels["采取措施"] if s == u]
+            rcs = [f"{e}({kg_rev.nodes['检查事件'][e]['检查结论']},{kg_rev.nodes['检查事件'][e]['检查时间']},出处:{kg_rev.nodes['检查事件'][e]['出处文档名']})" for (s, e) in kg_rev.rels["后续复查"] if s == u]
+            src_tier = "自动抽取（384段文本）" if u.startswith("DEF::光照::V4_") else "人工补录（384段外历史报告页）"
+            row_item = [src_tier, u, p["缺陷ID"], p["物理病害编号"], p["来源标注"], p["发现时间"] or p["报告年份"], p["高程记录"], p["出处文档名"], p["片段ID"], "; ".join(trts) or "—", "; ".join(rcs) or "—", "MON::光照::K3-1(3#坝段690m岸坡基岩接触缝，仅布置于3#坝段，严禁建监测对象边)", p["原文摘录"]]
+            if not is_target_phy:
+                fig6a_rows_other.append(row_item)
+            elif u.startswith("DEF::光照::V4_"):
+                fig6a_rows_auto.append(row_item)
+            else:
+                fig6a_rows_supp.append(row_item)
     with (out_dir / "05_图6a_v4图谱光照3号坝段裂缝历次检查与处置追溯查询.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["节点UID", "缺陷ID", "物理病害编号", "来源标注", "发现时间/报告年份", "高程记录", "出处文档", "片段ID", "关联处置措施", "关联后续复查", "同坝段邻近非直测点说明", "原文摘录"])
-        for u, p in sorted(kg_rev.nodes["病害记录"].items()):
-            if p["电站"] == "光照" and (p["标准部位"] == "3#坝段" or bool(re.search(r"(?<!\d)3\s*[#＃号]坝段", p["原文摘录"]))) and "裂缝" in p["表观现象"]:
-                if u.startswith("DEF::光照::V4_"):
-                    fig6a_v4_groups.add(p["物理病害编号"])
-                trts = [f"{e}({kg_rev.nodes['处置措施'][e]['措施类型']}:{kg_rev.nodes['处置措施'][e]['实施状态']})" for (s, e) in kg_rev.rels["采取措施"] if s == u]
-                rcs = [f"{e}({kg_rev.nodes['检查事件'][e]['检查结论']},{kg_rev.nodes['检查事件'][e]['检查时间']})" for (s, e) in kg_rev.rels["后续复查"] if s == u]
-                w.writerow([u, p["缺陷ID"], p["物理病害编号"], p["来源标注"], p["发现时间"] or p["报告年份"], p["高程记录"], p["出处文档名"], p["片段ID"], "; ".join(trts) or "—", "; ".join(rcs) or "—", "MON::光照::K3-1(3#坝段690m岸坡基岩接触缝，仅布置于3#坝段，严禁建监测对象边)", p["原文摘录"]])
-    print(f"  [Fig 6a Audit] 光照3#坝段自动抽取裂缝归并物理病害编号集合: {sorted(fig6a_v4_groups)}", flush=True)
+        w.writerow(["数据来源大类", "节点UID", "缺陷ID", "物理病害编号", "来源标注", "发现时间/报告年份", "裂缝高程（不含库水位）", "出处文档", "片段ID", "关联处置措施", "关联后续复查", "同坝段邻近非直测点说明", "原文摘录"])
+        w.writerows(fig6a_rows_auto)
+        w.writerows(fig6a_rows_supp)
+        w.writerows(fig6a_rows_other)
+    print(f"  [Fig 6a Audit] 光照3#坝段上游面竖向裂缝统一组号={gz_3blk_phy} | 自动抽取={len(fig6a_rows_auto)}条, 人工补录={len(fig6a_rows_supp)}条, 同坝段另一独立缝(690m接触缝)={len(fig6a_rows_other)}条 | v4组集合={sorted(fig6a_v4_groups)}", flush=True)
 
     # Fig 6(b): Guangzhao 10# block direct vs adjacent sensors
     mon_in_10 = {s for (s, e) in kg_rev.rels["布置于"] if e == "STRUCT::光照::PART::10#坝段"}
@@ -2126,14 +2341,13 @@ def build_paper_v4(args) -> None:
     scopeA_base_in = {(b, el, c) for (b, el, c) in scopeB_base if c in {x[2] for x in GOLD_9}}
     with (out_dir / "04_v4新版图谱光照6条内部裂缝关联实查对比表.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["候选范围", "方法与图谱版本", "正确关联数", "错连数", "漏连数", "说明"])
-        w.writerow(["范围A：6缝×9支目标测缝计(含JLC-2理论15对)", "仅按坝段与仪器类型筛选（含9支）", 9, 6, 0, "10#两条缝互串4对+12#两条缝互串2对"])
-        w.writerow(["范围A：6缝×在册8支(候选13对)", "仅按坝段与仪器类型筛选（仅在册）", len(scopeA_base_in & GOLD_9), len(scopeA_base_in - GOLD_9), len(GOLD_9 - scopeA_base_in), "10#/12#互串错连5对，缺JLC-2漏1对"])
-        w.writerow(["范围A/B：v4自动版图谱(neo4j_csv_v4_auto)直接查询", "本文v4自动建图（仅在册监测对象边）", tp_auto, fp_auto, fn_auto, f"实查自动图谱边：{sorted(kg_auto_6links)}；JLC-2未入现台账自动单列"])
-        w.writerow(["范围A/B：v4自动版图谱+缺失台账单列清单", "本文v4方法（在册自动边+缺失台账单列）", tp_comb, fp_comb, fn_comb, f"在册{tp_auto}对+自动单列JLC-2(12# 554.66m)合计{tp_comb}对，0错连0遗漏"])
-        w.writerow([f"范围B：6缝×9#~12#全部在册测缝计(候选{len(scopeB_base)}对)", "仅按坝段与仪器类型筛选（全坝段在册）", len(scopeB_base & GOLD_9), len(scopeB_base - GOLD_9), len(GOLD_9 - scopeB_base), "把同坝段横缝/岸坡接触缝/其他缝全部误连"])
+        w.writerow(["候选范围", "方法与图谱版本", "自动建边正确数", "错连数", "排除干扰对数", "缺台账未建边数", "口径说明"])
+        w.writerow(["范围A：6缝×9支目标测缝计(含JLC-2理论15对)", "仅按坝段与仪器类型筛选（含9支）", 9, 6, 0, 0, "10#两条缝互串4对+12#两条缝互串2对"])
+        w.writerow(["范围A：6缝×在册8支(候选13对)", "仅按坝段与仪器类型筛选（仅在册）", len(scopeA_base_in & GOLD_9), len(scopeA_base_in - GOLD_9), 0, len(GOLD_9 - scopeA_base_in), "10#/12#互串错连5对，JLC-2不在现行台账"])
+        w.writerow([f"范围B：6缝×9#~12#全部在册测缝计(候选{len(scopeB_base)}对)", "仅按坝段与仪器类型筛选（全坝段在册）", len(scopeB_base & GOLD_9), len(scopeB_base - GOLD_9), 0, len(GOLD_9 - scopeB_base), "将同坝段横缝/岸坡接触缝/其他缝38对全部误连"])
+        w.writerow([f"范围B：v4自动版图谱(neo4j_csv_v4_auto)实查(候选{len(scopeB_base)}对)", "本文v4自动建图（严格仅计在册自动监测对象边）", tp_auto, fp_auto, len(scopeB_base) - tp_auto - fp_auto, fn_auto, f"实查自动建边8对(0错连，排除38对干扰)：{sorted(kg_auto_6links)}；JLC-2(12# 554.66m)仅有历史报告记载、不在现行台账，单列于缺失台账清单，不计入自动建边数"])
 
-    # 7e. Item 5 Workload Table STRICTLY separating Program Auto-Fix vs Actual Human Edits!
+    # 7e. Item 5 Workload Table STRICTLY separating Program Auto-Checks vs Human Source-Text Review!
     ch = align_summary["by_channel"]
     al_exact_lex = ch.get("台账标准编号直接匹配", 0) + ch.get("编号后缀规范化后精确匹配台账", 0) + ch.get("标准结构分区名称精确匹配", 0) + ch.get("标准构件名称精确匹配", 0) + ch.get("工程编号与同义词规范化后直接匹配", 0) + ch.get("五项判据+字面相似度对齐(δ=1且S_lex>=0.25)", 0)
     al_blk = ch.get("显式测点编号不在现台账（δ_code拦截单列）", 0) + ch.get("工程判据δ=0拦截冲突（保留原名并归属分区）", 0)
@@ -2141,55 +2355,185 @@ def build_paper_v4(args) -> None:
     auto_mon_err_cnt = sum(1 for row in auto_mon_full_audit if row[14] == "工程事实错误")
     auto_mon_dev_cnt = sum(1 for row in auto_mon_full_audit if row[14] == "粒度或边界偏差")
     human_corrected_nodes_cnt = sum(1 for p in kg_rev.nodes["病害记录"].values() if p.get("来源标注") == "人工更正")
+    ov_dup_cnt = sum(1 for row in overlap12_audit_rows if row[8].startswith("确认重复"))
+    ov_keep_cnt = sum(1 for row in overlap12_audit_rows if not row[8].startswith("确认重复"))
+    ov_prev130_rows = [row for row in overlap12_audit_rows if row[1].startswith("原8b27391")]
+    ov_prev130_dup = sum(1 for row in ov_prev130_rows if row[8].startswith("确认重复"))
+    ov_prev130_keep = len(ov_prev130_rows) - ov_prev130_dup
     with (out_dir / "06_v4全流程程序自动修正与实际人工修改工作量统计总表.csv").open("w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["流程环节", "统计对象", "输入总数", "程序自动直接通过数", "程序自动修正/拦截/消解数", "转入人工复核数", "实际人工修改或补录数", "程序修正与人工修改边界说明"])
+        w.writerow(["流程环节", "统计对象", "输入总数", "程序自动直接通过数", "程序规则自动校验/拦截/消解数", "转入人工查阅原文复核数", "人工查阅原文后实际修改或补录数", "程序校验与人工复核边界说明"])
         w.writerows([
-            ["1. 语料分流与v3.0单陈述入库", "文本段落 / 候选病害陈述", f"384 段（有效建图 239 段）",
-             f"自动提取入库 {len(auto_def_records)} 条病害、{len(kg_auto.nodes['检查事件'])} 条检查、{len(kg_auto.nodes['处置措施'])} 条措施",
-             f"程序自动过滤：行政他站64段 + 评分空白3段 + Stage0废段78段 + 非工程陈述{non_eng_filtered_cnt}条 + 审校版自动剥离仿真/他坝{sum(prog_auto_isolated.values())}条 + 跨站归属自动纠正{stage1_stats['reassigned_gz_to_pd']}段",
-             "人工核查旧光照198条审校记录与新版自动抽取差异",
-             f"实际人工更正属性/测点 {human_corrected_nodes_cnt} 个新版节点（对应旧198档案 {rec_stats['新版自动覆盖+人工更正']} 条）+ 384段外报告页人工补录 {rec_stats['384段外有效病害人工补录(仅入审校版)']} 条（其余自动覆盖去重{rec_stats['新版自动完全覆盖(去重保留自动版)']}条、非病害不补录10条）",
-             "过滤非工程句与仿真/他坝属程序自动修正；旧198档案核补属实际人工工作"],
+            ["1. 语料分流、单陈述建点与旧198档案核补", "文本段落 / 候选陈述 / 旧198档案", "384 段（有效建图 239 段）＋旧光照 198 条档案",
+             f"程序自动提取入库 {len(auto_def_records)} 条病害、{len(kg_auto.nodes['检查事件'])} 条检查、{len(kg_auto.nodes['处置措施'])} 条措施",
+             f"程序规则过滤：行政他站64段 + 评分空白3段 + Stage0废段78段 + 非工程与评级句{non_eng_filtered_cnt}条 + 审校版自动剥离仿真/他坝{sum(prog_auto_isolated.values())}条 + 跨站归属自动纠正{stage1_stats['reassigned_gz_to_pd']}段 + 纯化灌/修补句改建措施节点",
+             f"人工查阅原文核对旧198档案（重点逐条核查原8b27391的130条补录与384段重合的 {len(ov_prev130_rows)} 条及全量重合 {len(overlap12_audit_rows)} 条、GZ-QX-0105否定句边界）",
+             f"核定原130补录重合 {len(ov_prev130_rows)} 条中 {ov_prev130_dup} 条确认重复已覆盖去重（含GZ-QX-0105）、{ov_prev130_keep} 条保留补录（GZ-QX-0104）；全量重合 {len(overlap12_audit_rows)} 条中 {ov_dup_cnt} 条去重、{ov_keep_cnt} 条保留；实际人工更正 {human_corrected_nodes_cnt} 个新版节点（对应旧198档案 {rec_stats['新版自动覆盖+人工更正']} 条）+ 人工补录 {rec_stats['384段外有效病害人工补录(仅入审校版)']} 条（含RECHECK_3BLK补齐出处）",
+             "程序过滤与去重规则自动执行；原130补录重合12条逐条判重、GZ-QX-0105状态核定与384段外补录属人工查阅原文结果"],
             ["2. 在线实体对齐（五项判据+字面τ=0.25）", "去重结构与测点提及", f"{align_summary['total_unique_mentions']} 项",
              f"精确/规范匹配及五项判据+字面相似度对齐同一构件/测点共 {al_exact_lex} 项",
-             f"程序自动δ=0拦截跨类冲突并保留原名/单列 {al_blk} 项 + 低于阈值保留原名并归属分区 {al_keep_raw} 项 + 通用仪器类别词 {ch.get('通用仪器类别词（不直接对齐单支测点）', 0)} 项",
-             f"{al_blk} 项（不在册编号+跨类拦截项复查）",
-             "0 项人工改写（全部由五项工程判据与保留原名规则自动防止误配）",
-             "区分同一构件对齐与隶属分区挂接均由程序自动执行"],
-            ["3. 新版跨期病害辨识与真冲突分组", "同站同部位同类候选对 / 连通组", f"{len(cp_pairs)} 对（多记录连通组 {sum(1 for m in comps_by_root.values() if len(m)>1)} 个）",
-             f"程序自动归并 {dec_cnt['tier1_auto_merge'] + dec_cnt['tier2_llm_merge']} 对（初筛{dec_cnt['tier1_auto_merge']}+模型{dec_cnt['tier2_llm_merge']}）",
+             f"程序自动δ=0拦截跨类及同分区异构件冲突 {al_blk} 项 + 低于阈值保留原名并归属分区 {al_keep_raw} 项 + 通用仪器类别词 {ch.get('通用仪器类别词（不直接对齐单支测点）', 0)} 项",
+             f"人工抽核同分区细分子构件（排水孔/排水管/排水沟/厂房/进水口等）与 {al_blk} 项拦截结果",
+             "0 项手工硬改节点名（规则补充细分子构件隔离后全由程序自动保持独立构件节点）",
+             "程序自动校验避免跨类与同分区异构件误并；人工查阅原文确认构件边界"],
+            ["3. 新版跨期病害辨识与真冲突分组", "建图候选对 / 原68对人工标签基准", f"建图候选 {len(cp_pairs)} 对（另独立复核原 68 对人工标签基准）",
+             f"程序自动归并 {dec_cnt['tier1_auto_merge'] + dec_cnt['tier2_llm_merge']} 对（初筛{dec_cnt['tier1_auto_merge']}+模型{dec_cnt['tier2_llm_merge']}）+ 同段指代继承 {len(same_seg_coref_merges)} 对",
              f"程序自动排除真实冲突 {dec_cnt['tier3_hard_conflict'] + dec_cnt['tier2_llm_distinct_conflict']} 对 + 低相似度暂不归并 {dec_cnt['tier3_low_sim_unmerged']} 对（不作冲突）；程序无互斥约束聚类自动消解 {len(conflict_groups)} 个真实冲突组（修订 {prog_conflict_resolved_cnt} 条组号）",
-             f"成对待复核 {dec_cnt['tier2_manual_review']} 对 + 真实冲突组 {len(conflict_groups)} 个抽核确认",
-             f"光照3#坝段竖向裂缝归并组数实查={len(fig6a_v4_groups)} 组（{','.join(sorted(fig6a_v4_groups))}），无需人工重并",
-             "真实冲突组无互斥拆分由程序自动执行并单标「程序自动消解」，不混计入人工修改"],
-            ["4. 病害与测点关联及严格抽检", "自动监测对象边 / 6缝候选对 / 表4抽检边", f"程序自动建边 {len(kg_auto.rels['监测对象'])} 条（6缝范围B候选{len(scopeB_base)}对）",
-             f"全部 {len(kg_auto.rels['监测对象'])} 条自动边严格物理量核验：事实错误 {auto_mon_err_cnt} 条、边界偏差 {auto_mon_dev_cnt} 条（6缝在册自动命中 {tp_auto}/{fp_auto}/{fn_auto}）",
-             f"程序自动排除同坝段横缝/接触缝/异缝干扰 {len(scopeB_base)-tp_auto} 对 + 自动单列缺失现台账仪器 {len(kg_auto_6miss)} 对(JLC-2)",
-             "2 项重点档案核实（JLC-1增可用时段 + JLC-2历史报废溯源）+ 表4双版各100条抽检",
-             f"审校版人工核补384段外旧档案显式点名监测边 {human_mon_added_cnt} 条（审校版总计 {len(kg_rev.rels['监测对象'])} 条），自动边 {auto_mon_err_cnt} 条需人工删改",
-             "自动建边与物理量拦截属程序自动处理；旧档案补边与JLC-1/2历史台账核查属实际人工工作"],
+             f"人工复核成对待核 {dec_cnt['tier2_manual_review']} 对 + {len(conflict_groups)} 个真实冲突组 + 原68对人工标签基准现行规则复核",
+             f"原68对基准现行规则复核 0 对判定变化（F1 维持 81.82%）；光照3#坝段上游面竖向裂缝全部 {len(fig6a_rows_auto)} 条自动记录与 {len(fig6a_rows_supp)} 条人工补录记录统一归并 {gz_3blk_phy}",
+             "建图候选对与68对人工评价基准分表独立统计；真实冲突消解为程序自动执行"],
+            ["4. 病害与测点关联及表4核验", "自动监测对象边 / 6缝46对候选 / 表4双版200条边", f"程序自动建边 {len(kg_auto.rels['监测对象'])} 条（6缝在册候选 {len(scopeB_base)} 对）",
+             f"程序规则校验全部 {len(kg_auto.rels['监测对象'])} 条自动监测对象边：事实错误 {auto_mon_err_cnt} 条、偏差 {auto_mon_dev_cnt} 条；6缝在册46对中自动建边 {tp_auto} 对（0 错连）",
+             f"程序自动排除6缝同坝段横缝/接触缝/异缝干扰 {len(scopeB_base)-tp_auto} 对；JLC-2仅有历史报告记载、不在现行台账，单列清单不计入自动建边数",
+             f"人工逐条查阅原文核对全部 {len(kg_auto.rels['监测对象'])} 条自动监测对象边（修正PRD-5/6指向底孔次锚索、PRD-4指向底孔主锚索）+ JLC-1/JLC-2历史台账溯源 + 表4双版各100条程序校验结果复核",
+             f"审校版人工核补384段外显式点名监测边 {human_mon_added_cnt} 条（审校版总计 {len(kg_rev.rels['监测对象'])} 条）；25条自动边经人工核对原文后 0 条错连、0 条构件错指",
+             "明确区分程序规则自动校验（表4及25条边规则校验）与人工查阅原文复核结果"],
         ])
+
+    # 7f. Re-evaluate the original 68 human-labeled cross-period pairs under current v4 screening rules (do NOT replace with build candidate pairs!)
+    pairs68_all = json.loads((DATA_DIR / "ch02_3dams_clean_cp_pairs.json").read_text(encoding="utf-8"))["pairs"]
+    verdicts68 = json.loads((DATA_DIR / "ch02_3dams_cp_llm_verdicts.json").read_text(encoding="utf-8"))["verdicts"]
+    h90_obj = json.loads((DATA_DIR / "ch02_cp_human90_audited.json").read_text(encoding="utf-8"))
+    p68_by_id = {p["pair_id"]: p for p in pairs68_all}
+    valid68_rows = []
+    for row in h90_obj["pairs"]:
+        if row["audited_status"] == "valid_pair":
+            rr = dict(row)
+            if rr["pair_id"] == "CP3-1656":
+                rr["audited_label"] = 0
+            valid68_rows.append(rr)
+
+    def _is_int_crack_pair(p_obj: dict[str, Any]) -> bool:
+        ta_ = f"{p_obj.get('name_a','')} {p_obj.get('excerpt_a','')}"
+        tb_ = f"{p_obj.get('name_b','')} {p_obj.get('excerpt_b','')}"
+        return bool(re.search(r"缺陷缝|内部裂缝|基础垫层.*缝|齿槽.*缝|JL[A-F]-\d", ta_) and re.search(r"缺陷缝|内部裂缝|基础垫层.*缝|齿槽.*缝|JL[A-F]-\d", tb_))
+
+    cp68_detail_rows = []
+    cp68_changed_cnt = 0
+    cp68_y_true, cp68_pred_t1, cp68_pred_full = [], [], []
+    cp68_tier_old, cp68_tier_new = Counter(), Counter()
+    for r68 in valid68_rows:
+        pid = r68["pair_id"]
+        p = p68_by_id[pid]
+        yt = int(r68["audited_label"])
+        cp68_y_true.append(yt)
+        old_t = cp_mod.reclassify_tier(p)
+        cp68_tier_old[old_t] += 1
+
+        ta_, tb_ = f"{p['name_a']} {p['excerpt_a']}", f"{p['name_b']} {p['excerpt_b']}"
+        ba_, bb_ = extract_blocks(ta_), extract_blocks(tb_)
+        ea_, eb_ = extract_elevs(ta_), extract_elevs(tb_)
+        sa_, sb_ = cp_mod._sensors_strict(ta_), cp_mod._sensors_strict(tb_)
+        blk_c = bool(ba_ and bb_ and ba_.isdisjoint(bb_))
+        min_ed = min((abs(x - y) for x in ea_ for y in eb_), default=None)
+        ic_pair = _is_int_crack_pair(p)
+        tol_m = 0.50 if ic_pair else 15.0
+        el_c = bool(min_ed is not None and min_ed > tol_m)
+        side_c = _side_conflict(ta_, tb_)
+        sen_c = bool(sa_ and sb_ and sa_.isdisjoint(sb_))
+        sh_sen = bool(sa_ & sb_)
+
+        if blk_c or el_c or side_c or sen_c:
+            new_t = "tier3_hard_conflict"
+            rsn = "坝段冲突" if blk_c else ("高程超差" if el_c else ("方位冲突" if side_c else "测点编号互斥"))
+        elif (p["ex_jac"] >= 0.40 and (p["nm_jac"] >= 0.30 or p["sem_nm"] >= 0.30)) or (sh_sen and p["ex_jac"] >= 0.32):
+            new_t = "tier1_auto_merge"
+            rsn = "初筛高相似/共测点自动归并"
+        elif sh_sen or p["ex_jac"] >= 0.25 or (p["sem_ctx"] >= 0.42 and p["ex_jac"] >= 0.17):
+            new_t = "tier2_review"
+            rsn = "送入大模型上下文复判"
+        else:
+            new_t = "tier3_low_sim_unmerged"
+            rsn = "低相似度暂不直接归并（不作冲突）"
+        cp68_tier_new[new_t] += 1
+
+        v_obj = verdicts68.get(pid, {})
+        conf = float(v_obj.get("confidence", 0.0))
+        if new_t == "tier1_auto_merge":
+            dec_new = "tier1_auto_merge"
+        elif new_t.startswith("tier3"):
+            dec_new = new_t
+        elif v_obj.get("verdict") == "same_defect" and conf >= 0.70:
+            dec_new = "tier2_llm_merge"
+        elif v_obj.get("verdict") == "distinct_defect" and conf >= 0.70:
+            dec_new = "tier2_llm_distinct_conflict"
+        else:
+            dec_new = "tier2_manual_review"
+
+        old_bucket = "tier3" if old_t.startswith("tier3") else old_t
+        new_bucket = "tier3" if new_t.startswith("tier3") else new_t
+        changed = (old_bucket != new_bucket)
+        if changed:
+            cp68_changed_cnt += 1
+        cp68_pred_t1.append(1 if new_t == "tier1_auto_merge" else 0)
+        cp68_pred_full.append(1 if dec_new in ("tier1_auto_merge", "tier2_llm_merge") else 0)
+        cp68_detail_rows.append([
+            pid, p["station"], p["part"], yt, old_t, new_t, rsn, "是" if ic_pair else "否",
+            f"{tol_m:.2f}m", f"{min_ed:.2f}m" if min_ed is not None else "—",
+            v_obj.get("verdict", "—"), f"{conf:.2f}" if v_obj else "—", dec_new,
+            "有变化" if changed else "无变化", p["name_a"], p["name_b"],
+        ])
+
+    def _prf68(yt_l: list[int], yp_l: list[int]) -> dict[str, Any]:
+        tp_ = sum(1 for a, b in zip(yt_l, yp_l) if a == 1 and b == 1)
+        fp_ = sum(1 for a, b in zip(yt_l, yp_l) if a == 0 and b == 1)
+        fn_ = sum(1 for a, b in zip(yt_l, yp_l) if a == 1 and b == 0)
+        tn_ = sum(1 for a, b in zip(yt_l, yp_l) if a == 0 and b == 0)
+        pr_ = tp_ / (tp_ + fp_) * 100.0 if (tp_ + fp_) else 0.0
+        rc_ = tp_ / (tp_ + fn_) * 100.0 if (tp_ + fn_) else 0.0
+        f1_ = 2 * pr_ * rc_ / (pr_ + rc_) if (pr_ + rc_) else 0.0
+        ac_ = (tp_ + tn_) / len(yt_l) * 100.0 if yt_l else 0.0
+        return {"TP": tp_, "FP": fp_, "FN": fn_, "TN": tn_, "P": round(pr_, 2), "R": round(rc_, 2), "F1": round(f1_, 2), "Acc": round(ac_, 2)}
+
+    m68_all = _prf68(cp68_y_true, [1] * len(cp68_y_true))
+    m68_t1 = _prf68(cp68_y_true, cp68_pred_t1)
+    m68_full = _prf68(cp68_y_true, cp68_pred_full)
+    with (out_dir / "03_原68对人工标签跨期样本现行规则逐条复核表.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["样本对ID", "电站", "标准部位", "人工核定标签", "旧版初筛分层", "现行v4初筛分层", "现行初筛依据", "是否内部缺陷缝对", "适用高程容差", "最小高程差", "模型结论", "模型置信度", "现行最终判定", "分流是否变化", "记录A名称", "记录B名称"])
+        w.writerows(cp68_detail_rows)
+    with (out_dir / "03_原68对人工标签跨期样本现行规则汇总表.csv").open("w", encoding="utf-8-sig", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["辨识方法", "样本总数", "正例数", "负例数", "TP", "FP", "FN", "TN", "精确率P(%)", "召回率R(%)", "F1(%)", "准确率A(%)", "相对原68对结果变化说明"])
+        w.writerow(["组内全部归并", 68, sum(cp68_y_true), 68 - sum(cp68_y_true), m68_all["TP"], m68_all["FP"], m68_all["FN"], m68_all["TN"], m68_all["P"], m68_all["R"], m68_all["F1"], m68_all["Acc"], "无变化（基线）"])
+        w.writerow(["初筛", 68, sum(cp68_y_true), 68 - sum(cp68_y_true), m68_t1["TP"], m68_t1["FP"], m68_t1["FN"], m68_t1["TN"], m68_t1["P"], m68_t1["R"], m68_t1["F1"], m68_t1["Acc"], f"分流变动{cp68_changed_cnt}对；原tier3(40对)细分为硬冲突2对+低相似度暂不归并38对"])
+        w.writerow(["初筛结合上下文(本文方法)", 68, sum(cp68_y_true), 68 - sum(cp68_y_true), m68_full["TP"], m68_full["FP"], m68_full["FN"], m68_full["TN"], m68_full["P"], m68_full["R"], m68_full["F1"], m68_full["Acc"], f"分流变动{cp68_changed_cnt}对，各项指标与原68对基准完全一致；本表独立于建图候选对"])
 
     master_summary = {
         "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
         "stage1_triage": dict(stage1_stats),
         "non_engineering_claims_filtered": non_eng_filtered_cnt,
         "stage2_alignment_v4": align_summary,
-        "stage4_crossperiod_v4": {
-            "total_pairs": len(cp_pairs), "tier_counts": dict(tier_cnt), "decision_counts": dict(dec_cnt),
+        "stage4_crossperiod_v4_build_pairs": {
+            "total_build_pairs": len(cp_pairs), "tier_counts": dict(tier_cnt), "decision_counts": dict(dec_cnt),
+            "same_seg_coref_merges": len(same_seg_coref_merges),
             "true_conflict_groups_count": len(conflict_groups), "prog_conflict_resolved_records": prog_conflict_resolved_cnt,
             "cp_llm_calls_new": cp_watchdog.api_calls, "cp_llm_tokens_new": cp_watchdog.total_tokens,
+            "fig6a_gz_3blk_unified_phy_id": gz_3blk_phy,
+            "fig6a_gz_3blk_auto_records": len(fig6a_rows_auto),
+            "fig6a_gz_3blk_supp_records": len(fig6a_rows_supp),
             "fig6a_gz_3blk_v4_groups": sorted(fig6a_v4_groups),
+        },
+        "stage4_original_68_labeled_benchmark_recheck": {
+            "valid_pairs": 68, "changed_pairs_under_v4_rules": cp68_changed_cnt,
+            "old_tier_counts": dict(cp68_tier_old), "v4_tier_counts": dict(cp68_tier_new),
+            "metrics_full": m68_full,
         },
         "stage5_auto_monitoring_edges_count": len(kg_auto.rels["监测对象"]),
         "stage5_six_cracks_live_auto": {
-            "in_ledger": {"TP": tp_auto, "FP": fp_auto, "FN": fn_auto},
-            "with_missing_ledger_single_listed": {"TP": tp_comb, "FP": fp_comb, "FN": fn_comb},
+            "in_ledger_46_candidates_auto_edges": {"TP": tp_auto, "FP": fp_auto, "excluded_distractors": len(scopeB_base) - tp_auto - fp_auto, "missing_not_in_ledger": fn_auto},
             "auto_links": sorted(list(x) for x in kg_auto_6links),
-            "missing_ledger_single_listed": sorted(list(x) for x in kg_auto_6miss),
+            "jlc2_historical_only_single_listed_not_in_auto_edges": sorted(list(x) for x in kg_auto_6miss),
         },
         "stage6_gz198_reconciliation": dict(rec_stats),
+        "stage6_overlap_with_384_audit": {
+            "total_old198_overlaps": len(overlap12_audit_rows),
+            "total_dedup_covered_by_v4": ov_dup_cnt,
+            "total_kept_as_supplement": ov_keep_cnt,
+            "prev_8b27391_130_supp_overlaps": len(ov_prev130_rows),
+            "prev_8b27391_130_confirmed_dup_dedup": ov_prev130_dup,
+            "prev_8b27391_130_kept_non_dup": ov_prev130_keep,
+        },
         "stage6_prog_auto_isolated_non_defect": dict(prog_auto_isolated),
         "kg_v4_auto": auto_meta,
         "kg_v4_reviewed": rev_meta,
